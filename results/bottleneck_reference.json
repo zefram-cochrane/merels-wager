@@ -1,0 +1,92 @@
+{
+ "own2 calm coupling0.0": {
+  "oracle": 68.6851452198247,
+  "isolated": 61.87707849651139,
+  "random": 52.306512294242296
+ },
+ "own2 calm coupling0.25": {
+  "oracle": 51.860950051412146,
+  "isolated": 46.08388399413604,
+  "random": 35.645054300474776
+ },
+ "own2 calm coupling0.5": {
+  "oracle": 34.999602660799454,
+  "isolated": 29.96004375970457,
+  "random": 18.027508196202007
+ },
+ "own2 moderate coupling0.0": {
+  "oracle": 64.725148799929,
+  "isolated": 57.209081622810594,
+  "random": 45.40026387124401
+ },
+ "own2 moderate coupling0.25": {
+  "oracle": 48.775115305174396,
+  "isolated": 42.90685753541371,
+  "random": 31.186961921200698
+ },
+ "own2 moderate coupling0.5": {
+  "oracle": 32.65262070869385,
+  "isolated": 28.02862273616619,
+  "random": 15.73534717035311
+ },
+ "own2 turbulent coupling0.0": {
+  "oracle": 56.370416948280905,
+  "isolated": 47.965095931113964,
+  "random": 34.716383633792155
+ },
+ "own2 turbulent coupling0.25": {
+  "oracle": 42.382887313187894,
+  "isolated": 36.478486560766285,
+  "random": 23.882642866638903
+ },
+ "own2 turbulent coupling0.5": {
+  "oracle": 28.02137498579186,
+  "isolated": 24.0132502309446,
+  "random": 11.732002634308252
+ },
+ "own1 calm coupling0.0": {
+  "oracle": 68.6851452198247,
+  "isolated": 55.12293364463842,
+  "random": 52.306512294242296
+ },
+ "own1 calm coupling0.25": {
+  "oracle": 51.860950051412146,
+  "isolated": 41.674873570305415,
+  "random": 35.645054300474776
+ },
+ "own1 calm coupling0.5": {
+  "oracle": 34.999602660799454,
+  "isolated": 28.2262907381134,
+  "random": 18.027508196202007
+ },
+ "own1 moderate coupling0.0": {
+  "oracle": 64.725148799929,
+  "isolated": 46.015158717353664,
+  "random": 45.40026387124401
+ },
+ "own1 moderate coupling0.25": {
+  "oracle": 48.775115305174396,
+  "isolated": 34.71454968455098,
+  "random": 31.186961921200698
+ },
+ "own1 moderate coupling0.5": {
+  "oracle": 32.65262070869385,
+  "isolated": 23.41256908137257,
+  "random": 15.73534717035311
+ },
+ "own1 turbulent coupling0.0": {
+  "oracle": 56.370416948280905,
+  "isolated": 34.19981350896911,
+  "random": 34.716383633792155
+ },
+ "own1 turbulent coupling0.25": {
+  "oracle": 42.382887313187894,
+  "isolated": 25.74890481580559,
+  "random": 23.882642866638903
+ },
+ "own1 turbulent coupling0.5": {
+  "oracle": 28.02137498579186,
+  "isolated": 17.296650516059454,
+  "random": 11.732002634308252
+ }
+}
