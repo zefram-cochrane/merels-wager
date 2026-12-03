@@ -1,0 +1,36 @@
+# Merel's Wager, rule-based tier (stage 0)
+
+A rule-based simulation of the Tragedy of the PMO, built to test Merel's Wager
+before any money is spent on language-model agents. It follows the "Camelot 2.0
+simulation design (v0.4)" and applies the evidence criteria fixed in its section 7.
+
+## Run it
+
+    pip install numpy pytest
+    python -m pytest -q tests            # 26 tests
+    python run.py --runs 2000            # all 16 condition combinations, about 2 minutes
+    python -c "from wager.sensitivity import *; print(one_at_a_time())"
+
+Results are written to `results/results.json` and `results/sensitivity.json`.
+
+## What is in it
+
+- `wager/world.py`: the world, the two kinds of agent, and the four condition switches.
+  Every parameter is in the `World` dataclass, and every one is a guess unless marked `[design]`.
+- `wager/experiments.py`: the Wager measures (learning-flow gap, defection premium, drift,
+  invasion threshold, deceit caught) and the pre-registered verdict.
+- `wager/sensitivity.py`: how far the results depend on the guessed parameters.
+- `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
+
+## Choices made after the first run
+
+Two things were changed after seeing output, and both are reported here so nobody has to trust us:
+
+1. Learning flow is estimated as the fitted compounding rate of throughput. The raw second
+   difference scored a collapsing all-black org highest, because a collapse that is slowing
+   down has a positive second derivative. The raw number is still reported beside it.
+2. Strategy switching copies a peer only if that peer was paid more. The first version (a
+   Fermi rule) copied worse-paid peers about 30% of the time. Both rules are still in the code
+   and both are reported.
+
+No parameter was tuned to change a verdict.

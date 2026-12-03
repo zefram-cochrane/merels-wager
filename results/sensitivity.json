@@ -1,0 +1,2070 @@
+{
+ "one_at_a_time": {
+  "baseline": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.08537895167133373,
+   "pink_share_from_half": 0.015,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "local_weight_remedy=0.05": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.07592650029000107,
+   "pink_share_from_half": 0.2755555555555555,
+   "invasion_threshold": 0.3333333333333333
+  },
+  "local_weight_remedy=0.1": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.07907799020805105,
+   "pink_share_from_half": 0.09333333333333335,
+   "invasion_threshold": 0.16666666666666666
+  },
+  "local_weight_remedy=0.4": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.09797315817044859,
+   "pink_share_from_half": 0.009722222222222222,
+   "invasion_threshold": 0.0
+  },
+  "turns=10": {
+   "learning_flow_gap": 0.5148787670166054,
+   "reward_premium": -0.029144823725842747,
+   "pink_share_from_half": 0.015,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "turns=40": {
+   "learning_flow_gap": 0.28628826595624796,
+   "reward_premium": -0.19128493025732965,
+   "pink_share_from_half": 0.015,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "bond=0.1": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.16849554018830254,
+   "pink_share_from_half": 0.5775,
+   "invasion_threshold": 0.5
+  },
+  "bond=0.25": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.29316137333729686,
+   "pink_share_from_half": 0.9944444444444444,
+   "invasion_threshold": 0.75
+  },
+  "imitation_window=20": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.08537895167133373,
+   "pink_share_from_half": 0.009444444444444446,
+   "invasion_threshold": 0.0
+  },
+  "imitation_rule=fermi": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.08537895167133373,
+   "pink_share_from_half": 0.17666666666666667,
+   "invasion_threshold": 0.0
+  },
+  "verify_cost=0.01": {
+   "learning_flow_gap": 0.17064552193882646,
+   "reward_premium": -0.09624390790116638,
+   "pink_share_from_half": 0.03111111111111112,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "verify_cost=0.06": {
+   "learning_flow_gap": 0.17772112378514934,
+   "reward_premium": -0.06701910560958171,
+   "pink_share_from_half": 0.00888888888888889,
+   "invasion_threshold": 0.0
+  },
+  "pink_paydown=0.2": {
+   "learning_flow_gap": 0.7399513874720588,
+   "reward_premium": -0.12049743549851906,
+   "pink_share_from_half": 0.05638888888888889,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "pink_paydown=0.4": {
+   "learning_flow_gap": 0.1989412081363551,
+   "reward_premium": -0.07865754169402432,
+   "pink_share_from_half": 0.016388888888888887,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "p_experiment=0.1": {
+   "learning_flow_gap": 0.09490146526224137,
+   "reward_premium": -0.031406381306035354,
+   "pink_share_from_half": 0.0075000000000000015,
+   "invasion_threshold": 0.0
+  },
+  "p_experiment=0.4": {
+   "learning_flow_gap": 0.26795012428048837,
+   "reward_premium": -0.18345938702491849,
+   "pink_share_from_half": 0.04055555555555556,
+   "invasion_threshold": 0.16666666666666666
+  },
+  "effect_sd=0.025": {
+   "learning_flow_gap": 0.07604359935580265,
+   "reward_premium": -0.022098268215330473,
+   "pink_share_from_half": 0.004722222222222223,
+   "invasion_threshold": 0.0
+  },
+  "effect_sd=0.1": {
+   "learning_flow_gap": 0.26436999876059497,
+   "reward_premium": -0.18340942886788933,
+   "pink_share_from_half": 0.0638888888888889,
+   "invasion_threshold": 0.16666666666666666
+  },
+  "shade=0.1": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.08537895167133373,
+   "pink_share_from_half": 0.0175,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "shade=0.5": {
+   "learning_flow_gap": 0.17289662565720715,
+   "reward_premium": -0.08537895167133373,
+   "pink_share_from_half": 0.010277777777777778,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "trust_threshold=0.3": {
+   "learning_flow_gap": 0.16864940481201396,
+   "reward_premium": -0.07121660270222147,
+   "pink_share_from_half": 0.00916666666666667,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "trust_threshold=0.7": {
+   "learning_flow_gap": 0.17295912193506055,
+   "reward_premium": -0.08568869013194598,
+   "pink_share_from_half": 0.015277777777777779,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "trust_rate=0.15": {
+   "learning_flow_gap": 0.16652031256197536,
+   "reward_premium": -0.06524781375775468,
+   "pink_share_from_half": 0.006388888888888891,
+   "invasion_threshold": 0.0
+  },
+  "trust_rate=0.6": {
+   "learning_flow_gap": 0.17124848119613445,
+   "reward_premium": -0.09103063347024941,
+   "pink_share_from_half": 0.02027777777777778,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "debt_drag=5.0": {
+   "learning_flow_gap": 0.09607617463099176,
+   "reward_premium": -0.09533656292635208,
+   "pink_share_from_half": 0.019166666666666665,
+   "invasion_threshold": 0.08333333333333333
+  },
+  "debt_drag=20.0": {
+   "learning_flow_gap": 0.26920066130834336,
+   "reward_premium": -0.07714507642095413,
+   "pink_share_from_half": 0.009722222222222222,
+   "invasion_threshold": 0.08333333333333333
+  }
+ },
+ "joint": {
+  "draws": 100,
+  "share_gap_at_least_10pct": 0.94,
+  "share_premium_negative": 0.97,
+  "share_pink_holds_from_half": 0.01,
+  "share_threshold_at_least_1_in_12": 0.63,
+  "median_invasion_threshold": 0.08333333333333333,
+  "rows": [
+   {
+    "params": {
+     "local_weight_remedy": 0.13778856033795617,
+     "verify_cost": 0.057337647142971224,
+     "pink_paydown": 0.23786407690795228,
+     "p_experiment": 0.15378742312543228,
+     "effect_sd": 0.05124169304469682,
+     "shade": 0.19221649863596238,
+     "trust_threshold": 0.5681782971091138,
+     "trust_rate": 0.20178572195555136,
+     "debt_drag": 18.444640605570207,
+     "paydown_rate": 1.1006913423587363,
+     "debt_per_output": 0.05042405482799301
+    },
+    "learning_flow_gap": 0.21170125145955368,
+    "reward_premium": -0.0430226226173286,
+    "pink_share_from_half": 0.056666666666666664,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.23951315660157801,
+     "verify_cost": 0.015342563701186997,
+     "pink_paydown": 0.25159099175219807,
+     "p_experiment": 0.22506881218993083,
+     "effect_sd": 0.059021209138995744,
+     "shade": 0.2872586363775603,
+     "trust_threshold": 0.6710066803489305,
+     "trust_rate": 0.26644699023996765,
+     "debt_drag": 7.818353161768069,
+     "paydown_rate": 0.9693573318381501,
+     "debt_per_output": 0.19199280550279668
+    },
+    "learning_flow_gap": 0.2686919439733891,
+    "reward_premium": -0.13662637279281278,
+    "pink_share_from_half": 0.04333333333333334,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.37298380640531303,
+     "verify_cost": 0.05401249999617368,
+     "pink_paydown": 0.21287113918472297,
+     "p_experiment": 0.38100883747874015,
+     "effect_sd": 0.07369302767908566,
+     "shade": 0.44862233821011854,
+     "trust_threshold": 0.46323938722239366,
+     "trust_rate": 0.24872547052875218,
+     "debt_drag": 16.894551153420394,
+     "paydown_rate": 0.9631441296942485,
+     "debt_per_output": 0.16682601380331086
+    },
+    "learning_flow_gap": 0.4186764308988448,
+    "reward_premium": -0.2956419024188331,
+    "pink_share_from_half": 0.03208333333333334,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.12047064426561943,
+     "verify_cost": 0.01671758686491963,
+     "pink_paydown": 0.3527250179275343,
+     "p_experiment": 0.10606861711302597,
+     "effect_sd": 0.09592005109739546,
+     "shade": 0.15403514500370621,
+     "trust_threshold": 0.5400441142118404,
+     "trust_rate": 0.33855317160516063,
+     "debt_drag": 9.858425782011143,
+     "paydown_rate": 0.6191723900945232,
+     "debt_per_output": 0.16705742019396574
+    },
+    "learning_flow_gap": 0.44964786941548535,
+    "reward_premium": -0.08176201383463745,
+    "pink_share_from_half": 0.061666666666666675,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3700836055394573,
+     "verify_cost": 0.04644356909306034,
+     "pink_paydown": 0.32005695751341073,
+     "p_experiment": 0.3134361610895767,
+     "effect_sd": 0.06520664548833677,
+     "shade": 0.3233061367211856,
+     "trust_threshold": 0.6624335480598305,
+     "trust_rate": 0.2771881847449477,
+     "debt_drag": 8.333208474363829,
+     "paydown_rate": 1.1628777433090307,
+     "debt_per_output": 0.19146750147820685
+    },
+    "learning_flow_gap": 0.3066633559511247,
+    "reward_premium": -0.22033558168596698,
+    "pink_share_from_half": 0.02875,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.21659899455938325,
+     "verify_cost": 0.050038900055405205,
+     "pink_paydown": 0.3486499950672801,
+     "p_experiment": 0.3847798363470911,
+     "effect_sd": 0.03112774669462586,
+     "shade": 0.4592628790034716,
+     "trust_threshold": 0.5000495390671827,
+     "trust_rate": 0.35203352170794644,
+     "debt_drag": 15.301401710440404,
+     "paydown_rate": 0.9315337753581463,
+     "debt_per_output": 0.11548044829342527
+    },
+    "learning_flow_gap": 0.27216944743778027,
+    "reward_premium": -0.07637695247530786,
+    "pink_share_from_half": 0.005000000000000001,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.15188750198934936,
+     "verify_cost": 0.055933196310949555,
+     "pink_paydown": 0.36376211134699254,
+     "p_experiment": 0.1307390744425537,
+     "effect_sd": 0.05533546279029725,
+     "shade": 0.4053608655120883,
+     "trust_threshold": 0.6516237385913257,
+     "trust_rate": 0.583003243028909,
+     "debt_drag": 8.610813340013351,
+     "paydown_rate": 1.12421579509452,
+     "debt_per_output": 0.15423058455324018
+    },
+    "learning_flow_gap": 0.1923178380397617,
+    "reward_premium": -0.040184262634587256,
+    "pink_share_from_half": 0.0041666666666666675,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.07387111368541689,
+     "verify_cost": 0.020531442132824814,
+     "pink_paydown": 0.23773839725347284,
+     "p_experiment": 0.123217150536335,
+     "effect_sd": 0.07655574815711785,
+     "shade": 0.22405627134063655,
+     "trust_threshold": 0.5767093057249109,
+     "trust_rate": 0.18676883059882807,
+     "debt_drag": 18.06814817602228,
+     "paydown_rate": 0.9869012005913358,
+     "debt_per_output": 0.16732451737347576
+    },
+    "learning_flow_gap": 0.643683205186267,
+    "reward_premium": -0.07608326432279756,
+    "pink_share_from_half": 0.22875,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.26225677201208003,
+     "verify_cost": 0.03288628074189416,
+     "pink_paydown": 0.2386034380519809,
+     "p_experiment": 0.38270884483423273,
+     "effect_sd": 0.035908258708574045,
+     "shade": 0.3085366426564169,
+     "trust_threshold": 0.348573247850017,
+     "trust_rate": 0.19877720815113947,
+     "debt_drag": 15.451327931156163,
+     "paydown_rate": 1.1221525570950406,
+     "debt_per_output": 0.11917389300827826
+    },
+    "learning_flow_gap": 0.26379854974279415,
+    "reward_premium": -0.09618934347218527,
+    "pink_share_from_half": 0.010833333333333335,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3281069861893636,
+     "verify_cost": 0.05297865840143737,
+     "pink_paydown": 0.30708615958806823,
+     "p_experiment": 0.33264878973856243,
+     "effect_sd": 0.046970977193981515,
+     "shade": 0.16005185605007652,
+     "trust_threshold": 0.3756421030608126,
+     "trust_rate": 0.1531859748406993,
+     "debt_drag": 6.0681234476657755,
+     "paydown_rate": 1.0257971575415217,
+     "debt_per_output": 0.18549825486328658
+    },
+    "learning_flow_gap": 0.2131704789822558,
+    "reward_premium": -0.09338762395972854,
+    "pink_share_from_half": 0.005416666666666668,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.07003909586583222,
+     "verify_cost": 0.046046443031344524,
+     "pink_paydown": 0.3555320247371801,
+     "p_experiment": 0.30436819416694605,
+     "effect_sd": 0.062425264855637194,
+     "shade": 0.2942072282688539,
+     "trust_threshold": 0.5778674965781867,
+     "trust_rate": 0.26027370370627534,
+     "debt_drag": 16.288758349223013,
+     "paydown_rate": 0.634618451329404,
+     "debt_per_output": 0.05527793485549039
+    },
+    "learning_flow_gap": 0.3166477115018114,
+    "reward_premium": -0.13630710518250738,
+    "pink_share_from_half": 0.22375,
+    "invasion_threshold": 0.3333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3768058153558496,
+     "verify_cost": 0.014526548919648177,
+     "pink_paydown": 0.23933354205377502,
+     "p_experiment": 0.11678778184137018,
+     "effect_sd": 0.025767562615328046,
+     "shade": 0.14960217285754918,
+     "trust_threshold": 0.6685388942653995,
+     "trust_rate": 0.46298834894491503,
+     "debt_drag": 11.075428937129782,
+     "paydown_rate": 0.5046075552419823,
+     "debt_per_output": 0.17425319909154266
+    },
+    "learning_flow_gap": 4.0469197253715095,
+    "reward_premium": 0.02804471558863862,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.219713214838002,
+     "verify_cost": 0.05269012231631855,
+     "pink_paydown": 0.3008398462902192,
+     "p_experiment": 0.12350933575155754,
+     "effect_sd": 0.030531099874895763,
+     "shade": 0.41592568551839704,
+     "trust_threshold": 0.3889781266050178,
+     "trust_rate": 0.2175802902463957,
+     "debt_drag": 11.138496317620337,
+     "paydown_rate": 0.6830519896111301,
+     "debt_per_output": 0.09151046083462143
+    },
+    "learning_flow_gap": 0.2924574446781219,
+    "reward_premium": 0.015493744570438337,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.32767901103305447,
+     "verify_cost": 0.033467429450639866,
+     "pink_paydown": 0.39916000698575665,
+     "p_experiment": 0.12949974410673787,
+     "effect_sd": 0.04708558864850318,
+     "shade": 0.4525164253226288,
+     "trust_threshold": 0.4741448884564055,
+     "trust_rate": 0.4962905106020705,
+     "debt_drag": 11.49611171004861,
+     "paydown_rate": 0.7841556257996993,
+     "debt_per_output": 0.18290145430499682
+    },
+    "learning_flow_gap": 0.1520856870741934,
+    "reward_premium": 0.009392418670890934,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.15980392751671496,
+     "verify_cost": 0.03732199315848357,
+     "pink_paydown": 0.3129126307182278,
+     "p_experiment": 0.11299334808012812,
+     "effect_sd": 0.03241981600196611,
+     "shade": 0.1944330791759674,
+     "trust_threshold": 0.30109019685328375,
+     "trust_rate": 0.45747739897943496,
+     "debt_drag": 13.679252565480187,
+     "paydown_rate": 0.7394007143584433,
+     "debt_per_output": 0.11286885108359856
+    },
+    "learning_flow_gap": 0.236603851243769,
+    "reward_premium": -0.004171738858354385,
+    "pink_share_from_half": 0.006250000000000002,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.06434057427529928,
+     "verify_cost": 0.03004786578248398,
+     "pink_paydown": 0.3682566683277353,
+     "p_experiment": 0.11135461045340345,
+     "effect_sd": 0.07398600726691443,
+     "shade": 0.376535589840136,
+     "trust_threshold": 0.38770276936412307,
+     "trust_rate": 0.2829738303163838,
+     "debt_drag": 7.694070277961803,
+     "paydown_rate": 0.896137986358285,
+     "debt_per_output": 0.10539423751237789
+    },
+    "learning_flow_gap": 0.1536921391115637,
+    "reward_premium": -0.058028436581769684,
+    "pink_share_from_half": 0.17541666666666667,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.09555375335076247,
+     "verify_cost": 0.024450767936786334,
+     "pink_paydown": 0.24887602994199032,
+     "p_experiment": 0.3960608576672463,
+     "effect_sd": 0.07077626746939156,
+     "shade": 0.291456982949292,
+     "trust_threshold": 0.49558587928829617,
+     "trust_rate": 0.4091950227178859,
+     "debt_drag": 19.7160257757347,
+     "paydown_rate": 0.7694337818252599,
+     "debt_per_output": 0.058579378157866804
+    },
+    "learning_flow_gap": 0.3661767310250024,
+    "reward_premium": -0.21453006086743262,
+    "pink_share_from_half": 0.3591666666666667,
+    "invasion_threshold": 0.4166666666666667
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.11459536361815943,
+     "verify_cost": 0.010374845048839927,
+     "pink_paydown": 0.24034387715585015,
+     "p_experiment": 0.2807586970726964,
+     "effect_sd": 0.044298326697524856,
+     "shade": 0.43446309301053854,
+     "trust_threshold": 0.6806294749586924,
+     "trust_rate": 0.20503959948415082,
+     "debt_drag": 17.090053459150056,
+     "paydown_rate": 0.9631015704288268,
+     "debt_per_output": 0.19893916290647162
+    },
+    "learning_flow_gap": 0.7364357626304687,
+    "reward_premium": -0.11354849401368622,
+    "pink_share_from_half": 0.14708333333333334,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.11613083824747368,
+     "verify_cost": 0.04826597769678825,
+     "pink_paydown": 0.2663915929160778,
+     "p_experiment": 0.15968786111621175,
+     "effect_sd": 0.044465476840680654,
+     "shade": 0.4752831274600786,
+     "trust_threshold": 0.49155345657126936,
+     "trust_rate": 0.34578217432833125,
+     "debt_drag": 18.08044317963158,
+     "paydown_rate": 1.100152861703915,
+     "debt_per_output": 0.18452509921822102
+    },
+    "learning_flow_gap": 0.26531715865160765,
+    "reward_premium": -0.03577427123950408,
+    "pink_share_from_half": 0.027083333333333338,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.05789286257622908,
+     "verify_cost": 0.05978083570118702,
+     "pink_paydown": 0.3372606342809281,
+     "p_experiment": 0.3708468949818621,
+     "effect_sd": 0.08522623899239512,
+     "shade": 0.4592986734006679,
+     "trust_threshold": 0.6543850003323379,
+     "trust_rate": 0.44121343548146075,
+     "debt_drag": 6.909971249971828,
+     "paydown_rate": 0.9759329930262133,
+     "debt_per_output": 0.05536368386952704
+    },
+    "learning_flow_gap": 0.3322652592404344,
+    "reward_premium": -0.21250192318899144,
+    "pink_share_from_half": 0.46,
+    "invasion_threshold": 0.4166666666666667
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.17251591345422804,
+     "verify_cost": 0.02416763726820072,
+     "pink_paydown": 0.25905016111500423,
+     "p_experiment": 0.3418226851676748,
+     "effect_sd": 0.09116629579108226,
+     "shade": 0.46043579233104837,
+     "trust_threshold": 0.5478431338842775,
+     "trust_rate": 0.49743670238855775,
+     "debt_drag": 6.888862387888846,
+     "paydown_rate": 0.7426143415927796,
+     "debt_per_output": 0.1680353851423178
+    },
+    "learning_flow_gap": 0.2554818593927854,
+    "reward_premium": -0.25964345567219155,
+    "pink_share_from_half": 0.16708333333333336,
+    "invasion_threshold": 0.3333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.20916970281995212,
+     "verify_cost": 0.03472328920719523,
+     "pink_paydown": 0.3569806565970121,
+     "p_experiment": 0.1670637713918203,
+     "effect_sd": 0.08997365992623332,
+     "shade": 0.3960775833473884,
+     "trust_threshold": 0.3307353081803124,
+     "trust_rate": 0.3410010489883829,
+     "debt_drag": 18.746407673823303,
+     "paydown_rate": 0.689371764804096,
+     "debt_per_output": 0.05189543644233968
+    },
+    "learning_flow_gap": 0.3002777301638528,
+    "reward_premium": -0.12804462180462714,
+    "pink_share_from_half": 0.0225,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.10979619455074413,
+     "verify_cost": 0.037150281279117715,
+     "pink_paydown": 0.22037810219719722,
+     "p_experiment": 0.11620495742890334,
+     "effect_sd": 0.035267041040100186,
+     "shade": 0.4299431702009573,
+     "trust_threshold": 0.6872041639807756,
+     "trust_rate": 0.21083574632284807,
+     "debt_drag": 13.375301717148227,
+     "paydown_rate": 0.9764172914582983,
+     "debt_per_output": 0.06058147574769322
+    },
+    "learning_flow_gap": 0.09804384072997956,
+    "reward_premium": -0.026986272299236794,
+    "pink_share_from_half": 0.05458333333333334,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.35801767637190246,
+     "verify_cost": 0.04738217698112755,
+     "pink_paydown": 0.3362104652645581,
+     "p_experiment": 0.24411625124355818,
+     "effect_sd": 0.08426027561335309,
+     "shade": 0.4299598144584249,
+     "trust_threshold": 0.4142864392526043,
+     "trust_rate": 0.25663612985255346,
+     "debt_drag": 19.750945257415726,
+     "paydown_rate": 0.8393196517396996,
+     "debt_per_output": 0.11189538693516321
+    },
+    "learning_flow_gap": 0.3567901589809897,
+    "reward_premium": -0.20124626621810368,
+    "pink_share_from_half": 0.0125,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3771379166717604,
+     "verify_cost": 0.046062644566370756,
+     "pink_paydown": 0.3493211943265284,
+     "p_experiment": 0.3413023726290826,
+     "effect_sd": 0.08760326444202826,
+     "shade": 0.3730900195309158,
+     "trust_threshold": 0.698032605590824,
+     "trust_rate": 0.5058767745119286,
+     "debt_drag": 17.41333675333871,
+     "paydown_rate": 1.081721878639013,
+     "debt_per_output": 0.05696390285109376
+    },
+    "learning_flow_gap": 0.39639324826992706,
+    "reward_premium": -0.3562185538913015,
+    "pink_share_from_half": 0.08416666666666667,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.39643618115164964,
+     "verify_cost": 0.04822052234394388,
+     "pink_paydown": 0.21693975024605625,
+     "p_experiment": 0.31630062440376533,
+     "effect_sd": 0.0781590809994959,
+     "shade": 0.29943389432880585,
+     "trust_threshold": 0.421106572957002,
+     "trust_rate": 0.3925421027941123,
+     "debt_drag": 7.442570507042507,
+     "paydown_rate": 0.775649680022614,
+     "debt_per_output": 0.1435226397491179
+    },
+    "learning_flow_gap": 0.3757339482838317,
+    "reward_premium": -0.29784184145158027,
+    "pink_share_from_half": 0.03916666666666667,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.30033359847505425,
+     "verify_cost": 0.03717047871345252,
+     "pink_paydown": 0.37778589553867503,
+     "p_experiment": 0.36785366604870495,
+     "effect_sd": 0.09324376172248586,
+     "shade": 0.33706010053189706,
+     "trust_threshold": 0.39961804675008816,
+     "trust_rate": 0.17065646552114322,
+     "debt_drag": 13.699348543317623,
+     "paydown_rate": 0.8616891146792511,
+     "debt_per_output": 0.050251961015663246
+    },
+    "learning_flow_gap": 0.3715652565445549,
+    "reward_premium": -0.31254648709759436,
+    "pink_share_from_half": 0.05125,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.09985026113332778,
+     "verify_cost": 0.058374410107394754,
+     "pink_paydown": 0.35028744859508365,
+     "p_experiment": 0.3714194838396039,
+     "effect_sd": 0.04930990398692525,
+     "shade": 0.2726875145709179,
+     "trust_threshold": 0.5336487302507102,
+     "trust_rate": 0.33101423135404306,
+     "debt_drag": 5.4715664744312855,
+     "paydown_rate": 0.8288648552129645,
+     "debt_per_output": 0.14993295630118364
+    },
+    "learning_flow_gap": 0.22494452755069028,
+    "reward_premium": -0.1334842366571636,
+    "pink_share_from_half": 0.08333333333333334,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1752124744816549,
+     "verify_cost": 0.05619968943903433,
+     "pink_paydown": 0.3865417224392682,
+     "p_experiment": 0.10866916724008473,
+     "effect_sd": 0.056193912771123386,
+     "shade": 0.34149811282743925,
+     "trust_threshold": 0.4631544772039335,
+     "trust_rate": 0.5902303375556928,
+     "debt_drag": 9.524539713075537,
+     "paydown_rate": 1.128504007326458,
+     "debt_per_output": 0.10168140850744106
+    },
+    "learning_flow_gap": 0.1775618876502143,
+    "reward_premium": -0.030625644993274425,
+    "pink_share_from_half": 0.005416666666666668,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3603444532528399,
+     "verify_cost": 0.015046100845522855,
+     "pink_paydown": 0.37030872341871934,
+     "p_experiment": 0.3525774658412473,
+     "effect_sd": 0.06728604847944608,
+     "shade": 0.22171379311930575,
+     "trust_threshold": 0.4560873464482761,
+     "trust_rate": 0.2073193885012925,
+     "debt_drag": 9.190462601007978,
+     "paydown_rate": 0.8611359114531081,
+     "debt_per_output": 0.12827915038728377
+    },
+    "learning_flow_gap": 0.3099423309887983,
+    "reward_premium": -0.25149908683531846,
+    "pink_share_from_half": 0.03458333333333333,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.21468890748683678,
+     "verify_cost": 0.053630897924621876,
+     "pink_paydown": 0.24274876973190362,
+     "p_experiment": 0.3349777094966063,
+     "effect_sd": 0.08967728984754555,
+     "shade": 0.24195942714402305,
+     "trust_threshold": 0.3228927988523838,
+     "trust_rate": 0.5190509782058974,
+     "debt_drag": 15.94253875279989,
+     "paydown_rate": 0.8392480835834024,
+     "debt_per_output": 0.18891783276503799
+    },
+    "learning_flow_gap": 0.4202854606542965,
+    "reward_premium": -0.26047073203530224,
+    "pink_share_from_half": 0.06000000000000001,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.14101024782780586,
+     "verify_cost": 0.04633664487503846,
+     "pink_paydown": 0.3296301302565692,
+     "p_experiment": 0.2162363121434871,
+     "effect_sd": 0.08340732006383489,
+     "shade": 0.14261640218157715,
+     "trust_threshold": 0.4233133128014471,
+     "trust_rate": 0.3723496828596914,
+     "debt_drag": 19.470782608088363,
+     "paydown_rate": 1.0338723460113224,
+     "debt_per_output": 0.0584214888767198
+    },
+    "learning_flow_gap": 0.3619677383586608,
+    "reward_premium": -0.1444894708575836,
+    "pink_share_from_half": 0.12375,
+    "invasion_threshold": 0.3333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.26904005962788297,
+     "verify_cost": 0.016878315355953594,
+     "pink_paydown": 0.2780791710104611,
+     "p_experiment": 0.3891678245379935,
+     "effect_sd": 0.04554433099878183,
+     "shade": 0.14137499404583453,
+     "trust_threshold": 0.670920082559209,
+     "trust_rate": 0.24598162284480196,
+     "debt_drag": 13.827852482990394,
+     "paydown_rate": 0.6829588016459731,
+     "debt_per_output": 0.19174798649945324
+    },
+    "learning_flow_gap": 0.7273115047293554,
+    "reward_premium": -0.18862002248690835,
+    "pink_share_from_half": 0.044583333333333336,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.31310652314754583,
+     "verify_cost": 0.04998533194689277,
+     "pink_paydown": 0.22040179571348398,
+     "p_experiment": 0.20851970711584017,
+     "effect_sd": 0.08917952746815902,
+     "shade": 0.21765697621140911,
+     "trust_threshold": 0.34306111970676395,
+     "trust_rate": 0.5351245772795471,
+     "debt_drag": 9.041864924866616,
+     "paydown_rate": 0.9140463521771456,
+     "debt_per_output": 0.07858965090679546
+    },
+    "learning_flow_gap": 0.26627704622565734,
+    "reward_premium": -0.20407649018659385,
+    "pink_share_from_half": 0.035833333333333335,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.09238377487931716,
+     "verify_cost": 0.03462345619705995,
+     "pink_paydown": 0.32782062196353956,
+     "p_experiment": 0.3308270749487142,
+     "effect_sd": 0.09489839028112157,
+     "shade": 0.3079234210835452,
+     "trust_threshold": 0.5748147444171545,
+     "trust_rate": 0.2904403644125684,
+     "debt_drag": 18.384954382228,
+     "paydown_rate": 0.7409923917122354,
+     "debt_per_output": 0.05558377053570884
+    },
+    "learning_flow_gap": 0.3752718765634169,
+    "reward_premium": -0.23089696884389227,
+    "pink_share_from_half": 0.29916666666666664,
+    "invasion_threshold": 0.4166666666666667
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.12368899699955332,
+     "verify_cost": 0.017213997657277713,
+     "pink_paydown": 0.3279209331213594,
+     "p_experiment": 0.14768188305721763,
+     "effect_sd": 0.059176545714598745,
+     "shade": 0.23142927428865995,
+     "trust_threshold": 0.6180086603330632,
+     "trust_rate": 0.28064572393833864,
+     "debt_drag": 8.561942689437487,
+     "paydown_rate": 0.7017595056577965,
+     "debt_per_output": 0.07856557796809101
+    },
+    "learning_flow_gap": 0.14181967272081675,
+    "reward_premium": -0.07727057252190812,
+    "pink_share_from_half": 0.07875,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2795783394276164,
+     "verify_cost": 0.03613756514340144,
+     "pink_paydown": 0.3390408185355716,
+     "p_experiment": 0.13494395083842486,
+     "effect_sd": 0.08513783618585027,
+     "shade": 0.3171032492908634,
+     "trust_threshold": 0.6896457894552936,
+     "trust_rate": 0.5947960204579673,
+     "debt_drag": 5.221139690546501,
+     "paydown_rate": 0.9212749801922724,
+     "debt_per_output": 0.08812322408540738
+    },
+    "learning_flow_gap": 0.15954961433492304,
+    "reward_premium": -0.12500364152024152,
+    "pink_share_from_half": 0.0375,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.29292862914571166,
+     "verify_cost": 0.01684339539191032,
+     "pink_paydown": 0.3134251458140608,
+     "p_experiment": 0.32845570001199476,
+     "effect_sd": 0.06772380643192953,
+     "shade": 0.22084624507791145,
+     "trust_threshold": 0.5979740403189466,
+     "trust_rate": 0.5705229314951579,
+     "debt_drag": 9.142950927549123,
+     "paydown_rate": 0.5768307691045637,
+     "debt_per_output": 0.10919042785241875
+    },
+    "learning_flow_gap": 0.3219078990342439,
+    "reward_premium": -0.25652092517447933,
+    "pink_share_from_half": 0.05,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.19300894751283282,
+     "verify_cost": 0.0296273802516386,
+     "pink_paydown": 0.3897391383684251,
+     "p_experiment": 0.1722349643390685,
+     "effect_sd": 0.029249907310018433,
+     "shade": 0.10588660955726469,
+     "trust_threshold": 0.49291317976374055,
+     "trust_rate": 0.2710976420039079,
+     "debt_drag": 12.330945792782757,
+     "paydown_rate": 0.9848554835041728,
+     "debt_per_output": 0.09833052405494291
+    },
+    "learning_flow_gap": 0.14059650851624733,
+    "reward_premium": -0.01613684721291346,
+    "pink_share_from_half": 0.0058333333333333345,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.09521849415950334,
+     "verify_cost": 0.05561069547552312,
+     "pink_paydown": 0.23704736606284219,
+     "p_experiment": 0.19323211034050586,
+     "effect_sd": 0.026667113150543632,
+     "shade": 0.3445673280055427,
+     "trust_threshold": 0.3953111237675321,
+     "trust_rate": 0.4864018010980069,
+     "debt_drag": 11.439130264493887,
+     "paydown_rate": 1.078948486484956,
+     "debt_per_output": 0.10025611674847532
+    },
+    "learning_flow_gap": 0.0782590400454529,
+    "reward_premium": -0.023234306528215037,
+    "pink_share_from_half": 0.06208333333333334,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3231921929982326,
+     "verify_cost": 0.013558091004635477,
+     "pink_paydown": 0.27081076378484426,
+     "p_experiment": 0.19658870743525284,
+     "effect_sd": 0.055616585315706624,
+     "shade": 0.18681798271460984,
+     "trust_threshold": 0.417168260397614,
+     "trust_rate": 0.5876538819596451,
+     "debt_drag": 6.220651166657116,
+     "paydown_rate": 0.8469168171742885,
+     "debt_per_output": 0.1857765277088903
+    },
+    "learning_flow_gap": 0.24817607988363696,
+    "reward_premium": -0.12885052550317005,
+    "pink_share_from_half": 0.009166666666666667,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.211880317008579,
+     "verify_cost": 0.03228036602128358,
+     "pink_paydown": 0.3043580821517529,
+     "p_experiment": 0.14016451675814423,
+     "effect_sd": 0.04000597639016975,
+     "shade": 0.3805188349495491,
+     "trust_threshold": 0.539343772051529,
+     "trust_rate": 0.25304312690748487,
+     "debt_drag": 12.215920780575836,
+     "paydown_rate": 1.1903421131991332,
+     "debt_per_output": 0.08066453430535181
+    },
+    "learning_flow_gap": 0.1440329422716985,
+    "reward_premium": -0.030649476125341354,
+    "pink_share_from_half": 0.011666666666666669,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.32998333827533705,
+     "verify_cost": 0.05689849955414751,
+     "pink_paydown": 0.3081939598539078,
+     "p_experiment": 0.1484230569493284,
+     "effect_sd": 0.060453965595379126,
+     "shade": 0.4137261578168151,
+     "trust_threshold": 0.5640517962433711,
+     "trust_rate": 0.5290955679485578,
+     "debt_drag": 12.538636654577486,
+     "paydown_rate": 0.5046703436764566,
+     "debt_per_output": 0.05486742500966563
+    },
+    "learning_flow_gap": 0.5570943853837246,
+    "reward_premium": -0.0770862389419711,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.329302554129124,
+     "verify_cost": 0.036846043357282365,
+     "pink_paydown": 0.38190538058986623,
+     "p_experiment": 0.35382235953643715,
+     "effect_sd": 0.07317890554830486,
+     "shade": 0.33732219183298057,
+     "trust_threshold": 0.6101817245888679,
+     "trust_rate": 0.22695055125773955,
+     "debt_drag": 10.540662440828356,
+     "paydown_rate": 0.9491565796598864,
+     "debt_per_output": 0.12840989640182943
+    },
+    "learning_flow_gap": 0.3464053777079135,
+    "reward_premium": -0.27774030922879545,
+    "pink_share_from_half": 0.05625,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1082070618628353,
+     "verify_cost": 0.026225604120233136,
+     "pink_paydown": 0.2272356100591393,
+     "p_experiment": 0.35058148723053206,
+     "effect_sd": 0.03862461399939259,
+     "shade": 0.35924882913617673,
+     "trust_threshold": 0.3676466294848956,
+     "trust_rate": 0.20722847429330762,
+     "debt_drag": 5.622428831848325,
+     "paydown_rate": 0.752236048463435,
+     "debt_per_output": 0.17548197759353784
+    },
+    "learning_flow_gap": 0.6839663284700669,
+    "reward_premium": -0.13321792855696407,
+    "pink_share_from_half": 0.09083333333333334,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3682558129099502,
+     "verify_cost": 0.03689074192230439,
+     "pink_paydown": 0.3728015757077636,
+     "p_experiment": 0.29615567494277506,
+     "effect_sd": 0.09685084477576614,
+     "shade": 0.18355148028729185,
+     "trust_threshold": 0.402262275002105,
+     "trust_rate": 0.2713575560086351,
+     "debt_drag": 17.2880555040358,
+     "paydown_rate": 1.1552740748309365,
+     "debt_per_output": 0.16625370175849036
+    },
+    "learning_flow_gap": 0.39412497920934325,
+    "reward_premium": -0.2968275588687506,
+    "pink_share_from_half": 0.04375,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.38643523044279593,
+     "verify_cost": 0.010350823627662556,
+     "pink_paydown": 0.23232479774874282,
+     "p_experiment": 0.1457127926784637,
+     "effect_sd": 0.04974351603823553,
+     "shade": 0.24711520301434897,
+     "trust_threshold": 0.46073872768144497,
+     "trust_rate": 0.22083355594570553,
+     "debt_drag": 12.87454119058342,
+     "paydown_rate": 0.960296696413904,
+     "debt_per_output": 0.17206049410515584
+    },
+    "learning_flow_gap": 0.7820657393407227,
+    "reward_premium": -0.05838081540509219,
+    "pink_share_from_half": 0.004583333333333334,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1029787906845798,
+     "verify_cost": 0.059257330827429844,
+     "pink_paydown": 0.25166771670234456,
+     "p_experiment": 0.2253245717000957,
+     "effect_sd": 0.09258292047761016,
+     "shade": 0.15987397212278884,
+     "trust_threshold": 0.4690315867447188,
+     "trust_rate": 0.3083423439389121,
+     "debt_drag": 6.327393418585012,
+     "paydown_rate": 0.5309259021816424,
+     "debt_per_output": 0.08110776624686605
+    },
+    "learning_flow_gap": 0.4802046258882395,
+    "reward_premium": -0.1783457864393984,
+    "pink_share_from_half": 0.135,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.22975326932920825,
+     "verify_cost": 0.012313616891498937,
+     "pink_paydown": 0.239924934941474,
+     "p_experiment": 0.3830097301718898,
+     "effect_sd": 0.061373919470969034,
+     "shade": 0.21002173098872887,
+     "trust_threshold": 0.6920701078941682,
+     "trust_rate": 0.4716505391145249,
+     "debt_drag": 10.183171742076162,
+     "paydown_rate": 1.0918240237426735,
+     "debt_per_output": 0.05564848320926007
+    },
+    "learning_flow_gap": 0.30914981732799973,
+    "reward_premium": -0.24686197979070923,
+    "pink_share_from_half": 0.245,
+    "invasion_threshold": 0.3333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.16109328350304122,
+     "verify_cost": 0.057591608086590654,
+     "pink_paydown": 0.305402829884,
+     "p_experiment": 0.12869805416052643,
+     "effect_sd": 0.031579455916207734,
+     "shade": 0.47658692607634856,
+     "trust_threshold": 0.45225478544134945,
+     "trust_rate": 0.5495579901972549,
+     "debt_drag": 8.814816489659721,
+     "paydown_rate": 0.9095469785574128,
+     "debt_per_output": 0.08550701878490086
+    },
+    "learning_flow_gap": 0.027935271505141093,
+    "reward_premium": -0.008075692478698548,
+    "pink_share_from_half": 0.0037500000000000007,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.34702450797945045,
+     "verify_cost": 0.049694517441552094,
+     "pink_paydown": 0.3945690376193033,
+     "p_experiment": 0.24743028433377687,
+     "effect_sd": 0.08226781042433318,
+     "shade": 0.1369191990261873,
+     "trust_threshold": 0.5451116639109933,
+     "trust_rate": 0.4844255374282421,
+     "debt_drag": 16.188316252723407,
+     "paydown_rate": 0.6944207653367899,
+     "debt_per_output": 0.05252460754537205
+    },
+    "learning_flow_gap": 0.3360899533925134,
+    "reward_premium": -0.23432874264992762,
+    "pink_share_from_half": 0.04375,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2657113273795049,
+     "verify_cost": 0.04792992209551297,
+     "pink_paydown": 0.30745660750284104,
+     "p_experiment": 0.15369404387175822,
+     "effect_sd": 0.055364026102663624,
+     "shade": 0.1901315427962155,
+     "trust_threshold": 0.651199702288036,
+     "trust_rate": 0.4559229977144046,
+     "debt_drag": 14.163855710316158,
+     "paydown_rate": 1.0044277157106662,
+     "debt_per_output": 0.19750925789728507
+    },
+    "learning_flow_gap": 0.2236829843520755,
+    "reward_premium": -0.04630834243909507,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.38659772455876973,
+     "verify_cost": 0.010674815430035147,
+     "pink_paydown": 0.20920777354755815,
+     "p_experiment": 0.3985583398720941,
+     "effect_sd": 0.05291420684288447,
+     "shade": 0.39385273613258387,
+     "trust_threshold": 0.4515271476506717,
+     "trust_rate": 0.5083326167714171,
+     "debt_drag": 16.25423507000429,
+     "paydown_rate": 0.7071545163714168,
+     "debt_per_output": 0.1588203193052261
+    },
+    "learning_flow_gap": 0.8305373811496337,
+    "reward_premium": -0.302085809424244,
+    "pink_share_from_half": 0.05083333333333333,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.05840493834851206,
+     "verify_cost": 0.01228638818875213,
+     "pink_paydown": 0.30248585683750784,
+     "p_experiment": 0.3753788970923778,
+     "effect_sd": 0.09965010056184681,
+     "shade": 0.11912207875528674,
+     "trust_threshold": 0.4311903281694361,
+     "trust_rate": 0.20964580138361597,
+     "debt_drag": 18.28526363613556,
+     "paydown_rate": 0.7779949909543352,
+     "debt_per_output": 0.09748499768120372
+    },
+    "learning_flow_gap": 0.37174895831182725,
+    "reward_premium": -0.235871731448811,
+    "pink_share_from_half": 0.5304166666666668,
+    "invasion_threshold": 0.5
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.20278759972295057,
+     "verify_cost": 0.02924723876637049,
+     "pink_paydown": 0.3050696445899315,
+     "p_experiment": 0.12447307174549298,
+     "effect_sd": 0.03209835573034894,
+     "shade": 0.20680063230002343,
+     "trust_threshold": 0.34888950646944017,
+     "trust_rate": 0.5852907164719955,
+     "debt_drag": 7.311261660700472,
+     "paydown_rate": 1.1236789182220026,
+     "debt_per_output": 0.09519675687913201
+    },
+    "learning_flow_gap": 0.02645829430066949,
+    "reward_premium": -0.021881861664546393,
+    "pink_share_from_half": 0.0058333333333333345,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.39747586464141127,
+     "verify_cost": 0.017398806263636987,
+     "pink_paydown": 0.3152677770652138,
+     "p_experiment": 0.3111002271245542,
+     "effect_sd": 0.026998563460239468,
+     "shade": 0.319581906815813,
+     "trust_threshold": 0.4991152634986403,
+     "trust_rate": 0.5118104453782094,
+     "debt_drag": 10.512633114372003,
+     "paydown_rate": 0.8452539332313603,
+     "debt_per_output": 0.05382562328731376
+    },
+    "learning_flow_gap": 0.13472539175677797,
+    "reward_premium": -0.0885180213020691,
+    "pink_share_from_half": 0.010416666666666668,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.29230510449194724,
+     "verify_cost": 0.05830514958351239,
+     "pink_paydown": 0.3560916275802987,
+     "p_experiment": 0.33952998199099316,
+     "effect_sd": 0.08158705467688929,
+     "shade": 0.1923507825228065,
+     "trust_threshold": 0.6763104923291272,
+     "trust_rate": 0.1872067108429339,
+     "debt_drag": 12.118083957427821,
+     "paydown_rate": 1.074865344512879,
+     "debt_per_output": 0.15969551074503158
+    },
+    "learning_flow_gap": 0.36417140298019257,
+    "reward_premium": -0.2670470296064367,
+    "pink_share_from_half": 0.05666666666666667,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1351520277069655,
+     "verify_cost": 0.02469795919494934,
+     "pink_paydown": 0.308132540469768,
+     "p_experiment": 0.21434464103148157,
+     "effect_sd": 0.035859228252994174,
+     "shade": 0.210148260258604,
+     "trust_threshold": 0.5968630227686305,
+     "trust_rate": 0.35575886968342585,
+     "debt_drag": 12.65352729647047,
+     "paydown_rate": 0.5835804018070888,
+     "debt_per_output": 0.05368446197785033
+    },
+    "learning_flow_gap": 0.3088810817994707,
+    "reward_premium": -0.06535633656426158,
+    "pink_share_from_half": 0.02166666666666667,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3680820691556031,
+     "verify_cost": 0.0522568736535587,
+     "pink_paydown": 0.2984174931371102,
+     "p_experiment": 0.29591619884954,
+     "effect_sd": 0.07541729417040319,
+     "shade": 0.27930910712561763,
+     "trust_threshold": 0.3402317576651247,
+     "trust_rate": 0.16028587150650345,
+     "debt_drag": 16.176492929875344,
+     "paydown_rate": 1.0739329209748913,
+     "debt_per_output": 0.0598219797912906
+    },
+    "learning_flow_gap": 0.3405391543334341,
+    "reward_premium": -0.17513362347658432,
+    "pink_share_from_half": 0.019583333333333335,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.33435902794983097,
+     "verify_cost": 0.010951121617533597,
+     "pink_paydown": 0.37604659021546094,
+     "p_experiment": 0.25107079097682306,
+     "effect_sd": 0.062209278924225155,
+     "shade": 0.4982901136379597,
+     "trust_threshold": 0.5960726109529673,
+     "trust_rate": 0.38834018968839434,
+     "debt_drag": 17.735627094826903,
+     "paydown_rate": 0.8140551295013685,
+     "debt_per_output": 0.09254950559661226
+    },
+    "learning_flow_gap": 0.31755631539470275,
+    "reward_premium": -0.1733700180027612,
+    "pink_share_from_half": 0.017916666666666668,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.33119080372677984,
+     "verify_cost": 0.05102261268444299,
+     "pink_paydown": 0.3229320727054404,
+     "p_experiment": 0.18221957025582178,
+     "effect_sd": 0.09880411824764285,
+     "shade": 0.4243204600004059,
+     "trust_threshold": 0.3674640091404706,
+     "trust_rate": 0.4433029033608472,
+     "debt_drag": 13.714825512513082,
+     "paydown_rate": 0.5307941772776602,
+     "debt_per_output": 0.15179532811570265
+    },
+    "learning_flow_gap": 0.6383643948246727,
+    "reward_premium": -0.1695384906602976,
+    "pink_share_from_half": 0.006250000000000002,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.07944063216280843,
+     "verify_cost": 0.04378874411648039,
+     "pink_paydown": 0.3277491161900321,
+     "p_experiment": 0.3649884459179138,
+     "effect_sd": 0.046735980458213366,
+     "shade": 0.3305085750242117,
+     "trust_threshold": 0.591976393933858,
+     "trust_rate": 0.17114111951365046,
+     "debt_drag": 7.944231321450668,
+     "paydown_rate": 0.9207927415330672,
+     "debt_per_output": 0.17891098976956465
+    },
+    "learning_flow_gap": 0.2506617850709967,
+    "reward_premium": -0.11773971930917443,
+    "pink_share_from_half": 0.12416666666666668,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.19898530735401443,
+     "verify_cost": 0.05780736410089186,
+     "pink_paydown": 0.3990020744071452,
+     "p_experiment": 0.21822078212951412,
+     "effect_sd": 0.05241312568521155,
+     "shade": 0.361997258114941,
+     "trust_threshold": 0.5601190073390809,
+     "trust_rate": 0.5608902190441364,
+     "debt_drag": 8.002802908113846,
+     "paydown_rate": 1.145237644095359,
+     "debt_per_output": 0.12106670123429317
+    },
+    "learning_flow_gap": 0.26988253116036454,
+    "reward_premium": -0.08957985645017878,
+    "pink_share_from_half": 0.018333333333333333,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1544849693830369,
+     "verify_cost": 0.029379167634625017,
+     "pink_paydown": 0.24292860946977446,
+     "p_experiment": 0.18793548808025487,
+     "effect_sd": 0.08243798399192467,
+     "shade": 0.24392021510850653,
+     "trust_threshold": 0.6556122788782897,
+     "trust_rate": 0.45014860664392564,
+     "debt_drag": 11.044780244550417,
+     "paydown_rate": 0.7802141751275217,
+     "debt_per_output": 0.13737548325456606
+    },
+    "learning_flow_gap": 0.4937126342233451,
+    "reward_premium": -0.15227108028197325,
+    "pink_share_from_half": 0.13,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2614177347713497,
+     "verify_cost": 0.025354790990110468,
+     "pink_paydown": 0.20435134200048954,
+     "p_experiment": 0.27029493095651,
+     "effect_sd": 0.0492601703325207,
+     "shade": 0.41049181641873334,
+     "trust_threshold": 0.6548952862016515,
+     "trust_rate": 0.3053351826054891,
+     "debt_drag": 10.384672650137828,
+     "paydown_rate": 1.1906013868397998,
+     "debt_per_output": 0.16845477371801373
+    },
+    "learning_flow_gap": 0.29883232279661054,
+    "reward_premium": -0.13679419579885047,
+    "pink_share_from_half": 0.03166666666666667,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.32412078257505783,
+     "verify_cost": 0.022095793480534965,
+     "pink_paydown": 0.3848952526174517,
+     "p_experiment": 0.27743829252067637,
+     "effect_sd": 0.06021595438105728,
+     "shade": 0.19724985508087275,
+     "trust_threshold": 0.5791336112557433,
+     "trust_rate": 0.5062208300576395,
+     "debt_drag": 11.19961045296862,
+     "paydown_rate": 1.0339509373176377,
+     "debt_per_output": 0.15412783025790455
+    },
+    "learning_flow_gap": 0.3203603290822745,
+    "reward_premium": -0.18709523540607123,
+    "pink_share_from_half": 0.04166666666666667,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1474713130852952,
+     "verify_cost": 0.04416528493534901,
+     "pink_paydown": 0.2227668338860187,
+     "p_experiment": 0.2504513119524353,
+     "effect_sd": 0.06339559194806782,
+     "shade": 0.39800655038825483,
+     "trust_threshold": 0.6035043697440288,
+     "trust_rate": 0.40970323718083246,
+     "debt_drag": 5.257304794455939,
+     "paydown_rate": 0.5908161370121711,
+     "debt_per_output": 0.1429218471707061
+    },
+    "learning_flow_gap": 0.8301948464618762,
+    "reward_premium": -0.20590619831744875,
+    "pink_share_from_half": 0.0775,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.354310451353955,
+     "verify_cost": 0.013081903636853683,
+     "pink_paydown": 0.3596854055775589,
+     "p_experiment": 0.25086395695498276,
+     "effect_sd": 0.07563208085630002,
+     "shade": 0.11023740403747997,
+     "trust_threshold": 0.4615099363588442,
+     "trust_rate": 0.5689256765387737,
+     "debt_drag": 7.149980886409994,
+     "paydown_rate": 0.6458019202751328,
+     "debt_per_output": 0.10901023273138362
+    },
+    "learning_flow_gap": 0.23398439899347992,
+    "reward_premium": -0.23430131102764498,
+    "pink_share_from_half": 0.030833333333333334,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.21861984169718762,
+     "verify_cost": 0.012227551351968936,
+     "pink_paydown": 0.21539825886637917,
+     "p_experiment": 0.27882420476301595,
+     "effect_sd": 0.025290617617614246,
+     "shade": 0.19623124792218546,
+     "trust_threshold": 0.406699637233765,
+     "trust_rate": 0.2604593752571207,
+     "debt_drag": 18.863532583996466,
+     "paydown_rate": 0.6467331725914128,
+     "debt_per_output": 0.14760873207753872
+    },
+    "learning_flow_gap": 1.9613345462646754,
+    "reward_premium": -0.08087708546437795,
+    "pink_share_from_half": 0.022083333333333333,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.11645332263580906,
+     "verify_cost": 0.05617990258428472,
+     "pink_paydown": 0.3482300464898405,
+     "p_experiment": 0.16232622852408243,
+     "effect_sd": 0.06795035455465812,
+     "shade": 0.3220230488137016,
+     "trust_threshold": 0.302646417873025,
+     "trust_rate": 0.5399193688194379,
+     "debt_drag": 8.811725209214185,
+     "paydown_rate": 0.9892327489670144,
+     "debt_per_output": 0.06388868378143192
+    },
+    "learning_flow_gap": 0.22165716359331553,
+    "reward_premium": -0.07851695811415159,
+    "pink_share_from_half": 0.07833333333333334,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.21280566414383828,
+     "verify_cost": 0.02864063924708566,
+     "pink_paydown": 0.34285109300769057,
+     "p_experiment": 0.18272988120129563,
+     "effect_sd": 0.03290123380040202,
+     "shade": 0.20535602707194467,
+     "trust_threshold": 0.3220669838941809,
+     "trust_rate": 0.5953765053236754,
+     "debt_drag": 10.142678826737924,
+     "paydown_rate": 1.1235040404701775,
+     "debt_per_output": 0.12577756446161897
+    },
+    "learning_flow_gap": 0.15222401884475878,
+    "reward_premium": -0.031490173503568135,
+    "pink_share_from_half": 0.005000000000000001,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.376548685679041,
+     "verify_cost": 0.034306907891384616,
+     "pink_paydown": 0.23590244868638383,
+     "p_experiment": 0.17231307251177785,
+     "effect_sd": 0.05601472673375771,
+     "shade": 0.1463849486897147,
+     "trust_threshold": 0.560620017458065,
+     "trust_rate": 0.17902895224849172,
+     "debt_drag": 12.096875989481969,
+     "paydown_rate": 0.8809371418413687,
+     "debt_per_output": 0.19396481956235245
+    },
+    "learning_flow_gap": 0.8439058410729755,
+    "reward_premium": -0.0865221011734708,
+    "pink_share_from_half": 0.005416666666666668,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.19779786852760695,
+     "verify_cost": 0.05424036690405766,
+     "pink_paydown": 0.30001682562804655,
+     "p_experiment": 0.2853499401324352,
+     "effect_sd": 0.0881104529629679,
+     "shade": 0.3163278291856143,
+     "trust_threshold": 0.6844624249041837,
+     "trust_rate": 0.5492969701378569,
+     "debt_drag": 10.863769769531373,
+     "paydown_rate": 1.0159897506864213,
+     "debt_per_output": 0.07416421048643547
+    },
+    "learning_flow_gap": 0.34164984906773815,
+    "reward_premium": -0.2317344174096028,
+    "pink_share_from_half": 0.07791666666666666,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1328988097691542,
+     "verify_cost": 0.05381806104609331,
+     "pink_paydown": 0.25760281699539744,
+     "p_experiment": 0.37935892242250535,
+     "effect_sd": 0.037523909476958,
+     "shade": 0.29222733599044604,
+     "trust_threshold": 0.3744397197746046,
+     "trust_rate": 0.47738729950631653,
+     "debt_drag": 15.078293051489698,
+     "paydown_rate": 0.7158716589080266,
+     "debt_per_output": 0.0750463331385344
+    },
+    "learning_flow_gap": 0.33961223469449614,
+    "reward_premium": -0.10559334877839369,
+    "pink_share_from_half": 0.03625,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3796403529342657,
+     "verify_cost": 0.04354522738717286,
+     "pink_paydown": 0.320573963655967,
+     "p_experiment": 0.31243730580156764,
+     "effect_sd": 0.025661405651263583,
+     "shade": 0.14120642518773946,
+     "trust_threshold": 0.6406483767765121,
+     "trust_rate": 0.30587266304983707,
+     "debt_drag": 16.219273237958376,
+     "paydown_rate": 1.1262071941925418,
+     "debt_per_output": 0.19177313618930059
+    },
+    "learning_flow_gap": 0.22075915995884443,
+    "reward_premium": -0.012282172146999386,
+    "pink_share_from_half": 0.004583333333333334,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3958555474488575,
+     "verify_cost": 0.05424975695976669,
+     "pink_paydown": 0.25768307204083307,
+     "p_experiment": 0.33401481524304666,
+     "effect_sd": 0.07941669004167148,
+     "shade": 0.26465809489013514,
+     "trust_threshold": 0.6316512317940257,
+     "trust_rate": 0.34398045455680837,
+     "debt_drag": 7.513952652677487,
+     "paydown_rate": 0.9110317967464052,
+     "debt_per_output": 0.06935538082036583
+    },
+    "learning_flow_gap": 0.2903347654815022,
+    "reward_premium": -0.3187570913115406,
+    "pink_share_from_half": 0.06125,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3802888476322467,
+     "verify_cost": 0.014776787436410012,
+     "pink_paydown": 0.2601296898637881,
+     "p_experiment": 0.21359360320753756,
+     "effect_sd": 0.03357921124935944,
+     "shade": 0.2619626777703893,
+     "trust_threshold": 0.48190860319202855,
+     "trust_rate": 0.15982820696941655,
+     "debt_drag": 6.181039958252642,
+     "paydown_rate": 0.8508804620071154,
+     "debt_per_output": 0.0949567387025145
+    },
+    "learning_flow_gap": 0.08165348980614934,
+    "reward_premium": -0.056427735051116965,
+    "pink_share_from_half": 0.004583333333333334,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.34575515882679664,
+     "verify_cost": 0.011883571145838292,
+     "pink_paydown": 0.3851551723544446,
+     "p_experiment": 0.1351694855989183,
+     "effect_sd": 0.028625098858579473,
+     "shade": 0.30411470635908505,
+     "trust_threshold": 0.6664648224849289,
+     "trust_rate": 0.42362457017330224,
+     "debt_drag": 7.856318135652209,
+     "paydown_rate": 0.9105662449816612,
+     "debt_per_output": 0.12635905510145234
+    },
+    "learning_flow_gap": 0.04938105680490261,
+    "reward_premium": -0.011499473304760484,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.0676615733330778,
+     "verify_cost": 0.037409457922506835,
+     "pink_paydown": 0.36051070728754897,
+     "p_experiment": 0.33313456432720623,
+     "effect_sd": 0.04958667366857929,
+     "shade": 0.21676117172895437,
+     "trust_threshold": 0.46577322732414994,
+     "trust_rate": 0.3988611278410684,
+     "debt_drag": 6.156776889268108,
+     "paydown_rate": 0.6120545077105944,
+     "debt_per_output": 0.06899761516330652
+    },
+    "learning_flow_gap": 0.1997031866060169,
+    "reward_premium": -0.1271199854495689,
+    "pink_share_from_half": 0.21958333333333332,
+    "invasion_threshold": 0.3333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.27487155137498326,
+     "verify_cost": 0.0403116215733838,
+     "pink_paydown": 0.3784059236039252,
+     "p_experiment": 0.17912454086726365,
+     "effect_sd": 0.05211088185550314,
+     "shade": 0.4970730372749451,
+     "trust_threshold": 0.42806673867130257,
+     "trust_rate": 0.4351425980185416,
+     "debt_drag": 7.767005922256942,
+     "paydown_rate": 1.0442959326058385,
+     "debt_per_output": 0.06828994296618164
+    },
+    "learning_flow_gap": 0.19968477946018778,
+    "reward_premium": -0.07981290969922973,
+    "pink_share_from_half": 0.010416666666666668,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3377813295616374,
+     "verify_cost": 0.026849203633769483,
+     "pink_paydown": 0.33476301933662234,
+     "p_experiment": 0.3196182428464708,
+     "effect_sd": 0.042228608445394805,
+     "shade": 0.20929178294409934,
+     "trust_threshold": 0.31391289908232667,
+     "trust_rate": 0.34058818077217656,
+     "debt_drag": 11.206513975741114,
+     "paydown_rate": 0.9008268218789884,
+     "debt_per_output": 0.06951539052201443
+    },
+    "learning_flow_gap": 0.2501803552028608,
+    "reward_premium": -0.13253655576994638,
+    "pink_share_from_half": 0.027916666666666666,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.14155773040375957,
+     "verify_cost": 0.026737930278620738,
+     "pink_paydown": 0.33030975563579645,
+     "p_experiment": 0.18874096240556593,
+     "effect_sd": 0.08030686230588951,
+     "shade": 0.30802073668251473,
+     "trust_threshold": 0.5997192582855317,
+     "trust_rate": 0.48877488774227884,
+     "debt_drag": 8.672182691302442,
+     "paydown_rate": 1.0501951246298245,
+     "debt_per_output": 0.11032821191115141
+    },
+    "learning_flow_gap": 0.2717218037799388,
+    "reward_premium": -0.135140871825414,
+    "pink_share_from_half": 0.11541666666666668,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3368324046804696,
+     "verify_cost": 0.03643609763487331,
+     "pink_paydown": 0.36110426850986677,
+     "p_experiment": 0.2605821174196521,
+     "effect_sd": 0.0320659895586431,
+     "shade": 0.2929636246544539,
+     "trust_threshold": 0.3253049117071921,
+     "trust_rate": 0.5009152066871466,
+     "debt_drag": 17.605516035660116,
+     "paydown_rate": 0.5569669929566112,
+     "debt_per_output": 0.16450140914368377
+    },
+    "learning_flow_gap": 0.8838483223832522,
+    "reward_premium": -0.006020193608575023,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2101666591399129,
+     "verify_cost": 0.0427885336642898,
+     "pink_paydown": 0.3302616019472789,
+     "p_experiment": 0.18499922844807615,
+     "effect_sd": 0.08682252851331741,
+     "shade": 0.10577487596252677,
+     "trust_threshold": 0.6964665739894834,
+     "trust_rate": 0.344056987757365,
+     "debt_drag": 19.096894165241487,
+     "paydown_rate": 0.6395572779991936,
+     "debt_per_output": 0.18016841494007402
+    },
+    "learning_flow_gap": 0.5983119407414138,
+    "reward_premium": -0.13914830708650366,
+    "pink_share_from_half": 0.016666666666666666,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.13894008185967383,
+     "verify_cost": 0.053217746785534426,
+     "pink_paydown": 0.34897495712440896,
+     "p_experiment": 0.36955735514857957,
+     "effect_sd": 0.07596888211628877,
+     "shade": 0.14351790687458568,
+     "trust_threshold": 0.33313373073599656,
+     "trust_rate": 0.453652703623589,
+     "debt_drag": 16.576688947950277,
+     "paydown_rate": 1.0988417027296011,
+     "debt_per_output": 0.15328247229877434
+    },
+    "learning_flow_gap": 0.38608217272633655,
+    "reward_premium": -0.21418928215361518,
+    "pink_share_from_half": 0.09041666666666667,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.390423269827479,
+     "verify_cost": 0.024851063096841264,
+     "pink_paydown": 0.2682181348498827,
+     "p_experiment": 0.11714703365453169,
+     "effect_sd": 0.08873192299719485,
+     "shade": 0.19592487638966502,
+     "trust_threshold": 0.5877429425849299,
+     "trust_rate": 0.44475224189068674,
+     "debt_drag": 16.098234589005784,
+     "paydown_rate": 0.8592126216794984,
+     "debt_per_output": 0.06337352772132904
+    },
+    "learning_flow_gap": 0.2380269296514983,
+    "reward_premium": -0.12746727138029612,
+    "pink_share_from_half": 0.02,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.3531918454088637,
+     "verify_cost": 0.058066286156397195,
+     "pink_paydown": 0.2209499691810984,
+     "p_experiment": 0.3954574357390416,
+     "effect_sd": 0.0720251894890184,
+     "shade": 0.427376888316084,
+     "trust_threshold": 0.6578425209954191,
+     "trust_rate": 0.5135061942532744,
+     "debt_drag": 11.74146315912721,
+     "paydown_rate": 0.9777062324773238,
+     "debt_per_output": 0.058267495558071
+    },
+    "learning_flow_gap": 0.3348962208682401,
+    "reward_premium": -0.3299948615303069,
+    "pink_share_from_half": 0.051666666666666666,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.184475958591647,
+     "verify_cost": 0.032103780010068736,
+     "pink_paydown": 0.2017687092124293,
+     "p_experiment": 0.34342879509165825,
+     "effect_sd": 0.0840630692624681,
+     "shade": 0.28014935640370453,
+     "trust_threshold": 0.41128115710837887,
+     "trust_rate": 0.18919767352417333,
+     "debt_drag": 19.581793703077178,
+     "paydown_rate": 0.576914948100562,
+     "debt_per_output": 0.05724430831419039
+    },
+    "learning_flow_gap": 0.5211183219617855,
+    "reward_premium": -0.2468003206512443,
+    "pink_share_from_half": 0.06291666666666668,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.17170953653199222,
+     "verify_cost": 0.05771666034981239,
+     "pink_paydown": 0.208455742416372,
+     "p_experiment": 0.12042198684505444,
+     "effect_sd": 0.04685074189046772,
+     "shade": 0.27502614603028364,
+     "trust_threshold": 0.600979184508929,
+     "trust_rate": 0.2645293404107525,
+     "debt_drag": 10.99068649038086,
+     "paydown_rate": 1.0738545620350721,
+     "debt_per_output": 0.08417634330814072
+    },
+    "learning_flow_gap": 0.12193886159405576,
+    "reward_premium": -0.0305310437911809,
+    "pink_share_from_half": 0.009166666666666668,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.13120046826535128,
+     "verify_cost": 0.05166261295499616,
+     "pink_paydown": 0.3457372828231816,
+     "p_experiment": 0.38756134018005806,
+     "effect_sd": 0.08715985170204012,
+     "shade": 0.37136316513449497,
+     "trust_threshold": 0.3287728806281302,
+     "trust_rate": 0.1954384182993594,
+     "debt_drag": 8.6648775017514,
+     "paydown_rate": 1.0475003265030283,
+     "debt_per_output": 0.1008258994941851
+    },
+    "learning_flow_gap": 0.3398773047198928,
+    "reward_premium": -0.22139582289848161,
+    "pink_share_from_half": 0.04625,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.0686054830156091,
+     "verify_cost": 0.05918638619568787,
+     "pink_paydown": 0.2755238646732163,
+     "p_experiment": 0.11386467828353514,
+     "effect_sd": 0.08286315361018998,
+     "shade": 0.3886750589651423,
+     "trust_threshold": 0.4227777844584126,
+     "trust_rate": 0.20178078981809872,
+     "debt_drag": 16.244333814129966,
+     "paydown_rate": 0.5426544011109573,
+     "debt_per_output": 0.1608837780452398
+    },
+    "learning_flow_gap": 1.1550217714673998,
+    "reward_premium": -0.147569912250863,
+    "pink_share_from_half": 0.11041666666666668,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2302327330457558,
+     "verify_cost": 0.05595046470091234,
+     "pink_paydown": 0.26953850728256434,
+     "p_experiment": 0.36421809970894525,
+     "effect_sd": 0.07053577979578352,
+     "shade": 0.22877022897155525,
+     "trust_threshold": 0.5703278453385736,
+     "trust_rate": 0.32363987016072815,
+     "debt_drag": 10.635931560426506,
+     "paydown_rate": 0.6562553272107643,
+     "debt_per_output": 0.13484241683519235
+    },
+    "learning_flow_gap": 0.37514345104059643,
+    "reward_premium": -0.23817215258453653,
+    "pink_share_from_half": 0.02791666666666667,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1990603085274264,
+     "verify_cost": 0.028708003084420036,
+     "pink_paydown": 0.20683702110118093,
+     "p_experiment": 0.3729723118656848,
+     "effect_sd": 0.04520601073440249,
+     "shade": 0.4922451369809677,
+     "trust_threshold": 0.38449292306658034,
+     "trust_rate": 0.1533776890464325,
+     "debt_drag": 19.64849086577623,
+     "paydown_rate": 0.9678258085184103,
+     "debt_per_output": 0.16639217360855985
+    },
+    "learning_flow_gap": 0.6966652905349378,
+    "reward_premium": -0.12911022888312365,
+    "pink_share_from_half": 0.018750000000000003,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.19286269748144402,
+     "verify_cost": 0.010015305981659863,
+     "pink_paydown": 0.3573814538710933,
+     "p_experiment": 0.3773485890818583,
+     "effect_sd": 0.057989403680333076,
+     "shade": 0.1352740573609954,
+     "trust_threshold": 0.42778471390642675,
+     "trust_rate": 0.5760986554528832,
+     "debt_drag": 5.166083800962889,
+     "paydown_rate": 0.7645803004736376,
+     "debt_per_output": 0.07411168187973803
+    },
+    "learning_flow_gap": 0.23382466153348797,
+    "reward_premium": -0.21494091172683386,
+    "pink_share_from_half": 0.11583333333333332,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.31468565671410803,
+     "verify_cost": 0.05036374568372349,
+     "pink_paydown": 0.30071092816352907,
+     "p_experiment": 0.31823140098923786,
+     "effect_sd": 0.09844900382605862,
+     "shade": 0.2176428652188816,
+     "trust_threshold": 0.514097959167895,
+     "trust_rate": 0.5355366516532134,
+     "debt_drag": 6.341874118315117,
+     "paydown_rate": 1.0438070580001604,
+     "debt_per_output": 0.09377635804355461
+    },
+    "learning_flow_gap": 0.30668678314891623,
+    "reward_premium": -0.32575508330609154,
+    "pink_share_from_half": 0.0725,
+    "invasion_threshold": 0.25
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.1334224720824355,
+     "verify_cost": 0.017309812132371535,
+     "pink_paydown": 0.29424000267609546,
+     "p_experiment": 0.28493880097667296,
+     "effect_sd": 0.04712970777950347,
+     "shade": 0.31179424760251184,
+     "trust_threshold": 0.3510250591716168,
+     "trust_rate": 0.43032247983606886,
+     "debt_drag": 11.926829555142952,
+     "paydown_rate": 0.5511094415266996,
+     "debt_per_output": 0.13019486972228062
+    },
+    "learning_flow_gap": 0.7904737987306236,
+    "reward_premium": -0.13745134944036416,
+    "pink_share_from_half": 0.06,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2662210303390667,
+     "verify_cost": 0.02810073935654707,
+     "pink_paydown": 0.3033154207021058,
+     "p_experiment": 0.26614684483542606,
+     "effect_sd": 0.060297646214885973,
+     "shade": 0.14033490471576626,
+     "trust_threshold": 0.31267137222483976,
+     "trust_rate": 0.314854711151484,
+     "debt_drag": 15.074180619717682,
+     "paydown_rate": 1.0766093437550452,
+     "debt_per_output": 0.1276262444618576
+    },
+    "learning_flow_gap": 0.31243792869094245,
+    "reward_premium": -0.13565836918832663,
+    "pink_share_from_half": 0.023333333333333334,
+    "invasion_threshold": 0.08333333333333333
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.2249753898190081,
+     "verify_cost": 0.04453803395687046,
+     "pink_paydown": 0.263593693297511,
+     "p_experiment": 0.37771056227479605,
+     "effect_sd": 0.061529145306255126,
+     "shade": 0.2322690826263495,
+     "trust_threshold": 0.666676946098822,
+     "trust_rate": 0.2762481024416247,
+     "debt_drag": 14.0489753715114,
+     "paydown_rate": 0.7394156236925188,
+     "debt_per_output": 0.19158200501924266
+    },
+    "learning_flow_gap": 0.5238846779682175,
+    "reward_premium": -0.21380680247035694,
+    "pink_share_from_half": 0.04291666666666666,
+    "invasion_threshold": 0.0
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.28215875724482764,
+     "verify_cost": 0.012354835396933612,
+     "pink_paydown": 0.3456592346911608,
+     "p_experiment": 0.1599040377129397,
+     "effect_sd": 0.06692934659520486,
+     "shade": 0.36397466829057057,
+     "trust_threshold": 0.5804608434059835,
+     "trust_rate": 0.5039739139782452,
+     "debt_drag": 13.19633361080244,
+     "paydown_rate": 0.9936536493953003,
+     "debt_per_output": 0.052983554716292014
+    },
+    "learning_flow_gap": 0.25072185319471046,
+    "reward_premium": -0.1263189925467026,
+    "pink_share_from_half": 0.06,
+    "invasion_threshold": 0.16666666666666666
+   },
+   {
+    "params": {
+     "local_weight_remedy": 0.25129718828072434,
+     "verify_cost": 0.04141754139548552,
+     "pink_paydown": 0.38134978436400424,
+     "p_experiment": 0.22194275605977332,
+     "effect_sd": 0.03147373232099873,
+     "shade": 0.32672415564010376,
+     "trust_threshold": 0.46528062235464573,
+     "trust_rate": 0.4047039679321892,
+     "debt_drag": 5.826537215757515,
+     "paydown_rate": 0.5579808781841025,
+     "debt_per_output": 0.13605672571831476
+    },
+    "learning_flow_gap": 0.18092771316937892,
+    "reward_premium": -0.02069539351419431,
+    "pink_share_from_half": 0.0012500000000000005,
+    "invasion_threshold": 0.0
+   }
+  ]
+ }
+}

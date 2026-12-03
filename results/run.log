@@ -1,0 +1,37 @@
+testing on, shared reward on, long-term on, spread on                       {'pink_orgs_out_learn': True, 'defection_does_not_pay': True, 'pink_share_holds': False}  (7s)
+testing on, shared reward on, long-term on, spread off                      {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (6s)
+testing on, shared reward on, long-term off, spread on                      {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing on, shared reward on, long-term off, spread off                     {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (6s)
+testing on, shared reward off, long-term on, spread on                      {'pink_orgs_out_learn': True, 'defection_does_not_pay': True, 'pink_share_holds': False}  (7s)
+testing on, shared reward off, long-term on, spread off                     {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (6s)
+testing on, shared reward off, long-term off, spread on                     {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing on, shared reward off, long-term off, spread off                    {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (6s)
+testing off, shared reward on, long-term on, spread on                      {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward on, long-term on, spread off                     {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward on, long-term off, spread on                     {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward on, long-term off, spread off                    {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward off, long-term on, spread on                     {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward off, long-term on, spread off                    {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward off, long-term off, spread on                    {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+testing off, shared reward off, long-term off, spread off                   {'pink_orgs_out_learn': True, 'defection_does_not_pay': False, 'pink_share_holds': False}  (7s)
+{
+ "all_on_checks": {
+  "pink_orgs_out_learn": true,
+  "defection_does_not_pay": true,
+  "pink_share_holds": false
+ },
+ "wager_holds_with_all_on": false,
+ "reversed_when_switched_off": {
+  "testing": [
+   "defection_does_not_pay"
+  ],
+  "shared_reward": [],
+  "long_term": [
+   "defection_does_not_pay"
+  ]
+ },
+ "each_condition_matters": false,
+ "black_hats_win_somewhere": true,
+ "evidence_for_wager": false,
+ "evidence_against_wager": false
+}
