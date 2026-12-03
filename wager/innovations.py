@@ -13,7 +13,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from .adversaries import score
-from .world import KINDS, RewardModel, World
+from .world import KINDS, RING, RewardModel, World
 
 ARMS = {
     "One throughput number, no bonus": RewardModel(),
@@ -30,3 +30,21 @@ def compare(world: World | None = None, **kw) -> dict:
     return {arm: {kname: score(replace(world, reward=rm), kind, **kw)
                   for kname, kind in KINDS.items()}
             for arm, rm in ARMS.items()}
+
+
+BASES = {
+    "Re-executed effect times take-up": "verified",
+    "Claimed effect times take-up": "claimed",
+    "Gain its adopters actually saw, times take-up": "outcome",
+    "A fixed amount per practice published": "count",
+}
+
+
+def ring_test(world: World | None = None, share: float = 0.1, **kw) -> dict:
+    """A credit ring against three ways of paying the innovation bonus."""
+    world = replace(world or World(), p_learning_practice=0.25)
+    res = {"No bonus": score(replace(world, reward=RewardModel()), RING, **kw)}
+    for name, basis in BASES.items():
+        rm = RewardModel(innovation_share=share, innovation_basis=basis)
+        res[name] = score(replace(world, reward=rm), RING, **kw)
+    return res

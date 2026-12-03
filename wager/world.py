@@ -27,6 +27,7 @@ OPEN = 1        # defects openly from the first turn
 PATIENT = 2     # behaves until trusted, cashes in until shut out, then repeats
 CARTEL = 3      # as OPEN, but cartel members share their real learnings with each other
 FREERIDER = 4   # tells no lies: pays no debt, shares nothing, checks nothing
+RING = 5        # as OPEN, but publishes a large fake practice every turn to farm credit
 KINDS = {"open": OPEN, "patient": PATIENT, "cartel": CARTEL, "freerider": FREERIDER}
 
 
@@ -63,6 +64,10 @@ class RewardModel:
     innovation_share: float = 0.0
     innovation_on: str = "both"     # "workflow", "learning" or "both"
     credit_decay: float = 0.8       # how much of an author's credit carries to the next turn
+    # What earns credit: "verified" re-executed effect times take-up, "claimed"
+    # effect times take-up, "outcome" (the gain its adopters actually saw, times
+    # take-up), or a plain "count" of practices published.
+    innovation_basis: str = "verified"
 
 
 @dataclass(frozen=True)
@@ -123,6 +128,7 @@ class World:
     patience: int = 5           # turns a patient black hat behaves before cashing in
     patient_trust: float = 0.9  # public trust it waits for
     treaty_counts: bool = False # audited failure to pay the debt share costs trust
+    ring_claim: float = 0.12    # effect a credit ring claims for its fake practices
 
     # Strategy switching (drift experiments only)
     imitation_rate: float = 0.1
@@ -247,7 +253,8 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             meta = np.zeros((R, N), dtype=bool)
 
         black = kind > PINK
-        shady = (kind == OPEN) | (kind == CARTEL) | ((kind == PATIENT) & cashing)   # lies
+        ring = kind == RING
+        shady = (kind == OPEN) | (kind == CARTEL) | ring | ((kind == PATIENT) & cashing)   # lies
         idle = shady | (kind == FREERIDER)       # pays no debt, shares and checks nothing
         cartel = kind == CARTEL
 
@@ -262,8 +269,11 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         found_good = ran & (obs > 0)
         publish_true = found_good & ~idle               # pink shares what works
         publish_fake = ran & (obs <= 0) & shady         # black dresses up failures
+        invented = ring & ~found_good & ~publish_fake    # a ring invents one when it has none
+        effect = np.where(invented, -np.abs(effect), effect)   # an invented practice is junk
+        publish_fake = publish_fake | invented
         published = publish_true | publish_fake
-        claim = np.where(publish_fake, w.fake_claim, obs)
+        claim = np.where(publish_fake, np.where(ring, w.ring_claim, w.fake_claim), obs)
 
         # ---- who re-executes whose report and claim ----
         if cond.testing:
@@ -343,8 +353,16 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
 
         # ---- innovation credit: measured effect times take-up ----
         if rm.innovation_share > 0:
-            measured = np.where(checked, verified, claim) if cond.testing else claim
-            earned = in_store * np.maximum(measured, 0.0) * adopt.sum(axis=1)
+            if rm.innovation_basis == "count":
+                earned = published.astype(float)
+            else:
+                takers = adopt.sum(axis=1)
+                measured = claim
+                if cond.testing and rm.innovation_basis == "verified":
+                    measured = np.where(checked, verified, claim)
+                elif rm.innovation_basis == "outcome":   # what it did for those who took it up
+                    measured = effect + r_experience[:, 0, :] / np.sqrt(np.maximum(takers, 1))
+                earned = in_store * np.maximum(measured, 0.0) * takers
             if rm.innovation_on == "workflow":
                 earned = earned * ~meta
             elif rm.innovation_on == "learning":

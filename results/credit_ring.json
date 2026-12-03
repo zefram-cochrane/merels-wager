@@ -1,0 +1,79 @@
+{
+ "0.1": {
+  "No bonus": {
+   "lone_reward_premium": -0.10606290216256758,
+   "lone_skill_premium": -0.6116059527077219,
+   "learning_flow_gap_4": 0.33378621890559973,
+   "throughput_gap_4": 0.4264543941495264,
+   "pay_edge_over_pinks_4": 2.220446049250313e-16,
+   "deceit_caught_4": 0.944027101045986,
+   "share_ever_shut_out_4": 1.0,
+   "pink_from_one": 0.9166666666666666,
+   "pink_from_three": 0.75,
+   "pink_from_half": 0.5,
+   "league_start_pink": 0.5141666666666667,
+   "league_final_pink": 0.7615277777777779,
+   "league_throughput_vs_all_pink": 0.12494868407879758
+  },
+  "Re-executed effect times take-up": {
+   "lone_reward_premium": -0.1882234293171495,
+   "lone_skill_premium": -0.6116059527077219,
+   "learning_flow_gap_4": 0.33378621890559973,
+   "throughput_gap_4": 0.4264543941495264,
+   "pay_edge_over_pinks_4": 0.0028414863791219602,
+   "deceit_caught_4": 0.944027101045986,
+   "share_ever_shut_out_4": 1.0,
+   "pink_from_one": 0.9980555555555555,
+   "pink_from_three": 0.8945833333333333,
+   "pink_from_half": 0.03652777777777778,
+   "league_start_pink": 0.5141666666666667,
+   "league_final_pink": 0.6775,
+   "league_throughput_vs_all_pink": 0.1653958676608192
+  },
+  "Claimed effect times take-up": {
+   "lone_reward_premium": -0.18825309603545382,
+   "lone_skill_premium": -0.6116059527077219,
+   "learning_flow_gap_4": 0.33378621890559973,
+   "throughput_gap_4": 0.4264543941495264,
+   "pay_edge_over_pinks_4": 0.006139458874576675,
+   "deceit_caught_4": 0.944027101045986,
+   "share_ever_shut_out_4": 1.0,
+   "pink_from_one": 0.9981944444444446,
+   "pink_from_three": 0.8930555555555554,
+   "pink_from_half": 0.03972222222222223,
+   "league_start_pink": 0.5141666666666667,
+   "league_final_pink": 0.67625,
+   "league_throughput_vs_all_pink": 0.16294521373517024
+  },
+  "Gain its adopters actually saw, times take-up": {
+   "lone_reward_premium": -0.1874306253496064,
+   "lone_skill_premium": -0.6116059527077219,
+   "learning_flow_gap_4": 0.33378621890559973,
+   "throughput_gap_4": 0.4264543941495264,
+   "pay_edge_over_pinks_4": -0.12917499663947807,
+   "deceit_caught_4": 0.944027101045986,
+   "share_ever_shut_out_4": 1.0,
+   "pink_from_one": 0.9977777777777778,
+   "pink_from_three": 0.9944444444444444,
+   "pink_from_half": 0.7486111111111111,
+   "league_start_pink": 0.5141666666666667,
+   "league_final_pink": 0.8718055555555554,
+   "league_throughput_vs_all_pink": 0.1781007483926938
+  },
+  "A fixed amount per practice published": {
+   "lone_reward_premium": 0.2086413852988281,
+   "lone_skill_premium": -0.6116059527077219,
+   "learning_flow_gap_4": 0.33378621890559973,
+   "throughput_gap_4": 0.4264543941495264,
+   "pay_edge_over_pinks_4": 0.21663155737002437,
+   "deceit_caught_4": 0.944027101045986,
+   "share_ever_shut_out_4": 1.0,
+   "pink_from_one": 0.2438888888888889,
+   "pink_from_three": 0.019444444444444448,
+   "pink_from_half": 0.003055555555555557,
+   "league_start_pink": 0.5141666666666667,
+   "league_final_pink": 0.30625,
+   "league_throughput_vs_all_pink": 0.053985950202734105
+  }
+ }
+}

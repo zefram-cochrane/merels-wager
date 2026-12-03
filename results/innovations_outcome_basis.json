@@ -1,0 +1,62 @@
+{
+ "open": {
+  "lone_reward_premium": -0.17672396757987743,
+  "lone_skill_premium": -0.601677800980699,
+  "learning_flow_gap_4": 0.27300768183407265,
+  "throughput_gap_4": 0.37341959624141696,
+  "pay_edge_over_pinks_4": -0.12744162411686222,
+  "deceit_caught_4": 0.9301941656505018,
+  "share_ever_shut_out_4": 1.0,
+  "pink_from_one": 0.9969444444444444,
+  "pink_from_three": 0.9930555555555555,
+  "pink_from_half": 0.9570833333333333,
+  "league_start_pink": 0.5141666666666667,
+  "league_final_pink": 0.9288888888888888,
+  "league_throughput_vs_all_pink": 0.18481620334757173
+ },
+ "patient": {
+  "lone_reward_premium": -0.03868151585709323,
+  "lone_skill_premium": -0.1190203124988394,
+  "learning_flow_gap_4": 0.09282480480012027,
+  "throughput_gap_4": 0.08744398417052483,
+  "pay_edge_over_pinks_4": -0.027059240900507597,
+  "deceit_caught_4": 0.9479985035540591,
+  "share_ever_shut_out_4": 1.0,
+  "pink_from_one": 0.9595833333333333,
+  "pink_from_three": 0.8490277777777779,
+  "pink_from_half": 0.6519444444444443,
+  "league_start_pink": 0.5141666666666667,
+  "league_final_pink": 0.698888888888889,
+  "league_throughput_vs_all_pink": 0.4136906425672708
+ },
+ "cartel": {
+  "lone_reward_premium": -0.17672396757987743,
+  "lone_skill_premium": -0.601677800980699,
+  "learning_flow_gap_4": 0.2515789080780976,
+  "throughput_gap_4": 0.35577266321100864,
+  "pay_edge_over_pinks_4": -0.12608139522514816,
+  "deceit_caught_4": 0.9283415933131148,
+  "share_ever_shut_out_4": 1.0,
+  "pink_from_one": 0.9969444444444444,
+  "pink_from_three": 0.9927777777777778,
+  "pink_from_half": 0.95125,
+  "league_start_pink": 0.5141666666666667,
+  "league_final_pink": 0.9268055555555557,
+  "league_throughput_vs_all_pink": 0.20257431827709643
+ },
+ "freerider": {
+  "lone_reward_premium": -0.15857768259584368,
+  "lone_skill_premium": -0.0577351786545589,
+  "learning_flow_gap_4": 0.19737432014401105,
+  "throughput_gap_4": 0.31812545212300175,
+  "pay_edge_over_pinks_4": -0.13922194303801583,
+  "deceit_caught_4": 0.0,
+  "share_ever_shut_out_4": 0.0,
+  "pink_from_one": 0.9977777777777778,
+  "pink_from_three": 0.9951388888888888,
+  "pink_from_half": 0.9795833333333334,
+  "league_start_pink": 0.5141666666666667,
+  "league_final_pink": 0.9486111111111112,
+  "league_throughput_vs_all_pink": 0.26995502842909397
+ }
+}
