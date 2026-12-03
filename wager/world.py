@@ -58,6 +58,11 @@ class RewardModel:
     rollover: bool = True           # unearned bonus stays on offer next quarter
     minigame_share: float = 0.0     # share of each bonus payout run as team mini-games
     minigame_growth: float = 0.15   # a stream wins by growing its numbers this much in a quarter
+    # Innovation bonus: a share of the pool paid to the authors of shared
+    # practices, by re-executed effect times the number of agents who took them up.
+    innovation_share: float = 0.0
+    innovation_on: str = "both"     # "workflow", "learning" or "both"
+    credit_decay: float = 0.8       # how much of an author's credit carries to the next turn
 
 
 @dataclass(frozen=True)
@@ -81,6 +86,11 @@ class World:
     effect_mean: float = 0.0    # true effect of a practice on skill
     effect_sd: float = 0.05
     self_obs_sd: float = 0.02   # noise in the discoverer's own reading
+    # Two kinds of practice. A workflow practice raises skill, so throughput
+    # grows faster. A learning practice raises the rate at which its adopters'
+    # own experiments finish, so the growth itself speeds up.
+    p_learning_practice: float = 0.0    # share of experiments that are learning practices
+    learning_scale: float = 4.0         # effect e changes the experiment rate by scale * e
 
     # Adequate testing: re-execution by two other teams
     verify_obs_sd: float = 0.02
@@ -163,6 +173,8 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
     kind = np.array(black0).astype(int)      # a bool array maps True to OPEN
     R, N = kind.shape
     cashing = np.zeros((R, N), dtype=bool)   # patient black hats now defecting
+    p_exp = np.full((R, N), w.p_experiment)  # each agent's own experiment rate
+    credit = np.zeros((R, N))                # innovation credit
     good_turns = np.zeros((R, N), dtype=int)
     assert N == w.n
     S, M = w.streams, w.team
@@ -229,6 +241,10 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         r_imit = rng.random((R, N))
         r_peer = rng.integers(1, N, (R, N))
         r_switch = rng.random((R, N))
+        if w.p_learning_practice > 0:
+            meta = rng.random((R, N)) < w.p_learning_practice
+        else:
+            meta = np.zeros((R, N), dtype=bool)
 
         black = kind > PINK
         shady = (kind == OPEN) | (kind == CARTEL) | ((kind == PATIENT) & cashing)   # lies
@@ -240,7 +256,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             trust_priv[:] = 1.0
 
         # ---- experiments and what each agent publishes ----
-        ran = r_exp < w.p_experiment
+        ran = r_exp < p_exp
         effect = np.clip(r_effect, -0.5, 0.5)
         obs = effect + r_selfobs
         found_good = ran & (obs > 0)
@@ -319,9 +335,21 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             let_down = adopt & (claim[:, None, :] - experienced > w.experience_tol)
             new_priv = (1 - w.trust_rate) * trust_priv + w.trust_rate * (~let_down)
             trust_priv = np.where(adopt, new_priv, trust_priv)
-        gain = np.where(adopt, 1 + effect[:, None, :], 1.0).prod(axis=2)
         inside = (found_good & cartel)[:, None, :] & cartel[:, :, None] & ~eye
-        gain = gain * np.where(inside, 1 + effect[:, None, :], 1.0).prod(axis=2)
+        taken = adopt | inside
+        is_meta = meta[:, None, :]
+        gain = np.where(taken & ~is_meta, 1 + effect[:, None, :], 1.0).prod(axis=2)
+        rate_gain = np.where(taken & is_meta, 1 + w.learning_scale * effect[:, None, :], 1.0).prod(axis=2)
+
+        # ---- innovation credit: measured effect times take-up ----
+        if rm.innovation_share > 0:
+            measured = np.where(checked, verified, claim) if cond.testing else claim
+            earned = in_store * np.maximum(measured, 0.0) * adopt.sum(axis=1)
+            if rm.innovation_on == "workflow":
+                earned = earned * ~meta
+            elif rm.innovation_on == "learning":
+                earned = earned * meta
+            credit = rm.credit_decay * credit + earned
 
         # ---- public trust from re-execution ----
         if cond.testing:
@@ -342,7 +370,13 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         if not cond.spread:
             skimmed = np.where(idle[:, 0], w.skim * pool, 0.0)
             pool = pool - skimmed
-        reward = split((1 - rm.bonus_share) * pool, accepted)
+        prize = np.zeros((R, N))
+        if rm.innovation_share > 0:
+            total_credit = credit.sum(axis=1, keepdims=True)
+            shares = np.where(total_credit > 0, credit / np.maximum(total_credit, 1e-12), 1.0 / N)
+            prize = rm.innovation_share * pool[:, None] * shares
+            pool = (1 - rm.innovation_share) * pool
+        reward = split((1 - rm.bonus_share) * pool, accepted) + prize
         if w.bond > 0:
             fined = report_caught | claim_caught
             forfeit = np.where(fined, w.bond * reward, 0.0)
@@ -389,7 +423,9 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         cum_reward += reward
 
         # ---- state update ----
-        skill = skill * np.where(found_good, 1 + effect, 1.0) * gain
+        skill = skill * np.where(found_good & ~meta, 1 + effect, 1.0) * gain
+        p_exp = np.clip(p_exp * np.where(found_good & meta, 1 + w.learning_scale * effect, 1.0)
+                        * rate_gain, 0.01, 0.9)
         debt = np.maximum(0.0, (1 + w.interest) * debt + w.debt_per_output * total
                           - w.paydown_rate * (paydown * skill).sum(axis=1))
         last_output = total

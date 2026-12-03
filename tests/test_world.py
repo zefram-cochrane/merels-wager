@@ -148,3 +148,17 @@ def test_cartel_members_learn_from_each_other():
     solo = np.zeros((200, W.n), dtype=int); solo[:, :4] = OPEN
     a = simulate(W, ALL_ON, hats, 5); b = simulate(W, ALL_ON, solo, 5)
     assert a["final_skill"][:, :4].mean() > b["final_skill"][:, :4].mean()
+
+
+def test_innovation_bonus_pays_sharers_and_still_adds_up():
+    w = replace(W, p_learning_practice=0.25, reward=RewardModel(innovation_share=0.1))
+    hats = np.zeros((200, W.n), dtype=int); hats[:, :4] = FREERIDER
+    r = simulate(w, ALL_ON, hats, 5)
+    assert np.allclose(r["cum_reward"].sum(axis=1), r["total_output"].sum(axis=1))
+    assert r["cum_reward"][:, 4:].mean() > r["cum_reward"][:, :4].mean()   # free-riders earn no credit
+
+
+def test_learning_practices_speed_up_learning():
+    plain = simulate(W, ALL_ON, PINK, 5, turns=40)
+    fast = simulate(replace(W, p_learning_practice=0.25), ALL_ON, PINK, 5, turns=40)
+    assert not np.allclose(plain["mean_skill"], fast["mean_skill"])
