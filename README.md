@@ -7,7 +7,7 @@ simulation design (v0.4)" and applies the evidence criteria fixed in its section
 ## Run it
 
     pip install numpy pytest
-    python -m pytest -q tests            # 35 tests
+    python -m pytest -q tests            # 40 tests
     python run.py --runs 2000            # all 16 condition combinations, about 2 minutes
     python -c "from wager.sensitivity import *; print(one_at_a_time())"
 
@@ -22,6 +22,7 @@ Results are written to `results/results.json` and `results/sensitivity.json`.
 - `wager/sensitivity.py`: how far the results depend on the guessed parameters.
 - `wager/rewards.py`: Great Game of Business reward models (one throughput number, team stakes,
   mini-games, Jack Stack's quarterly bonus schedule) compared for alignment and throughput.
+- `wager/adversaries.py`: smarter black hats (patient, cartel, honest free-rider) against the Wager.
 - `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
 
 ## Choices made after the first run

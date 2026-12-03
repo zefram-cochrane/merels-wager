@@ -109,3 +109,42 @@ def test_missed_plan_keeps_the_bonus():
     hard = replace(STACK, plan_growth=1.0)
     r = simulate(replace(W, reward=hard), ALL_ON, PINK, 5)
     assert np.allclose(r["retained"], 0.3 * r["total_output"].sum(axis=1))
+
+
+from wager.world import CARTEL, FREERIDER, OPEN, PATIENT
+
+
+def lone(kind, seat=3):
+    hats = np.zeros((50, W.n), dtype=int); hats[:, seat] = kind
+    return hats
+
+
+def test_bool_hats_mean_open_black_hats():
+    a = simulate(W, ALL_ON, plant(50, W.n, 4, 1), 5)
+    b = simulate(W, ALL_ON, plant(50, W.n, 4, 1) * OPEN, 5)
+    assert np.array_equal(a["cum_reward"], b["cum_reward"])
+
+
+def test_free_rider_tells_no_lies_so_is_never_caught_or_shut_out():
+    r = simulate(W, ALL_ON, lone(FREERIDER), 5)
+    assert r["shaded"].sum() == 0 and r["caught"].sum() == 0
+    assert np.isnan(r["first_excluded"][:, 3]).all()
+
+
+def test_free_rider_is_shut_out_when_treaty_breach_costs_trust():
+    r = simulate(replace(W, treaty_counts=True), ALL_ON, lone(FREERIDER), 5)
+    assert (~np.isnan(r["first_excluded"][:, 3])).all()
+
+
+def test_patient_black_hat_behaves_first_then_lies():
+    early = simulate(W, ALL_ON, lone(PATIENT), 5, turns=W.patience)
+    later = simulate(W, ALL_ON, lone(PATIENT), 5, turns=20)
+    assert early["shaded"].sum() == 0
+    assert later["shaded"].sum() > 0 and later["caught"].sum() > 0
+
+
+def test_cartel_members_learn_from_each_other():
+    hats = np.zeros((200, W.n), dtype=int); hats[:, :4] = CARTEL
+    solo = np.zeros((200, W.n), dtype=int); solo[:, :4] = OPEN
+    a = simulate(W, ALL_ON, hats, 5); b = simulate(W, ALL_ON, solo, 5)
+    assert a["final_skill"][:, :4].mean() > b["final_skill"][:, :4].mean()

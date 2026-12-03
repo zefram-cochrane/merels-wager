@@ -21,6 +21,15 @@ from dataclasses import dataclass
 import numpy as np
 
 
+# Kinds of agent. Anything above PINK counts as a black hat.
+PINK = 0
+OPEN = 1        # defects openly from the first turn
+PATIENT = 2     # behaves until trusted, cashes in until shut out, then repeats
+CARTEL = 3      # as OPEN, but cartel members share their real learnings with each other
+FREERIDER = 4   # tells no lies: pays no debt, shares nothing, checks nothing
+KINDS = {"open": OPEN, "patient": PATIENT, "cartel": CARTEL, "freerider": FREERIDER}
+
+
 @dataclass(frozen=True)
 class RewardModel:
     """How the pool is paid out. Replaces the Remedy when set on the World.
@@ -100,6 +109,11 @@ class World:
     bond: float = 0.0           # share of a turn's reward forfeited when caught
     reward: RewardModel | None = None   # if set, used in place of the Remedy
 
+    # Smarter black hats
+    patience: int = 5           # turns a patient black hat behaves before cashing in
+    patient_trust: float = 0.9  # public trust it waits for
+    treaty_counts: bool = False # audited failure to pay the debt share costs trust
+
     # Strategy switching (drift experiments only)
     imitation_rate: float = 0.1
     imitation_window: int = 5
@@ -139,14 +153,17 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
              drift: bool = False, turns: int | None = None) -> dict:
     """Run R independent games.
 
-    black0: bool array [R, N]; True where the agent starts as a black hat.
+    black0: array [R, N]. Bool: True where the agent starts as an OPEN black hat.
+            Int: the kind of each agent (PINK, OPEN, PATIENT, CARTEL, FREERIDER).
     drift:  if True, agents may copy the hat of a better-paid agent.
     Returns per-turn and per-agent records as numpy arrays.
     """
     w = world
     T = w.turns if turns is None else turns
-    black = np.array(black0, dtype=bool, copy=True)
-    R, N = black.shape
+    kind = np.array(black0).astype(int)      # a bool array maps True to OPEN
+    R, N = kind.shape
+    cashing = np.zeros((R, N), dtype=bool)   # patient black hats now defecting
+    good_turns = np.zeros((R, N), dtype=int)
     assert N == w.n
     S, M = w.streams, w.team
     rng = np.random.default_rng(seed)
@@ -213,6 +230,11 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         r_peer = rng.integers(1, N, (R, N))
         r_switch = rng.random((R, N))
 
+        black = kind > PINK
+        shady = (kind == OPEN) | (kind == CARTEL) | ((kind == PATIENT) & cashing)   # lies
+        idle = shady | (kind == FREERIDER)       # pays no debt, shares and checks nothing
+        cartel = kind == CARTEL
+
         if not cond.long_term:           # identities reset each epoch
             trust_pub[:] = 1.0
             trust_priv[:] = 1.0
@@ -222,8 +244,8 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         effect = np.clip(r_effect, -0.5, 0.5)
         obs = effect + r_selfobs
         found_good = ran & (obs > 0)
-        publish_true = found_good & ~black              # pink shares what works
-        publish_fake = ran & (obs <= 0) & black         # black dresses up failures
+        publish_true = found_good & ~idle               # pink shares what works
+        publish_fake = ran & (obs <= 0) & shady         # black dresses up failures
         published = publish_true | publish_fake
         claim = np.where(publish_fake, w.fake_claim, obs)
 
@@ -233,13 +255,13 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
                 o2 = 1 + (r_o1 - 1 + r_o2) % (S - 1)    # a second, different stream
                 v1 = ((stream + r_o1) % S) * M + r_m1
                 v2 = ((stream + o2) % S) * M + r_m2
-                honest1 = ~black[rows, v1]
-                honest2 = ~black[rows, v2]
+                honest1 = ~idle[rows, v1]
+                honest2 = ~idle[rows, v2]
                 n_honest = honest1.astype(float) + honest2
                 checked = n_honest > 0
             else:                                        # the controller audits all
                 v1 = v2 = np.zeros((R, N), dtype=int)
-                checked = np.repeat(~black[:, :1], N, axis=1)
+                checked = np.repeat(~idle[:, :1], N, axis=1)
                 checked[:, 0] = False                    # nobody audits the controller
                 n_honest = checked.astype(float)
             load = np.zeros((R, N))
@@ -249,7 +271,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
                 np.add.at(load, (np.broadcast_to(rows, (R, N)), v2), jobs)
             else:
                 load[:, 0] = jobs[:, 1:].sum(axis=1)
-            verify = np.where(black, 0.0, np.minimum(w.verify_cap, w.verify_cost * load))
+            verify = np.where(idle, 0.0, np.minimum(w.verify_cap, w.verify_cost * load))
         else:
             checked = np.zeros((R, N), dtype=bool)
             n_honest = np.zeros((R, N))
@@ -259,7 +281,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         # ---- effort: debt paydown and features ----
         need = (1 + w.interest) * debt + w.debt_per_output * last_output
         fair = need / (w.paydown_rate * skill.sum(axis=1))
-        paydown = np.where(black, 0.0,
+        paydown = np.where(idle, 0.0,
                            np.minimum(np.minimum(w.pink_paydown, fair)[:, None], 1 - verify))
         features = 1.0 - verify - paydown
         output = features * skill / (1 + debt / w.debt_drag)[:, None]
@@ -268,9 +290,12 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         throughput = S * np.exp(np.log(np.maximum(pnl, 1e-12)).mean(axis=1))
 
         # ---- reports and audits ----
-        reported = output * np.where(black, 1 + w.shade, 1.0)
+        reported = output * np.where(shady, 1 + w.shade, 1.0)
         accepted = np.where(checked, output, reported)
-        report_caught = black & checked
+        report_caught = shady & checked
+        breach = np.zeros((R, N), dtype=bool)
+        if w.treaty_counts:                              # seen paying no share of the debt
+            breach = idle & ~shady & checked & (fair > 0.01)[:, None]
 
         # ---- re-execution of claims ----
         if cond.testing:
@@ -295,17 +320,19 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             new_priv = (1 - w.trust_rate) * trust_priv + w.trust_rate * (~let_down)
             trust_priv = np.where(adopt, new_priv, trust_priv)
         gain = np.where(adopt, 1 + effect[:, None, :], 1.0).prod(axis=2)
+        inside = (found_good & cartel)[:, None, :] & cartel[:, :, None] & ~eye
+        gain = gain * np.where(inside, 1 + effect[:, None, :], 1.0).prod(axis=2)
 
         # ---- public trust from re-execution ----
         if cond.testing:
             a = w.trust_rate
-            trust_pub = np.where(checked, (1 - a) * trust_pub + a * (~report_caught), trust_pub)
+            trust_pub = np.where(checked, (1 - a) * trust_pub + a * ~(report_caught | breach), trust_pub)
             judged = published & checked
             trust_pub = np.where(judged, (1 - a) * trust_pub + a * passed, trust_pub)
             newly = np.isnan(out["first_excluded"]) & (trust_pub < w.trust_threshold)
             out["first_excluded"][newly] = t + 1
 
-        out["shaded"] += black.sum(axis=1) + publish_fake.sum(axis=1)
+        out["shaded"] += shady.sum(axis=1) + publish_fake.sum(axis=1)
         out["caught"] += report_caught.sum(axis=1) + (claim_caught & publish_fake).sum(axis=1)
         out["false_alarms"] += (claim_caught & publish_true).sum(axis=1)
 
@@ -313,7 +340,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         pool = total.copy()
         skimmed = np.zeros(R)
         if not cond.spread:
-            skimmed = np.where(black[:, 0], w.skim * pool, 0.0)
+            skimmed = np.where(idle[:, 0], w.skim * pool, 0.0)
             pool = pool - skimmed
         reward = split((1 - rm.bonus_share) * pool, accepted)
         if w.bond > 0:
@@ -373,6 +400,14 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         out["mean_skill"][:, t] = skill.mean(axis=1)
         out["pink_share"][:, t] = 1 - black.mean(axis=1)
 
+        # ---- patient black hats: behave, cash in, get shut out, behave again ----
+        waiting = (kind == PATIENT) & ~cashing
+        good_turns = np.where(waiting, good_turns + 1, good_turns)
+        start = waiting & (good_turns >= w.patience) & (trust_pub >= w.patient_trust)
+        stop = cashing & (trust_pub < w.trust_threshold)
+        cashing = (cashing | start) & ~stop
+        good_turns = np.where(stop, 0, good_turns)
+
         # ---- strategy switching: copy the hat of a better-paid agent ----
         if drift:
             recent.append(reward)
@@ -393,10 +428,14 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             else:
                 p = np.clip(diff / scale, 0.0, 1.0)
             switch = (r_imit < w.imitation_rate) & (r_switch < p)
-            black = np.where(switch, black[other, peer], black)
+            changed = switch & (kind[other, peer] != kind)
+            kind = np.where(switch, kind[other, peer], kind)
+            cashing = cashing & ~changed
+            good_turns = np.where(changed, 0, good_turns)
 
     out["cum_reward"] = cum_reward
     out["retained"] = retained + reserve_year - paid_year    # bonus never paid out
     out["final_skill"] = skill
-    out["final_black"] = black
+    out["final_black"] = kind > PINK
+    out["final_kind"] = kind
     return out
