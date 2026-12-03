@@ -22,6 +22,36 @@ import numpy as np
 
 
 @dataclass(frozen=True)
+class RewardModel:
+    """How the pool is paid out. Replaces the Remedy when set on the World.
+
+    Each turn, (1 - bonus_share) of the pool is paid at once and the rest goes
+    into a bonus reserve. The reserve is released at the end of each quarter
+    on Jack Stack's schedule: with weights (1, 2, 3, 4), one tenth of the
+    year's reserve is on offer in the first quarter, three tenths by the
+    second, six tenths by the third and all of it by the fourth, less what has
+    been paid. Whatever was not earned stays on offer in later quarters. How
+    much of the offer is earned depends on year-to-date throughput against plan.
+
+    Any payment is split three ways: local_weight by each agent's own numbers,
+    team_weight by each stream's numbers, and the rest equally, which is
+    everyone being paid on the same throughput number.
+    """
+
+    name: str = "one throughput number"
+    local_weight: float = 0.0
+    team_weight: float = 0.0
+    bonus_share: float = 0.0
+    schedule: tuple = (1, 2, 3, 4)
+    quarter: int = 5                # turns per quarter, so 20 turns is a year
+    plan_growth: float = 0.04       # planned growth in throughput per turn
+    threshold: float = 0.8          # share of plan below which no bonus is earned
+    rollover: bool = True           # unearned bonus stays on offer next quarter
+    minigame_share: float = 0.0     # share of each bonus payout run as team mini-games
+    minigame_growth: float = 0.15   # a stream wins by growing its numbers this much in a quarter
+
+
+@dataclass(frozen=True)
 class World:
     """Frozen world parameters. Every value is a guess unless marked [design]."""
 
@@ -68,6 +98,7 @@ class World:
     # Chapter 50 switched off: one agent audits everything and holds the pool
     skim: float = 0.25          # share of the pool a black-hat controller keeps
     bond: float = 0.0           # share of a turn's reward forfeited when caught
+    reward: RewardModel | None = None   # if set, used in place of the Remedy
 
     # Strategy switching (drift experiments only)
     imitation_rate: float = 0.1
@@ -130,7 +161,33 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
     trust_priv = np.ones((R, N, N))      # [observer, source]
     cum_reward = np.zeros((R, N))
     recent = []                          # reward history for imitation
-    lam = w.local_weight_remedy if cond.shared_reward else w.local_weight_tragedy
+    history_thr = []
+    if not cond.shared_reward:
+        rm = RewardModel("tragedy", local_weight=w.local_weight_tragedy)
+    elif w.reward is not None:
+        rm = w.reward
+    else:
+        rm = RewardModel("remedy", local_weight=w.local_weight_remedy)
+    Q = rm.quarter
+    cum_weights = np.cumsum(rm.schedule) / np.sum(rm.schedule)
+    reserve_year = np.zeros(R)           # bonus set aside this year
+    paid_year = np.zeros(R)              # bonus paid out this year
+    lost_year = np.zeros(R)              # bonus forfeited this year (no rollover)
+    ytd_accepted = np.zeros((R, N))
+    ytd_throughput = np.zeros(R)
+    ytd_plan = np.zeros(R)
+    plan_base = None
+    quarter_stream = np.zeros((R, S))
+    prev_quarter_stream = None
+    retained = np.zeros(R)
+
+    def split(amount, numbers):
+        """Split an amount by own numbers, stream numbers and equal shares."""
+        own = numbers / numbers.sum(axis=1, keepdims=True)
+        by_stream = numbers.reshape(R, S, M).sum(axis=2)
+        team = np.repeat(by_stream / by_stream.sum(axis=1, keepdims=True), M, axis=1) / M
+        equal = (1 - rm.local_weight - rm.team_weight) / N
+        return amount[:, None] * (equal + rm.local_weight * own + rm.team_weight * team)
 
     out = {
         "throughput": np.zeros((R, T)), "debt": np.zeros((R, T)),
@@ -258,13 +315,50 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
         if not cond.spread:
             skimmed = np.where(black[:, 0], w.skim * pool, 0.0)
             pool = pool - skimmed
-        share = accepted / accepted.sum(axis=1, keepdims=True)
-        reward = pool[:, None] * ((1 - lam) / N + lam * share)
+        reward = split((1 - rm.bonus_share) * pool, accepted)
         if w.bond > 0:
             fined = report_caught | claim_caught
             forfeit = np.where(fined, w.bond * reward, 0.0)
             reward = reward - forfeit + forfeit.sum(axis=1, keepdims=True) / N
         reward[:, 0] += skimmed
+
+        # ---- the bonus reserve and its quarterly release ----
+        if rm.bonus_share > 0:
+            k = t % (4 * Q)                              # turn within the year
+            if k == 0:
+                plan_base = throughput.copy() if t == 0 else recent_throughput.copy()
+            reserve_year += rm.bonus_share * pool
+            ytd_accepted += accepted
+            ytd_throughput += throughput
+            ytd_plan += plan_base * (1 + rm.plan_growth) ** (k + (0 if t == 0 else 1))
+            quarter_stream += accepted.reshape(R, S, M).sum(axis=2)
+            if (k + 1) % Q == 0:
+                q = (k + 1) // Q                         # quarter just ended, 1 to 4
+                on_offer = np.maximum(reserve_year * cum_weights[q - 1] - paid_year - lost_year, 0.0)
+                done = ytd_throughput / ytd_plan
+                earned = np.clip((done - rm.threshold) / (1 - rm.threshold), 0.0, 1.0)
+                payout = earned * on_offer
+                if not rm.rollover:
+                    lost_year += on_offer - payout
+                paid_year += payout
+                won = np.zeros((R, N))
+                if rm.minigame_share > 0:
+                    if prev_quarter_stream is None:
+                        prev_quarter_stream = Q * first_stream
+                    hit = quarter_stream >= (1 + rm.minigame_growth) * prev_quarter_stream
+                    prize = rm.minigame_share * payout / (S * M)
+                    won = np.repeat(hit, M, axis=1) * prize[:, None]
+                reward = reward + split(payout - won.sum(axis=1), ytd_accepted) + won
+                prev_quarter_stream = quarter_stream.copy()
+                quarter_stream[:] = 0.0
+                if q == 4:                               # year end: the unearned bonus is kept
+                    retained += reserve_year - paid_year
+                    reserve_year[:] = 0.0; paid_year[:] = 0.0; lost_year[:] = 0.0
+                    ytd_accepted[:] = 0.0; ytd_throughput[:] = 0.0; ytd_plan[:] = 0.0
+        if t == 0:
+            first_stream = accepted.reshape(R, S, M).sum(axis=2)
+        history_thr.append(throughput)
+        recent_throughput = np.mean(history_thr[-Q:], axis=0)
         cum_reward += reward
 
         # ---- state update ----
@@ -289,6 +383,9 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             other = rows
             if w.imitation_scope == "across":
                 other = rng.permutation(R)[:, None]
+            elif w.imitation_scope == "both":            # half the time, look outside
+                outside = rng.random((R, N)) < 0.5
+                other = np.where(outside, rng.permutation(R)[:, None], rows)
             diff = avg[other, peer] - avg
             scale = w.imitation_noise * avg.mean(axis=1, keepdims=True) + 1e-12
             if w.imitation_rule == "fermi":
@@ -299,6 +396,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             black = np.where(switch, black[other, peer], black)
 
     out["cum_reward"] = cum_reward
+    out["retained"] = retained + reserve_year - paid_year    # bonus never paid out
     out["final_skill"] = skill
     out["final_black"] = black
     return out

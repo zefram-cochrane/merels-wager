@@ -1,0 +1,326 @@
+{
+ "models": {
+  "Tragedy: bonus on local numbers": {
+   "within": {
+    "final_pink": 0.1734166666666667,
+    "throughput_vs_all_pink": 0.1957746055070638,
+    "bonus_kept_back": 0.0
+   },
+   "across": {
+    "final_pink": 0.6248333333333334,
+    "throughput_vs_all_pink": 0.1868922988992308,
+    "bonus_kept_back": 0.0
+   },
+   "both": {
+    "final_pink": 0.3280833333333334,
+    "throughput_vs_all_pink": 0.1800616783481382,
+    "bonus_kept_back": 0.0
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.004583333333333335,
+   "lone_defector_premium": -0.1400446752744512
+  },
+  "Remedy: 20% on own numbers, paid each turn": {
+   "within": {
+    "final_pink": 0.22925,
+    "throughput_vs_all_pink": 0.22545628513448038,
+    "bonus_kept_back": 0.0
+   },
+   "across": {
+    "final_pink": 0.74225,
+    "throughput_vs_all_pink": 0.24302906595179952,
+    "bonus_kept_back": 0.0
+   },
+   "both": {
+    "final_pink": 0.49749999999999994,
+    "throughput_vs_all_pink": 0.226354203719047,
+    "bonus_kept_back": 0.0
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.009916666666666667,
+   "lone_defector_premium": -0.08628238081826743
+  },
+  "Team stakes: 20% on stream numbers, paid each turn": {
+   "within": {
+    "final_pink": 0.4269166666666666,
+    "throughput_vs_all_pink": 0.2996891710454074,
+    "bonus_kept_back": 0.0
+   },
+   "across": {
+    "final_pink": 0.7669166666666667,
+    "throughput_vs_all_pink": 0.27474196139291235,
+    "bonus_kept_back": 0.0
+   },
+   "both": {
+    "final_pink": 0.68725,
+    "throughput_vs_all_pink": 0.2839444232955515,
+    "bonus_kept_back": 0.0
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.3555,
+   "lone_defector_premium": -0.07652641778313704
+  },
+  "One throughput number, paid each turn": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.0
+   },
+   "across": {
+    "final_pink": 0.7738333333333334,
+    "throughput_vs_all_pink": 0.28730718785612813,
+    "bonus_kept_back": 0.0
+   },
+   "both": {
+    "final_pink": 0.712,
+    "throughput_vs_all_pink": 0.301574192970843,
+    "bonus_kept_back": 0.0
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "One throughput number, Stack schedule 1-2-3-4": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.07763233365825621
+   },
+   "across": {
+    "final_pink": 0.7773333333333333,
+    "throughput_vs_all_pink": 0.2892778987614305,
+    "bonus_kept_back": 0.0881542592192725
+   },
+   "both": {
+    "final_pink": 0.7154166666666666,
+    "throughput_vs_all_pink": 0.30300843645839703,
+    "bonus_kept_back": 0.08272191588623941
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Stack schedule, half the bonus as team mini-games": {
+   "within": {
+    "final_pink": 0.51025,
+    "throughput_vs_all_pink": 0.32669519785747336,
+    "bonus_kept_back": 0.0712837232539636
+   },
+   "across": {
+    "final_pink": 0.7783333333333332,
+    "throughput_vs_all_pink": 0.29048054495105424,
+    "bonus_kept_back": 0.08780245742473033
+   },
+   "both": {
+    "final_pink": 0.737,
+    "throughput_vs_all_pink": 0.30755427516600914,
+    "bonus_kept_back": 0.07753289409825807
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.54525,
+   "lone_defector_premium": -0.0908095235615422
+  },
+  "Stack schedule, 20% of pay on stream numbers": {
+   "within": {
+    "final_pink": 0.42433333333333334,
+    "throughput_vs_all_pink": 0.2982725613964414,
+    "bonus_kept_back": 0.0760501477645115
+   },
+   "across": {
+    "final_pink": 0.7719166666666666,
+    "throughput_vs_all_pink": 0.2765387191350933,
+    "bonus_kept_back": 0.09212407100222011
+   },
+   "both": {
+    "final_pink": 0.689,
+    "throughput_vs_all_pink": 0.2845738474344958,
+    "bonus_kept_back": 0.0815774020516325
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.3553333333333334,
+   "lone_defector_premium": -0.07566825141079882
+  },
+  "Stack schedule, 20% of pay on own numbers": {
+   "within": {
+    "final_pink": 0.22799999999999998,
+    "throughput_vs_all_pink": 0.22317458322779582,
+    "bonus_kept_back": 0.06945507997989112
+   },
+   "across": {
+    "final_pink": 0.7406666666666667,
+    "throughput_vs_all_pink": 0.246024267322566,
+    "bonus_kept_back": 0.09821030206046548
+   },
+   "both": {
+    "final_pink": 0.4936666666666667,
+    "throughput_vs_all_pink": 0.22580852042715638,
+    "bonus_kept_back": 0.09158929338176311
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.010500000000000002,
+   "lone_defector_premium": -0.08314133947829434
+  }
+ },
+ "schedules": {
+  "Stack 1-2-3-4 (baseline)": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.07763233365825621
+   },
+   "across": {
+    "final_pink": 0.7773333333333333,
+    "throughput_vs_all_pink": 0.2892778987614305,
+    "bonus_kept_back": 0.0881542592192725
+   },
+   "both": {
+    "final_pink": 0.7154166666666666,
+    "throughput_vs_all_pink": 0.30300843645839703,
+    "bonus_kept_back": 0.08272191588623941
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Flat 1-1-1-1": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.07179292691518246
+   },
+   "across": {
+    "final_pink": 0.77775,
+    "throughput_vs_all_pink": 0.2900734439257832,
+    "bonus_kept_back": 0.08150747650460338
+   },
+   "both": {
+    "final_pink": 0.7153333333333333,
+    "throughput_vs_all_pink": 0.3038547924151865,
+    "bonus_kept_back": 0.07653548054300904
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Steeper 1-2-4-8": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.08161300247981176
+   },
+   "across": {
+    "final_pink": 0.7755,
+    "throughput_vs_all_pink": 0.2888375006116771,
+    "bonus_kept_back": 0.09366564045531367
+   },
+   "both": {
+    "final_pink": 0.7150833333333334,
+    "throughput_vs_all_pink": 0.3025854617164037,
+    "bonus_kept_back": 0.0871248801413504
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Year end only 0-0-0-1": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.09381882731478904
+   },
+   "across": {
+    "final_pink": 0.77125,
+    "throughput_vs_all_pink": 0.2869537659052074,
+    "bonus_kept_back": 0.10886545423940125
+   },
+   "both": {
+    "final_pink": 0.71225,
+    "throughput_vs_all_pink": 0.3015478792162508,
+    "bonus_kept_back": 0.10126199637664675
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405866
+  },
+  "No rollover of unearned bonus": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.08273152406968207
+   },
+   "across": {
+    "final_pink": 0.7781666666666668,
+    "throughput_vs_all_pink": 0.2895005543684641,
+    "bonus_kept_back": 0.09481052119448818
+   },
+   "both": {
+    "final_pink": 0.71575,
+    "throughput_vs_all_pink": 0.30298098514006977,
+    "bonus_kept_back": 0.08878707355712892
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Tighter: plan 6% a turn, nothing below 95%": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.2284664653554663
+   },
+   "across": {
+    "final_pink": 0.7819166666666667,
+    "throughput_vs_all_pink": 0.2903483416739409,
+    "bonus_kept_back": 0.2376983308569881
+   },
+   "both": {
+    "final_pink": 0.7121666666666666,
+    "throughput_vs_all_pink": 0.3024194114205769,
+    "bonus_kept_back": 0.23614423588756064
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Looser: plan 2% a turn, nothing below 50%": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.014355279355425608
+   },
+   "across": {
+    "final_pink": 0.7711666666666668,
+    "throughput_vs_all_pink": 0.2874987349623962,
+    "bonus_kept_back": 0.015646721226845833
+   },
+   "both": {
+    "final_pink": 0.7148333333333332,
+    "throughput_vs_all_pink": 0.3021483759951584,
+    "bonus_kept_back": 0.014906018271432918
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  },
+  "Bigger bonus: 60% of pay": {
+   "within": {
+    "final_pink": 0.487,
+    "throughput_vs_all_pink": 0.3197225105482726,
+    "bonus_kept_back": 0.15526466731651242
+   },
+   "across": {
+    "final_pink": 0.7755,
+    "throughput_vs_all_pink": 0.2901177713518753,
+    "bonus_kept_back": 0.1785042605880654
+   },
+   "both": {
+    "final_pink": 0.7167499999999999,
+    "throughput_vs_all_pink": 0.3050303446903798,
+    "bonus_kept_back": 0.16513402195268556
+   },
+   "start_pink": 0.487,
+   "one_org_from_even_split": 0.5,
+   "lone_defector_premium": -0.07281909148405867
+  }
+ }
+}

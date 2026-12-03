@@ -3,7 +3,7 @@ import pytest
 from dataclasses import replace
 
 from wager.experiments import all_conditions, learning_flow, learning_rate, plant
-from wager.world import ALL_ON, Conditions, World, simulate
+from wager.world import ALL_ON, Conditions, RewardModel, World, simulate
 
 W = World()
 PINK = np.zeros((50, W.n), dtype=bool)
@@ -75,3 +75,37 @@ def test_learning_measures_on_known_curves():
     t = np.arange(20.0)
     assert np.allclose(learning_flow((t ** 2)[None, :]), 2.0)
     assert np.allclose(learning_rate(np.exp(0.07 * t)[None, :]), 0.07)
+
+
+STACK = RewardModel("stack", bonus_share=0.3)
+
+
+@pytest.mark.parametrize("rm", [
+    RewardModel(), STACK, replace(STACK, minigame_share=0.5), replace(STACK, rollover=False),
+    replace(STACK, team_weight=0.2), replace(STACK, schedule=(0, 0, 0, 1), threshold=0.95),
+])
+def test_every_reward_model_pays_out_exactly_what_was_produced(rm):
+    r = simulate(replace(W, reward=rm), ALL_ON, plant(50, W.n, 4, 1), 5, turns=40)
+    assert np.all(r["retained"] >= -1e-9)
+    assert np.allclose(r["cum_reward"].sum(axis=1) + r["retained"], r["total_output"].sum(axis=1))
+
+
+def test_one_throughput_number_pays_everyone_the_same():
+    r = simulate(replace(W, reward=RewardModel()), ALL_ON, plant(50, W.n, 4, 1), 5)
+    assert np.allclose(r["cum_reward"], r["cum_reward"][:, :1])
+
+
+def test_stack_schedule_back_loads_the_bonus():
+    easy = replace(STACK, threshold=0.0, plan_growth=-0.5)     # plan always beaten
+    w = replace(W, reward=easy)
+    one = simulate(w, ALL_ON, PINK, 5, turns=5)
+    year = simulate(w, ALL_ON, PINK, 5, turns=20)
+    # after one quarter only a tenth of the reserve so far has been released
+    assert np.allclose(one["retained"], 0.9 * 0.3 * one["total_output"].sum(axis=1))
+    assert np.allclose(year["retained"], 0.0)
+
+
+def test_missed_plan_keeps_the_bonus():
+    hard = replace(STACK, plan_growth=1.0)
+    r = simulate(replace(W, reward=hard), ALL_ON, PINK, 5)
+    assert np.allclose(r["retained"], 0.3 * r["total_output"].sum(axis=1))
