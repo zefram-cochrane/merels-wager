@@ -77,6 +77,9 @@ class World:
     # proportion to the difference (the design's "when another strategy is seen
     # to do better"). "fermi": noisy copying that sometimes copies a worse-paid peer.
     imitation_rule: str = "better"
+    # "within": compare pay with a peer in the same org. "across": compare with
+    # an agent in another org, as open-book firms and leagues of teams can.
+    imitation_scope: str = "within"
 
     @property
     def n(self) -> int:
@@ -283,14 +286,17 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
                 recent.pop(0)
             avg = np.mean(recent, axis=0)
             peer = (np.arange(N) + r_peer) % N
-            diff = avg[rows, peer] - avg
+            other = rows
+            if w.imitation_scope == "across":
+                other = rng.permutation(R)[:, None]
+            diff = avg[other, peer] - avg
             scale = w.imitation_noise * avg.mean(axis=1, keepdims=True) + 1e-12
             if w.imitation_rule == "fermi":
                 p = 1 / (1 + np.exp(-np.clip(diff / scale, -50, 50)))
             else:
                 p = np.clip(diff / scale, 0.0, 1.0)
             switch = (r_imit < w.imitation_rate) & (r_switch < p)
-            black = np.where(switch, black[rows, peer], black)
+            black = np.where(switch, black[other, peer], black)
 
     out["cum_reward"] = cum_reward
     out["final_skill"] = skill
