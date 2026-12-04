@@ -44,6 +44,8 @@ class Bottleneck:
     # Dials from the design, each run at three settings
     shock_rate: float = 0.05    # chance per stream per cycle: calm 0.01, moderate 0.05, turbulent 0.15
     coupling: float = 0.25      # chance that uncoordinated work on the same constraint clashes: 0, 0.25, 0.5
+    coupling_rule: str = "clash"  # "clash" (v0.2), or "spill" (v0.1: uncoordinated work takes a
+                                  # share `coupling` of its gain from the other streams)
 
     # Practices: better ways of working, each found by one agent at some cycle
     practices: int = 20         # found per org over the run
@@ -60,7 +62,7 @@ class Bottleneck:
         return self.streams * self.team
 
     def owned(self) -> np.ndarray:
-        """own[a, c]: agent a reads constraint c of its own stream. Each agent owns two."""
+        """own[a, c]: agent a reads constraint c of its own stream. Each agent owns `owned_per_agent`."""
         own = np.zeros((self.n, self.constraints), dtype=bool)
         for a in range(self.n):
             i = a % self.team
@@ -180,11 +182,13 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
             focus = (work * binding).sum(axis=(1, 2)) / work.sum(axis=(1, 2))
 
         # ---- the world moves ----
-        if not coordinates:                                # uncoordinated streams may clash
+        if not coordinates and w.coupling_rule == "clash": # uncoordinated streams may clash
             busy = (gain > 0).sum(axis=1)                  # streams changing each constraint
             clash = (busy >= 2) & (r_clash < w.coupling)   # [R, C]
             gain = np.where(clash[:, None, :], (1 - w.clash_loss) * gain, gain)
             out["clashes"][:, t] = clash.sum(axis=1)
+        if not coordinates and w.coupling_rule == "spill":
+            gain = gain - w.coupling * (gain.sum(axis=1, keepdims=True) - gain) / max(S - 1, 1)
         wear = w.wear * np.where(leak > 0, 3.0, 1.0)
         cap = np.maximum(cap * (1 - wear) + gain, 0.01)
         leak = np.maximum(leak - 1, 0)

@@ -56,3 +56,53 @@ def test_a_practice_stays_with_its_finder_unless_shared():
     alone = run(W, "isolated", 100, 4)["skill"][:, -1].mean()
     shared = run(W, "shares only", 100, 4)["skill"][:, -1].mean()
     assert 1.0 < alone < shared
+
+
+# ---- architectures ----
+from wager.architectures import NATIVE, Engine, arms, compare, meeting_hours, run_arm, summary
+
+
+def test_engine_full_knowledge_matches_the_world_reference():
+    a = summary(run_arm(W, arms(W)["Full knowledge"], 300, 4))["throughput"]
+    b = run(W, "oracle", 300, 4)["throughput"][:, 10:].mean()
+    assert abs(a / b - 1) < 0.01
+
+
+def test_every_arm_sits_between_the_floor_and_full_knowledge_and_pays_for_its_meetings():
+    r = compare(W, 150, 4)
+    for n in NATIVE:
+        assert r["No communication"]["share"] < r[n]["share"] < 1.0
+        assert abs(r[n]["meeting_share"] - (meeting_hours(W, arms(W)[n]) + 0.25 * arms(W)[n].book) / 8) < 0.01
+    assert r["No communication"]["meeting_share"] == 0 and r["No communication"]["coordinated"] < 0.01
+
+
+def test_same_seed_same_result_and_the_world_draws_do_not_depend_on_the_arm():
+    A = arms(W)
+    a = run_arm(W, A["Camelot 2.0"], 30, 4); b = run_arm(W, A["Camelot 2.0"], 30, 4)
+    assert np.array_equal(a["throughput"], b["throughput"])
+    quiet = replace(W, shock_rate=0.0, practices=0, coupling=0.0, read_noise=0.0)
+    x = run_arm(quiet, A["Open book only"], 30, 4)["throughput"]
+    y = run_arm(quiet, A["Full knowledge"], 30, 4)["throughput"]
+    assert np.allclose(x[:, -1], y[:, -1] * (1 - 0.25 / 8), rtol=0.02)   # the book costs only its reading time
+
+
+def test_meetings_spread_practices_and_coordination_and_cost_hours():
+    A = arms(W)
+    none = summary(run_arm(W, A["No communication"], 100, 4)); cam = summary(run_arm(W, A["Camelot 2.0"], 100, 4))
+    assert cam["practice_coverage"] > 5 * none["practice_coverage"]
+    assert cam["coordinated"] > 0.95 and cam["work_lost"] < 0.01 < none["work_lost"]
+    loud = summary(run_arm(W, A["Camelot 2.0"], 100, 4, Engine(hours_scale=3.0)))
+    assert loud["meeting_share"] > 2 * cam["meeting_share"] and loud["throughput"] < cam["throughput"]
+
+
+def test_equal_hours_gives_every_arm_the_same_meeting_time():
+    r = compare(W, 50, 4, Engine(equal_hours=0.8), ["Full knowledge", "Command hierarchy", "Open Space"])
+    assert abs(r["Command hierarchy"]["meeting_share"] - 0.1) < 0.01
+    assert abs(r["Open Space"]["meeting_share"] - 0.1) < 0.01
+
+
+def test_spillover_world_takes_from_other_streams_only_when_uncoordinated():
+    w = replace(W, coupling_rule="spill")
+    A = arms(w)
+    assert summary(run_arm(w, A["No communication"], 100, 4))["throughput"] < summary(run_arm(replace(w, coupling=0.0), A["No communication"], 100, 4))["throughput"]
+    assert np.isclose(summary(run_arm(w, A["Full knowledge"], 100, 4))["throughput"], summary(run_arm(replace(w, coupling=0.0), A["Full knowledge"], 100, 4))["throughput"])
