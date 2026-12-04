@@ -39,15 +39,16 @@ class Bottleneck:
     work_yield: float = 0.2     # capacity added per hour of work
 
     read_noise: float = 0.10    # relative noise in an agent's reading of a constraint it owns
-    owned_per_agent: int = 2    # how many constraints of its stream an agent can read
+    owned_per_agent: int = 1    # how many constraints of its stream an agent measures directly
 
     # Dials from the design, each run at three settings
     shock_rate: float = 0.05    # chance per stream per cycle: calm 0.01, moderate 0.05, turbulent 0.15
     coupling: float = 0.25      # chance that uncoordinated work on the same constraint clashes: 0, 0.25, 0.5
 
     # Practices: better ways of working, each found by one agent at some cycle
-    practices: int = 40         # found per org over the run
-    practice_sd: float = 0.06   # each raises its knower's work yield by about this much
+    practices: int = 20         # found per org over the run
+    practice_sd: float = 0.03   # each raises its knower's work yield by about this much
+    clash_loss: float = 0.5     # share of the work lost by each stream in a clash
 
     collapse: float = 0.3       # a collapse shock multiplies capacity by this
     windfall: float = 1.6       # a windfall shock multiplies capacity by this
@@ -85,6 +86,18 @@ def water_fill(capacity: np.ndarray, budget: np.ndarray) -> np.ndarray:
     return np.maximum(level - capacity, 0.0)
 
 
+# Reference policies as three switches: does each stream see all its capacities,
+# do streams coordinate their changes, and does a practice reach everyone at once.
+POLICIES = {
+    "oracle":       (True, True, True),
+    "isolated":     (False, False, False),
+    "sees only":    (True, False, False),
+    "coordinates only": (False, True, False),
+    "shares only":  (False, False, True),
+    "random":       (None, False, False),
+}
+
+
 def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
     """Run R worlds under a reference policy.
 
@@ -96,6 +109,7 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
     policy "random":   each agent picks a constraint of its stream at random.
     """
     w = world
+    sees, coordinates, shares = POLICIES[policy]
     S, C, M, N, T = w.streams, w.constraints, w.team, w.n, w.cycles
     rng = np.random.default_rng(seed)
     own = w.owned()                                        # [N, C]
@@ -126,7 +140,7 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
 
         # ---- practices found this cycle ----
         found = p_cycle == t                               # [R, P]
-        if policy == "oracle":
+        if shares:
             known |= found[:, None, :]
         else:
             known[np.arange(R)[:, None], p_finder, np.arange(P)[None, :]] |= found
@@ -147,20 +161,18 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
         # ---- what each agent can see, and where it works ----
         true_own = cap[:, stream, :]                       # [R, N, C] its stream's capacities
         binding = true_own <= true_own.min(axis=2, keepdims=True) * 1.10
-        if policy == "oracle":
+        if sees:
             budget = w.hours * w.work_yield * skill.reshape(R, S, M).sum(axis=2)
             gain = water_fill(cap, budget)                 # [R, S, C]
             hours_on = gain                                # in units of gain, for the focus measure
             near = cap <= cap.min(axis=2, keepdims=True) * 1.10
             focus = (hours_on * near).sum(axis=(1, 2)) / hours_on.sum(axis=(1, 2))
         else:
-            if policy == "isolated":
-                reading = true_own * (1 + r_read)
-                score = np.where(own[None], reading, np.inf)
-            elif policy == "random":
+            if sees is None:
                 score = r_pick
             else:
-                raise ValueError(policy)
+                reading = true_own * (1 + r_read)
+                score = np.where(own[None], reading, np.inf)
             choice = score.argmin(axis=2)                  # [R, N]
             work = np.zeros((R, N, C))
             np.put_along_axis(work, choice[..., None], w.hours, axis=2)
@@ -168,10 +180,10 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
             focus = (work * binding).sum(axis=(1, 2)) / work.sum(axis=(1, 2))
 
         # ---- the world moves ----
-        if policy != "oracle":                             # uncoordinated streams may clash
+        if not coordinates:                                # uncoordinated streams may clash
             busy = (gain > 0).sum(axis=1)                  # streams changing each constraint
             clash = (busy >= 2) & (r_clash < w.coupling)   # [R, C]
-            gain = np.where(clash[:, None, :], 0.0, gain)
+            gain = np.where(clash[:, None, :], (1 - w.clash_loss) * gain, gain)
             out["clashes"][:, t] = clash.sum(axis=1)
         wear = w.wear * np.where(leak > 0, 3.0, 1.0)
         cap = np.maximum(cap * (1 - wear) + gain, 0.01)

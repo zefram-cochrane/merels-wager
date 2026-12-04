@@ -1,92 +1,74 @@
 {
- "own1 calm coupling0.0": {
-  "oracle": 199.01974662012165,
-  "isolated": 56.1041509312166,
-  "random": 55.0337979407481
+ "calm coupling 0.0": {
+  "oracle": 1.0,
+  "isolated": 0.6298449918534186,
+  "sees only": 0.7915475660513643,
+  "coordinates only": 0.6298449918534186,
+  "shares only": 0.8049027575241805,
+  "random": 0.6035541103698288
  },
- "own1 calm coupling0.25": {
-  "oracle": 199.01974662012165,
-  "isolated": 38.70187194723737,
-  "random": 39.60890628756959
+ "calm coupling 0.25": {
+  "oracle": 1.0,
+  "isolated": 0.5313850808773942,
+  "sees only": 0.6762574332475481,
+  "coordinates only": 0.6298449918534186,
+  "shares only": 0.67228861249086,
+  "random": 0.5278521505499705
  },
- "own1 calm coupling0.5": {
-  "oracle": 199.01974662012165,
-  "isolated": 23.791261676565718,
-  "random": 24.913152179123927
+ "calm coupling 0.5": {
+  "oracle": 1.0,
+  "isolated": 0.4501333446747117,
+  "sees only": 0.5773075852331686,
+  "coordinates only": 0.6298449918534186,
+  "shares only": 0.5681327704746238,
+  "random": 0.45598306205831035
  },
- "own1 moderate coupling0.0": {
-  "oracle": 189.6511515587076,
-  "isolated": 47.65982303017886,
-  "random": 47.80774788984631
+ "moderate coupling 0.0": {
+  "oracle": 1.0,
+  "isolated": 0.5585311748264132,
+  "sees only": 0.7887831953639298,
+  "coordinates only": 0.5585311748264132,
+  "shares only": 0.7165961740658612,
+  "random": 0.5533964530380276
  },
- "own1 moderate coupling0.25": {
-  "oracle": 189.6511515587076,
-  "isolated": 33.71712090005756,
-  "random": 34.61685493830265
+ "moderate coupling 0.25": {
+  "oracle": 1.0,
+  "isolated": 0.47948439508790874,
+  "sees only": 0.6737894976742868,
+  "coordinates only": 0.5585311748264132,
+  "shares only": 0.6121659258562699,
+  "random": 0.4842713165620749
  },
- "own1 moderate coupling0.5": {
-  "oracle": 189.6511515587076,
-  "isolated": 20.91578384989689,
-  "random": 21.828972261976986
+ "moderate coupling 0.5": {
+  "oracle": 1.0,
+  "isolated": 0.4075293588269114,
+  "sees only": 0.57431096994726,
+  "coordinates only": 0.5585311748264132,
+  "shares only": 0.5193432992863041,
+  "random": 0.4184738374108168
  },
- "own1 turbulent coupling0.0": {
-  "oracle": 169.96282950774878,
-  "isolated": 35.96957940437231,
-  "random": 36.62949973554142
+ "turbulent coupling 0.0": {
+  "oracle": 1.0,
+  "isolated": 0.47509445342651846,
+  "sees only": 0.7830415505850377,
+  "coordinates only": 0.47509445342651846,
+  "shares only": 0.6147407915692148,
+  "random": 0.4800836759609447
  },
- "own1 turbulent coupling0.25": {
-  "oracle": 169.96282950774878,
-  "isolated": 25.97069943525592,
-  "random": 26.547583771331677
+ "turbulent coupling 0.25": {
+  "oracle": 1.0,
+  "isolated": 0.4126377613827042,
+  "sees only": 0.6694554425097634,
+  "coordinates only": 0.47509445342651846,
+  "shares only": 0.533251979825491,
+  "random": 0.41999779993559055
  },
- "own1 turbulent coupling0.5": {
-  "oracle": 169.96282950774878,
-  "isolated": 16.10921823671443,
-  "random": 16.608178132416388
- },
- "own2 calm coupling0.0": {
-  "oracle": 199.01974662012165,
-  "isolated": 65.20891482644447,
-  "random": 55.0337979407481
- },
- "own2 calm coupling0.25": {
-  "oracle": 199.01974662012165,
-  "isolated": 48.14338622243724,
-  "random": 39.60890628756959
- },
- "own2 calm coupling0.5": {
-  "oracle": 199.01974662012165,
-  "isolated": 31.10829779330116,
-  "random": 24.913152179123927
- },
- "own2 moderate coupling0.0": {
-  "oracle": 189.6511515587076,
-  "isolated": 60.19861749225096,
-  "random": 47.80774788984631
- },
- "own2 moderate coupling0.25": {
-  "oracle": 189.6511515587076,
-  "isolated": 44.34709530569901,
-  "random": 34.61685493830265
- },
- "own2 moderate coupling0.5": {
-  "oracle": 189.6511515587076,
-  "isolated": 28.515787171563726,
-  "random": 21.828972261976986
- },
- "own2 turbulent coupling0.0": {
-  "oracle": 169.96282950774878,
-  "isolated": 50.61190450796519,
-  "random": 36.62949973554142
- },
- "own2 turbulent coupling0.25": {
-  "oracle": 169.96282950774878,
-  "isolated": 36.9740966975133,
-  "random": 26.547583771331677
- },
- "own2 turbulent coupling0.5": {
-  "oracle": 169.96282950774878,
-  "isolated": 23.466983592464327,
-  "random": 16.608178132416388
+ "turbulent coupling 0.5": {
+  "oracle": 1.0,
+  "isolated": 0.351727892311195,
+  "sees only": 0.5680901751310085,
+  "coordinates only": 0.47509445342651846,
+  "shares only": 0.453980194406842,
+  "random": 0.3623296369184889
  }
 }
