@@ -148,3 +148,55 @@ Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbul
 Limit stated in advance: black hats here are fixed bundles of behaviour and the
 only thing that moves is who copies whom, so the result depends on the copying
 rule and on the size of the private gain. Both are swept.
+
+# Stage C: testing of claims
+
+Written on 4 December 2026 after stage B, and before any testing code exists for
+this world. This changes the rules after a result: stage B had no testing, which
+is the Wager's first condition, and liars prospered there. Stage B stands as recorded.
+
+## Rules added
+
+- **Who sees a claim.** With an open book, everyone in a stream sees every reading
+  posted for it, every cycle. Without one, a claim is seen only by a teammate who
+  hears it in a meeting.
+- **Free check.** Everyone sees their own stream's value. A claimed reading more
+  than 30% below that value cannot be true, and whoever sees it catches it.
+- **Audit.** Each cycle an agent has a 10% chance of re-measuring one claim it has
+  seen, for a quarter of an hour. A gap of more than 35% is a catch. Honest
+  readings are noisy, so honest agents are sometimes caught too.
+- **Shut out.** Two catches and you are shut out for the season: your readings
+  are ignored and nobody teaches you. With an open book, catches are public and
+  everyone shuts you out at once. Without one, each person counts only what they
+  caught themselves.
+- **Cost of being shut out.** A black hat's private gain and anyone's innovation
+  bonus shrink by the share of teammates who have shut them out.
+
+Same black hats, rewards, league and copying as stage B. Native visibility only.
+
+## Pete's prediction
+
+Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbulent.
+
+## Claude's predictions
+
+1. In Camelot with the XSCALE reward, the liar now ends worse off than its pink
+   colleagues, and the pink share ends above where it started.
+2. In the structures without an open book (command hierarchy, Open Space,
+   Haudenosaunee council), given the XSCALE reward, the liar still ends ahead,
+   and the pink share ends at least 10 points below Camelot's.
+3. SAFe, whose team boards work as an open book here, matches Camelot on pink
+   share when given the XSCALE reward.
+4. In throughput, the Haudenosaunee council given the XSCALE reward still ends
+   within 10% of Camelot. Structure shows in who prospers before it shows in output.
+5. Under a flat wage, testing does not save the league even with an open book.
+
+## What counts as losing this stage
+
+1. The Wager loses if, in Camelot with the XSCALE reward and testing, the pink
+   share ends below where it started in more than half of the parameter draws.
+2. Camelot with the XSCALE reward loses to a rival if that rival with its native
+   reward ends within 10% of its throughput in more than half of the draws.
+3. Camelot's structure adds nothing if a rival given the XSCALE reward, with its
+   native visibility, ends within 10% of Camelot's throughput and within 10
+   points of its pink share in more than half of the draws.
