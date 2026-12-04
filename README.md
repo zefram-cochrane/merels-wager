@@ -59,3 +59,11 @@ Leadership as a Service.
 native reward in every structure, by 13% to 32% of throughput. Any structure given the XSCALE
 reward ends within 10% of Camelot, so the advantage is the reward's and not the structure's.
 Liars still prosper under the XSCALE reward, because nothing in this world checks a claim yet.
+
+## Stage C: testing of claims
+
+`python -m wager.blackhats --testing` writes `results/blackhats_testing.json`. With testing and
+the XSCALE reward, liars lose in the structures with an open book (Camelot, and SAFe's team
+boards) and the pink share rises from 68% to 88%. With testing and a flat wage it still falls.
+At the default settings Camelot with the XSCALE reward leads every rival's native setup by 22%
+or more; across the parameter sweep it does not, because public shut-outs amplify false alarms.
