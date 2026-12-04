@@ -1,0 +1,156 @@
+{
+ "1_draws_pink_share_fell_under_camelot_xscale": 0.75,
+ "2_draws_native_rival_ahead_or_within_10pct": 0.8333333333333334,
+ "2_by_rival": {
+  "Command hierarchy | own objectives": 0.5,
+  "SAFe as published | flat wage": 0.0,
+  "Open Space | flat wage": 0.16666666666666666,
+  "Haudenosaunee council | common harvest": 0.7916666666666666
+ },
+ "3_draws_rival_with_xscale_within_10pct": 1.0,
+ "3_by_rival": {
+  "Command hierarchy | xscale": 0.9583333333333334,
+  "SAFe as published | xscale": 0.2916666666666667,
+  "Open Space | xscale": 0.6666666666666666,
+  "Haudenosaunee council | xscale": 1.0
+ },
+ "range_over_draws": {
+  "Camelot 2.0 | xscale": {
+   "throughput_end": [
+    0.5104073254096477,
+    0.5856647726342223,
+    0.6758858104909077
+   ],
+   "pink_end": [
+    0.2900347222222222,
+    0.5013888888888889,
+    0.770486111111111
+   ]
+  },
+  "Camelot 2.0 | flat wage": {
+   "throughput_end": [
+    0.3943915112784916,
+    0.4984151849682777,
+    0.6174674617174599
+   ],
+   "pink_end": [
+    0.08572916666666666,
+    0.2659722222222222,
+    0.5236111111111111
+   ]
+  },
+  "Command hierarchy | own objectives": {
+   "throughput_end": [
+    0.42511621060803245,
+    0.5228933837700871,
+    0.6603363066601269
+   ],
+   "pink_end": [
+    0.1375,
+    0.44305555555555554,
+    0.6784374999999998
+   ]
+  },
+  "Command hierarchy | xscale": {
+   "throughput_end": [
+    0.4970137923581471,
+    0.5764954687104886,
+    0.6973945741814117
+   ],
+   "pink_end": [
+    0.33295138888888887,
+    0.5163194444444444,
+    0.7728819444444444
+   ]
+  },
+  "SAFe as published | flat wage": {
+   "throughput_end": [
+    0.341898396715033,
+    0.44608081541168665,
+    0.5525313182685132
+   ],
+   "pink_end": [
+    0.08572916666666666,
+    0.2659722222222222,
+    0.5236111111111111
+   ]
+  },
+  "SAFe as published | xscale": {
+   "throughput_end": [
+    0.41895983930909975,
+    0.5179930042343597,
+    0.6362379062922913
+   ],
+   "pink_end": [
+    0.27472222222222226,
+    0.4861111111111111,
+    0.7778819444444443
+   ]
+  },
+  "Open Space | flat wage": {
+   "throughput_end": [
+    0.3792728861999424,
+    0.46531882404497904,
+    0.5860350602748728
+   ],
+   "pink_end": [
+    0.08572916666666666,
+    0.2659722222222222,
+    0.5236111111111111
+   ]
+  },
+  "Open Space | xscale": {
+   "throughput_end": [
+    0.45075056668073055,
+    0.5310462295053915,
+    0.6774581721987623
+   ],
+   "pink_end": [
+    0.2551041666666667,
+    0.47881944444444446,
+    0.7858333333333332
+   ]
+  },
+  "Haudenosaunee council | common harvest": {
+   "throughput_end": [
+    0.43811149288112133,
+    0.548808228063745,
+    0.675169447328124
+   ],
+   "pink_end": [
+    0.16083333333333333,
+    0.33715277777777775,
+    0.6801041666666665
+   ]
+  },
+  "Haudenosaunee council | xscale": {
+   "throughput_end": [
+    0.5228948499284688,
+    0.5987686020105426,
+    0.7015042975461188
+   ],
+   "pink_end": [
+    0.29454861111111114,
+    0.5045138888888889,
+    0.780659722222222
+   ]
+  }
+ },
+ "4_veto": {
+  "calm | 25% coupling | Camelot 2.0": -0.008165927391362682,
+  "calm | 25% coupling | Haudenosaunee council": -0.017187900670156853,
+  "calm | 50% coupling | Camelot 2.0": -0.016663627930035063,
+  "calm | 50% coupling | Haudenosaunee council": -0.03430898038968433,
+  "moderate | 25% coupling | Camelot 2.0": -0.00831230916268666,
+  "moderate | 25% coupling | Haudenosaunee council": -0.017370736566987288,
+  "moderate | 50% coupling | Camelot 2.0": -0.0166256503660418,
+  "moderate | 50% coupling | Haudenosaunee council": -0.033500612129162666,
+  "turbulent | 25% coupling | Camelot 2.0": -0.008305593927204757,
+  "turbulent | 25% coupling | Haudenosaunee council": -0.016772791442099533,
+  "turbulent | 50% coupling | Camelot 2.0": -0.016796269611350167,
+  "turbulent | 50% coupling | Haudenosaunee council": -0.034332977386240304
+ }
+}
+real	6m49.203s
+user	24m38.522s
+sys	0m35.082s

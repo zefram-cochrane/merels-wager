@@ -52,3 +52,10 @@ and the command hierarchy finish within about 3% of each other in every world an
 every parameter draw; no arm leads by the 10% set as the smallest difference that matters.
 This stage has honest agents only, so it does not test the reward model, the veto or
 Leadership as a Service.
+
+## Stage B: black hats and reward models in the bottleneck world
+
+`python -m wager.blackhats` writes `results/blackhats.json`. The XSCALE reward beats every
+native reward in every structure, by 13% to 32% of throughput. Any structure given the XSCALE
+reward ends within 10% of Camelot, so the advantage is the reward's and not the structure's.
+Liars still prosper under the XSCALE reward, because nothing in this world checks a claim yet.
