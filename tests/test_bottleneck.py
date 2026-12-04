@@ -155,3 +155,12 @@ def test_testing_off_shuts_nobody_out_and_an_open_book_catches_liars_faster():
     talk = run_arm(W, A["Haudenosaunee council"], 80, 4, kind=kind, testing=True)["shut_share"]
     assert book[:, 1::6].mean() > talk[:, 1::6].mean() > talk[:, 0::6].mean()
     assert book[:, 1::6].mean() > 0.5 and book[kind == 0].mean() < 0.15
+
+
+def test_a_way_back_clears_honest_people_and_keeps_liars_out():
+    kind = np.zeros((80, W.n), dtype=int); kind[:, 1::6] = LIAR
+    cam = arms(W)["Camelot 2.0"]
+    harsh = run_arm(W, cam, 80, 4, Engine(strikes=1), kind, True)["shut_share"]
+    kind_ = run_arm(W, cam, 80, 4, Engine(strikes=1, forgive=10.0, second_opinion=True), kind, True)["shut_share"]
+    assert kind_[kind == 0].mean() < 0.5 * harsh[kind == 0].mean()
+    assert kind_[kind == LIAR].mean() > 0.6

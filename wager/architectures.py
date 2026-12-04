@@ -45,6 +45,8 @@ class Engine:
     tolerance: float = 0.35    # an audit gap above this is a catch
     impossible: float = 0.70   # a claim below this share of the stream's value cannot be true
     strikes: int = 2           # catches before someone is shut out
+    forgive: float = 0.0       # if set, each catch lapses with chance 1/forgive per cycle
+    second_opinion: bool = False   # a public shut-out needs live catches from two different people
     hours_scale: float = 1.0   # multiplies every meeting's hours
     equal_hours: float | None = None   # if set, every arm's meetings are scaled to this many hours per agent per cycle
     warmup: int = 10           # cycles left out of the averages
@@ -343,9 +345,14 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
                 fail = audits & (np.abs(claim[rows, pick] - tr) > eng.tolerance * tr)
                 hrs -= eng.audit_hours * audits
                 catch[np.arange(R)[:, None], np.arange(N)[None, :], pick] |= fail
+                if eng.forgive:
+                    caught = mrng.binomial(caught, 1 - 1 / eng.forgive)
                 caught += catch
                 if arm.book:                                      # catches are public
-                    shut = np.broadcast_to((caught.sum(axis=1) >= eng.strikes)[:, None, :], (R, N, N)) & ~np.eye(N, dtype=bool)
+                    out_ = caught.sum(axis=1) >= eng.strikes
+                    if eng.second_opinion:
+                        out_ &= (caught > 0).sum(axis=1) >= 2
+                    shut = np.broadcast_to(out_[:, None, :], (R, N, N)) & ~np.eye(N, dtype=bool)
                 else:
                     shut = caught >= eng.strikes
                 seen[:] = False

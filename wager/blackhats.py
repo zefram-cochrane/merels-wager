@@ -115,11 +115,12 @@ def veto_test(R=300, seed=21):
     return out
 
 
-def main(R=150, draws=24, Rs=80, testing=False):
+def main(R=150, draws=24, Rs=80, testing=False, wayback=False):
+    base = dict(forgive=10.0, second_opinion=True) if wayback else {}
     jobs, keys = [], []
     for wn, rate in WORLDS.items():
         for a, r in setups():
-            jobs.append((replace(Bottleneck(), shock_rate=rate), a, r, R, 31, League(), Engine(), 0.5, testing))
+            jobs.append((replace(Bottleneck(), shock_rate=rate), a, r, R, 31, League(), Engine(**base), 0.5, testing))
             keys.append(f"{wn} | {a} | {r}")
     rng = np.random.default_rng(32)
     params = []
@@ -132,6 +133,8 @@ def main(R=150, draws=24, Rs=80, testing=False):
         ap = dict(audit_rate=rng.uniform(0.03, 0.25), tolerance=rng.uniform(0.3, 0.45), strikes=int(rng.integers(1, 4)))
         if testing:
             ep.update(ap)
+        if wayback:
+            ep.update(second_opinion=True, forgive=rng.uniform(5, 20))
         wp = dict(read_noise=rng.uniform(0.05, 0.2), wear=rng.uniform(0.05, 0.12), practice_sd=rng.uniform(0.015, 0.05),
                   clash_loss=rng.uniform(0.3, 0.7), coupling=rng.uniform(0.0, 0.5))
         commit = rng.uniform(0.25, 0.75)
@@ -165,9 +168,9 @@ def main(R=150, draws=24, Rs=80, testing=False):
     if not testing:
         score["4_veto"] = veto_test()
     json.dump({"default": {k: v for k, v in res.items() if not k.startswith("draw")}, "params": params,
-               "draws": D, "score": score}, open("results/blackhats_testing.json" if testing else "results/blackhats.json", "w"), indent=1)
+               "draws": D, "score": score}, open("results/blackhats_wayback.json" if wayback else "results/blackhats_testing.json" if testing else "results/blackhats.json", "w"), indent=1)
     json.dump(score, sys.stdout, indent=1)
 
 
 if __name__ == "__main__":
-    main(testing="--testing" in sys.argv)
+    main(testing="--testing" in sys.argv or "--wayback" in sys.argv, wayback="--wayback" in sys.argv)
