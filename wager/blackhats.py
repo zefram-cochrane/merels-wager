@@ -42,7 +42,7 @@ def pay(reward: str, res: dict, w: Bottleneck, full: float, lg: League) -> np.nd
     R, N = res["credit"].shape
     T = res["throughput"].mean(axis=1) / full                    # the org's one number
     if reward == "xscale":
-        c = res["credit"]; tot = c.sum(axis=1, keepdims=True)
+        c = res["credit"] * (1 - res["shut_share"]); tot = c.sum(axis=1, keepdims=True)
         split = np.where(tot > 0, N * c / np.maximum(tot, 1e-12), 1.0)
         return T[:, None] * ((1 - lg.bonus) + lg.bonus * split)
     if reward == "common harvest":
@@ -56,7 +56,7 @@ def pay(reward: str, res: dict, w: Bottleneck, full: float, lg: League) -> np.nd
 
 
 def league(world: Bottleneck, arm_name: str, reward: str, R: int, seed: int, lg: League = League(),
-           eng: Engine = Engine(), commit: float = 0.5) -> dict:
+           eng: Engine = Engine(), commit: float = 0.5, testing: bool = False) -> dict:
     rng = np.random.default_rng(seed + 101)
     A = arms(world, commit)
     N = world.n
@@ -64,14 +64,15 @@ def league(world: Bottleneck, arm_name: str, reward: str, R: int, seed: int, lg:
     kind = np.where(rng.random((R, N)) < lg.black0, rng.integers(1, 4, (R, N)), PINK)
     out = {"pink": [], "throughput": [], "kinds": [], "premium": None}
     for s in range(lg.seasons):
-        res = run_arm(world, A[arm_name], R, seed + s, eng, kind)
+        res = run_arm(world, A[arm_name], R, seed + s, eng, kind, testing)
         out["pink"].append(float((kind == PINK).mean()))
         out["kinds"].append({name: float((kind == k).mean()) for k, name in KINDS.items()})
         out["throughput"].append(float(res["throughput"][:, eng.warmup:].mean() / full))
-        payoff = pay(reward, res, world, full, lg) + lg.private_gain * 0.75 * ((kind == LIAR) | (kind == FREERIDER))
+        payoff = pay(reward, res, world, full, lg) + lg.private_gain * 0.75 * ((kind == LIAR) | (kind == FREERIDER)) * (1 - res["shut_share"])
         if s == 0:                                               # how each kind did against pinks in its own org
             pink_mean = np.where(kind == PINK, payoff, np.nan)
             base = np.nanmean(pink_mean, axis=1, keepdims=True)
+            out["shut_out"] = {name: float(res["shut_share"][kind == k].mean()) for k, name in KINDS.items()}
             out["premium"] = {name: float(np.nanmean(np.where(kind == k, payoff / base - 1, np.nan)))
                               for k, name in KINDS.items() if k != PINK}
         # ---- copying ----
@@ -94,8 +95,8 @@ def setups():
 
 
 def _one(args):
-    world, a, r, R, seed, lg, eng, commit = args
-    return league(world, a, r, R, seed, lg, eng, commit)
+    world, a, r, R, seed, lg, eng, commit, testing = args
+    return league(world, a, r, R, seed, lg, eng, commit, testing)
 
 
 def veto_test(R=300, seed=21):
@@ -114,11 +115,11 @@ def veto_test(R=300, seed=21):
     return out
 
 
-def main(R=150, draws=24, Rs=80):
+def main(R=150, draws=24, Rs=80, testing=False):
     jobs, keys = [], []
     for wn, rate in WORLDS.items():
         for a, r in setups():
-            jobs.append((replace(Bottleneck(), shock_rate=rate), a, r, R, 31, League(), Engine(), 0.5))
+            jobs.append((replace(Bottleneck(), shock_rate=rate), a, r, R, 31, League(), Engine(), 0.5, testing))
             keys.append(f"{wn} | {a} | {r}")
     rng = np.random.default_rng(32)
     params = []
@@ -128,12 +129,15 @@ def main(R=150, draws=24, Rs=80):
                   black0=rng.uniform(0.15, 0.5))
         ep = dict(rate=rng.uniform(2, 8), book_hours=rng.uniform(0.1, 0.5), p_teach=rng.uniform(0.25, 1.0),
                   coord_life=int(rng.integers(1, 5)), trust_cycles=rng.uniform(1.5, 6.0), hours_scale=rng.uniform(0.5, 1.5))
+        ap = dict(audit_rate=rng.uniform(0.03, 0.25), tolerance=rng.uniform(0.3, 0.45), strikes=int(rng.integers(1, 4)))
+        if testing:
+            ep.update(ap)
         wp = dict(read_noise=rng.uniform(0.05, 0.2), wear=rng.uniform(0.05, 0.12), practice_sd=rng.uniform(0.015, 0.05),
                   clash_loss=rng.uniform(0.3, 0.7), coupling=rng.uniform(0.0, 0.5))
         commit = rng.uniform(0.25, 0.75)
         params.append({**lp, **ep, **wp, "commit": commit})
         for a, r in setups():
-            jobs.append((replace(Bottleneck(), shock_rate=0.05, **wp), a, r, Rs, 40 + d, League(**lp), Engine(**ep), commit))
+            jobs.append((replace(Bottleneck(), shock_rate=0.05, **wp), a, r, Rs, 40 + d, League(**lp), Engine(**ep), commit, testing))
             keys.append(f"draw {d} | {a} | {r}")
     with Pool(4) as pool:
         results = pool.map(_one, jobs, chunksize=1)
@@ -142,7 +146,11 @@ def main(R=150, draws=24, Rs=80):
     D = [{f"{a} | {r}": res[f"draw {d} | {a} | {r}"] for a, r in setups()} for d in range(draws)]
     natives = [f"{a} | {r}" for a, r in list(NATIVE_REWARD.items())[1:]]
     given = [f"{a} | xscale" for a in list(NATIVE_REWARD)[1:]]
+    pts = lambda d, k: abs(d[k]["pink_end"] - d[cam]["pink_end"]) <= 0.10 or d[k]["pink_end"] > d[cam]["pink_end"]
     score = {
+        "C3_draws_rival_with_xscale_within_10pct_and_10_points": float(np.mean(
+            [any(d[k]["throughput_end"] >= 0.9 * d[cam]["throughput_end"] and pts(d, k) for k in given) for d in D])),
+        "C3_by_rival": {k: float(np.mean([d[k]["throughput_end"] >= 0.9 * d[cam]["throughput_end"] and pts(d, k) for d in D])) for k in given},
         "1_draws_pink_share_fell_under_camelot_xscale": float(np.mean([d[cam]["pink_end"] < d[cam]["pink"][0] for d in D])),
         "2_draws_native_rival_ahead_or_within_10pct": float(np.mean(
             [max(d[k]["throughput_end"] for k in natives) >= 0.9 * d[cam]["throughput_end"] for d in D])),
@@ -153,12 +161,13 @@ def main(R=150, draws=24, Rs=80):
         "range_over_draws": {k: {"throughput_end": [float(np.percentile([d[k]["throughput_end"] for d in D], q)) for q in (5, 50, 95)],
                                  "pink_end": [float(np.percentile([d[k]["pink_end"] for d in D], q)) for q in (5, 50, 95)]}
                              for k in D[0]},
-        "4_veto": veto_test(),
     }
+    if not testing:
+        score["4_veto"] = veto_test()
     json.dump({"default": {k: v for k, v in res.items() if not k.startswith("draw")}, "params": params,
-               "draws": D, "score": score}, open("results/blackhats.json", "w"), indent=1)
+               "draws": D, "score": score}, open("results/blackhats_testing.json" if testing else "results/blackhats.json", "w"), indent=1)
     json.dump(score, sys.stdout, indent=1)
 
 
 if __name__ == "__main__":
-    main()
+    main(testing="--testing" in sys.argv)

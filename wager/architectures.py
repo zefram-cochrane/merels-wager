@@ -40,6 +40,11 @@ class Engine:
     p_teach: float = 0.5       # chance a link passes on any one practice
     coord_life: int = 2        # cycles a coordination between two streams stays good
     trust_cycles: float = 3.0  # an old reading is trusted less: e-folding age in cycles
+    audit_rate: float = 0.10   # testing: chance per cycle that an agent re-measures one claim it has seen
+    audit_hours: float = 0.25
+    tolerance: float = 0.35    # an audit gap above this is a catch
+    impossible: float = 0.70   # a claim below this share of the stream's value cannot be true
+    strikes: int = 2           # catches before someone is shut out
     hours_scale: float = 1.0   # multiplies every meeting's hours
     equal_hours: float | None = None   # if set, every arm's meetings are scaled to this many hours per agent per cycle
     warmup: int = 10           # cycles left out of the averages
@@ -140,13 +145,20 @@ PINK, LIAR, FREERIDER, CARTEL, VETO = 0, 1, 2, 3, 4
 LIE, SHIRK = 0.6, 0.5          # a liar reports 60% of its reading; a free-rider works half its hours
 
 
-def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine(), kind=None) -> dict:
+def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine(), kind=None,
+            testing: bool = False) -> dict:
     """kind: [R, N] of PINK, LIAR, FREERIDER, CARTEL, VETO; None means everyone is honest."""
     w = world
     if kind is None:
         kind = np.zeros((R, world.n), dtype=int)
     liar, rider, cartel, veto = (kind == k for k in (LIAR, FREERIDER, CARTEL, VETO))
     credit = np.zeros((R, world.n))               # gain adopters saw from practices each agent taught
+    NN = world.n
+    mates = (np.arange(NN)[:, None] // world.team == np.arange(NN)[None, :] // world.team) & ~np.eye(NN, dtype=bool)
+    caught = np.zeros((R, NN, NN), dtype=int)     # caught[i, j]: times i has caught j
+    shut = np.zeros((R, NN, NN), dtype=bool)      # shut[i, j]: i has shut j out
+    seen = np.zeros((R, NN, NN), dtype=bool)      # seen[i, j]: i saw j's claim this cycle
+    shut_sum = np.zeros((R, NN)); own_c = world.owned().argmax(axis=1)
     own_sum = np.zeros((R, world.n)); value_sum = np.zeros((R, world.streams))
     S, C, M, N, T, P = w.streams, w.constraints, w.team, w.n, w.cycles, w.practices
     rng = np.random.default_rng(seed)             # the world: identical draws for every arm
@@ -221,8 +233,12 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
             T_ = mrng.random((R, n, n, P)) < eng.p_teach
         # i receives from j when L[i, j]
         same = st_g[:, :, None] == st_g[:, None, :]
+        r3, i3, j3 = np.arange(R)[:, None, None], idx[:, :, None], idx[:, None, :]
+        sg = shut[r3, i3, j3]                                    # i has shut j out
+        if testing:
+            seen[r3, i3, j3] |= L & same
         gB, gs = B[rows, idx], stamp[rows, idx]                  # [R, n, C]
-        cand = np.where((L & same)[..., None], gs[:, None, :, :], -1.0)   # [R, i, j, C]
+        cand = np.where((L & same & ~sg)[..., None], gs[:, None, :, :], -1.0)   # [R, i, j, C]
         j = cand.argmax(axis=2)                                  # [R, i, C]
         best = np.take_along_axis(cand, j[:, :, None, :], axis=2)[:, :, 0, :]
         heard = np.take_along_axis(gB, j, axis=1)
@@ -233,6 +249,7 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
             gk = known[rows, idx]
             kg = kind[rows, idx]                                 # who is willing to teach whom
             willing = (kg != FREERIDER)[:, None, :] & ((kg != CARTEL)[:, None, :] | (kg == CARTEL)[:, :, None])
+            willing &= ~sg.transpose(0, 2, 1)                    # nobody teaches someone they have shut out
             offer = (L & willing)[..., None] & T_ & gk[:, None, :, :]             # [R, i, j, P]
             fresh_ = offer.any(axis=2) & ~gk                                       # [R, i, P]
             share = (offer & fresh_[:, :, None, :]) / np.maximum(offer.sum(axis=2, keepdims=True), 1)
@@ -297,7 +314,11 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
                 first = own.reshape(S, M, C).argmax(axis=1)       # [S, C] who posts constraint c
                 poster = (np.arange(S)[:, None] * M + first)      # [S, C]
                 page = reading[:, poster, np.arange(C)[None, :]]  # [R, S, C]
-                B = np.where(own[None], B, page[:, stream, :]); stamp[:] = float(t)
+                barred = shut[:, :, poster].any(axis=1)[:, stream, :]         # the poster is shut out: its page is ignored
+                take = ~own[None] & ~barred
+                B = np.where(take, page[:, stream, :], B); stamp = np.where(take | own[None], float(t), stamp)
+                if testing:
+                    seen |= mates[None]
                 hrs -= eng.book_hours
             # ---- meetings ----
             for m in arm.meetings:
@@ -313,6 +334,22 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
                         perm = mrng.permuted(np.broadcast_to(np.arange(N), (R, N)), axis=1)
                         for part in np.array_split(np.arange(N), m.sessions):
                             hold(perm[:, part], h, "talk", (), life, t, v, hrs, False)
+            if testing:                                           # check the claims seen this cycle
+                claim = reading[:, np.arange(N), own_c]           # [R, N] what each agent says its constraint reads
+                catch = seen & (claim < eng.impossible * va)[:, None, :]
+                pick = (mrng.random((R, N, N)) * seen).argmax(axis=2)             # one seen claim each
+                audits = (mrng.random((R, N)) < eng.audit_rate) & seen.any(axis=2)
+                tr = truth[rows, pick, own_c[pick]] * (1 + mrng.normal(0.0, w.read_noise, (R, N)))
+                fail = audits & (np.abs(claim[rows, pick] - tr) > eng.tolerance * tr)
+                hrs -= eng.audit_hours * audits
+                catch[np.arange(R)[:, None], np.arange(N)[None, :], pick] |= fail
+                caught += catch
+                if arm.book:                                      # catches are public
+                    shut = np.broadcast_to((caught.sum(axis=1) >= eng.strikes)[:, None, :], (R, N, N)) & ~np.eye(N, dtype=bool)
+                else:
+                    shut = caught >= eng.strikes
+                seen[:] = False
+                shut_sum += (shut & mates[None]).sum(axis=1) / (M - 1)
             hrs = np.maximum(hrs, 0.0)
 
         # ---- where each agent works ----
@@ -381,6 +418,7 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
     out["lags"] = {k: (lag_sum[k] / lag_n[k] if lag_n[k] else float("nan")) for k in done}
     out["lag_counts"] = lag_n
     out["credit"], out["own_number"], out["stream_value"] = credit, own_sum / T, value_sum / T
+    out["shut_share"] = shut_sum / T              # average share of teammates who had shut each agent out
     return out
 
 

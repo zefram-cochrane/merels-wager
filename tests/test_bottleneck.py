@@ -144,3 +144,14 @@ def test_pay_models_and_a_league_runs():
     assert np.allclose(x.mean(axis=1), h.mean(axis=1)) and x.std() > h.std()
     out = league(W, "Open Space", "flat wage", 30, 4, League(seasons=3))
     assert out["pink"][0] > out["pink_end"] and out["premium"]["free-rider"] > 0
+
+
+# ---- testing of claims ----
+def test_testing_off_shuts_nobody_out_and_an_open_book_catches_liars_faster():
+    kind = np.zeros((80, W.n), dtype=int); kind[:, 1::6] = LIAR
+    A = arms(W)
+    assert run_arm(W, A["Camelot 2.0"], 80, 4, kind=kind)["shut_share"].sum() == 0
+    book = run_arm(W, A["Camelot 2.0"], 80, 4, kind=kind, testing=True)["shut_share"]
+    talk = run_arm(W, A["Haudenosaunee council"], 80, 4, kind=kind, testing=True)["shut_share"]
+    assert book[:, 1::6].mean() > talk[:, 1::6].mean() > talk[:, 0::6].mean()
+    assert book[:, 1::6].mean() > 0.5 and book[kind == 0].mean() < 0.15
