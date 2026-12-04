@@ -106,3 +106,41 @@ def test_spillover_world_takes_from_other_streams_only_when_uncoordinated():
     A = arms(w)
     assert summary(run_arm(w, A["No communication"], 100, 4))["throughput"] < summary(run_arm(replace(w, coupling=0.0), A["No communication"], 100, 4))["throughput"]
     assert np.isclose(summary(run_arm(w, A["Full knowledge"], 100, 4))["throughput"], summary(run_arm(replace(w, coupling=0.0), A["Full knowledge"], 100, 4))["throughput"])
+
+
+# ---- black hats ----
+from wager.architectures import CARTEL, FREERIDER, LIAR, VETO
+from wager.blackhats import League, league, pay
+
+
+def test_no_black_hats_changes_nothing_and_each_kind_hurts():
+    A = arms(W); cam = A["Camelot 2.0"]
+    clean = run_arm(W, cam, 60, 4)
+    assert np.array_equal(clean["throughput"], run_arm(W, cam, 60, 4, kind=np.zeros((60, W.n), dtype=int))["throughput"])
+    base = clean["throughput"].mean()
+    for k in (LIAR, FREERIDER, CARTEL):
+        kind = np.zeros((60, W.n), dtype=int); kind[:, ::3] = k
+        assert run_arm(W, cam, 60, 4, kind=kind)["throughput"].mean() < base
+
+
+def test_free_riders_and_outsiders_to_a_cartel_are_not_credited_or_taught():
+    kind = np.zeros((60, W.n), dtype=int); kind[:, :6] = FREERIDER
+    r = run_arm(W, arms(W)["Camelot 2.0"], 60, 4, kind=kind)
+    assert r["credit"][:, :6].sum() == 0 and r["credit"][:, 6:].sum() > 0
+
+
+def test_veto_blocks_agreement_only_at_consent_tables():
+    w = replace(W, coupling=0.5)
+    kind = np.zeros((80, w.n), dtype=int); kind[:, :] = VETO
+    for name, blocked in (("Camelot 2.0", True), ("SAFe as published", False)):
+        r = summary(run_arm(w, arms(w)[name], 80, 4, kind=kind))
+        assert (r["coordinated"] < 0.05) == blocked
+
+
+def test_pay_models_and_a_league_runs():
+    r = run_arm(W, arms(W)["Camelot 2.0"], 40, 4)
+    assert np.allclose(pay("flat wage", r, W, 80.0, League()), 0.75)
+    x = pay("xscale", r, W, 80.0, League()); h = pay("common harvest", r, W, 80.0, League())
+    assert np.allclose(x.mean(axis=1), h.mean(axis=1)) and x.std() > h.std()
+    out = league(W, "Open Space", "flat wage", 30, 4, League(seasons=3))
+    assert out["pink"][0] > out["pink_end"] and out["premium"]["free-rider"] > 0

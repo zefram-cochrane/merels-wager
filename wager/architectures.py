@@ -58,6 +58,7 @@ class Meeting:
     plan: bool = False         # members commit to a plan here
     sessions: int = 0          # for random sessions: sessions per round
     rounds: int = 1
+    consent: bool = False      # decides by consent: one hostage-taker blocks its agreements
 
 
 @dataclass(frozen=True)
@@ -79,8 +80,8 @@ def arms(w: Bottleneck, commit: float = 0.5) -> dict:
     leads = tuple(s * M for s in range(S))
     everyone = tuple(range(w.n))
 
-    camelot = (tuple(Meeting(c, 0.5) for c in cross)                 # cross-team tables, every cycle
-               + tuple(Meeting(t, 0.5, period=2) for t in team))     # team tables, every other cycle
+    camelot = (tuple(Meeting(c, 0.5, consent=True) for c in cross)             # cross-team tables, every cycle
+               + tuple(Meeting(t, 0.5, period=2, consent=True) for t in team)) # team tables, every other cycle
     hierarchy = (tuple(Meeting(t, 0.25, mode="star") for t in team)  # one-to-ones with the lead
                  + (Meeting(leads, 0.5),))                           # the leads' meeting
     safe = (tuple(Meeting(t, 0.75) for t in team)                    # team events
@@ -92,10 +93,10 @@ def arms(w: Bottleneck, commit: float = 0.5) -> dict:
     openspace = (tuple(Meeting(t, 0.5) for t in team)
                  + (Meeting((), 1.0, period=10, sessions=4, rounds=3),))     # the Open Space event
     council = tuple(s * M + i for s in range(S) for i in (0, 1))
-    haud = (tuple(Meeting(t, 0.5) for t in team)                     # each nation's own council
-            + tuple(Meeting(c, 0.5, period=2) for c in cross)        # clans cut across the nations
+    haud = (tuple(Meeting(t, 0.5, consent=True) for t in team)       # each nation's own council
+            + tuple(Meeting(c, 0.5, period=2, consent=True) for c in cross)   # clans cut across the nations
             + (Meeting(council, 2.0, period=5, mode="broadcast",     # Grand Council: each speaks in turn
-                       speakers=council, standing=True),))
+                       speakers=council, standing=True, consent=True),))
 
     out = {
         "Full knowledge": Arm("Full knowledge", ref="full"),
@@ -135,8 +136,18 @@ def meeting_hours(w: Bottleneck, arm: Arm) -> float:
 
 
 # ---------------------------------------------------------------- the engine
-def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine()) -> dict:
+PINK, LIAR, FREERIDER, CARTEL, VETO = 0, 1, 2, 3, 4
+LIE, SHIRK = 0.6, 0.5          # a liar reports 60% of its reading; a free-rider works half its hours
+
+
+def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine(), kind=None) -> dict:
+    """kind: [R, N] of PINK, LIAR, FREERIDER, CARTEL, VETO; None means everyone is honest."""
     w = world
+    if kind is None:
+        kind = np.zeros((R, world.n), dtype=int)
+    liar, rider, cartel, veto = (kind == k for k in (LIAR, FREERIDER, CARTEL, VETO))
+    credit = np.zeros((R, world.n))               # gain adopters saw from practices each agent taught
+    own_sum = np.zeros((R, world.n)); value_sum = np.zeros((R, world.streams))
     S, C, M, N, T, P = w.streams, w.constraints, w.team, w.n, w.cycles, w.practices
     rng = np.random.default_rng(seed)             # the world: identical draws for every arm
     mrng = np.random.default_rng(seed + 7919)     # the talk
@@ -183,7 +194,7 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
         g = water_fill(trusted(Bv, st, v, t), np.full(Bv.shape[:-1], team_budget))
         return g / g.sum(axis=-1, keepdims=True)
 
-    def hold(idx, h, mode, speakers, life, t, v, hrs, is_plan):
+    def hold(idx, h, mode, speakers, life, t, v, hrs, is_plan, consent=False):
         """One meeting. idx: [R, n] agent indices."""
         nonlocal B, stamp, cexp, known, D, plan
         n = idx.shape[1]
@@ -220,13 +231,22 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
         stamp[rows, idx] = np.where(upd, best, gs)
         if P:
             gk = known[rows, idx]
-            known[rows, idx] = gk | (L[..., None] & T_ & gk[:, None, :, :]).any(axis=2)
+            kg = kind[rows, idx]                                 # who is willing to teach whom
+            willing = (kg != FREERIDER)[:, None, :] & ((kg != CARTEL)[:, None, :] | (kg == CARTEL)[:, :, None])
+            offer = (L & willing)[..., None] & T_ & gk[:, None, :, :]             # [R, i, j, P]
+            fresh_ = offer.any(axis=2) & ~gk                                       # [R, i, P]
+            share = (offer & fresh_[:, :, None, :]) / np.maximum(offer.sum(axis=2, keepdims=True), 1)
+            credit[rows, idx] += (share * p_effect[:, None, None, :]).sum(axis=(1, 3))
+            known[rows, idx] = gk | fresh_
         gc = cexp[rows, idx]                                     # [R, n, S]
         oh = st_g[..., None] == np.arange(S)                     # [R, j, S]
         direct = (L[..., None] & oh[:, None, :, :]).any(axis=2)  # [R, i, S]
         relay = np.where(L[..., None], gc[:, None, :, :], -1.0).max(axis=2)
         relay = np.where(np.isinf(relay), -1.0, relay)           # a partner's own stream counts as direct
-        cexp[rows, idx] = np.maximum(gc, np.maximum(np.where(direct, t + life, -1.0), relay))
+        agreed = np.maximum(gc, np.maximum(np.where(direct, t + life, -1.0), relay))
+        if consent:                                              # a hostage-taker at the table blocks it
+            agreed = np.where(veto[rows, idx].any(axis=1)[:, None, None], gc, agreed)
+        cexp[rows, idx] = agreed
         if arm.directed and mode == "star":
             hub = idx[:, 0]
             a = allocation(B[np.arange(R), hub], stamp[np.arange(R), hub], v[np.arange(R), stream[hub]], t)
@@ -271,6 +291,7 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
             B, stamp = truth.copy(), np.full((R, N, C), float(t))
         else:
             reading = truth * (1 + r_read)
+            reading = np.where(liar[..., None] & own[None], LIE * reading, reading)
             B = np.where(own[None], reading, B); stamp = np.where(own[None], float(t), stamp)
             if arm.book:                                          # everyone posts; everyone reads its stream's page
                 first = own.reshape(S, M, C).argmax(axis=1)       # [S, C] who posts constraint c
@@ -286,7 +307,7 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
                 life = m.period if m.standing else eng.coord_life
                 if m.members:
                     idx = np.broadcast_to(np.array(m.members)[None, :], (R, len(m.members)))
-                    hold(idx, h, m.mode, m.speakers, life, t, v, hrs, m.plan)
+                    hold(idx, h, m.mode, m.speakers, life, t, v, hrs, m.plan, m.consent)
                 else:                                             # random sessions of the whole org
                     for _ in range(m.rounds):
                         perm = mrng.permuted(np.broadcast_to(np.arange(N), (R, N)), axis=1)
@@ -308,7 +329,9 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
                 a = np.where(is_lead[None, :, None], a, D)
             if arm.commit:
                 a = arm.commit * plan + (1 - arm.commit) * a
-            g = hrs[..., None] * a * skill[..., None] * w.work_yield             # [R, N, C]
+            a = np.where(liar[..., None], own[None] / own.sum(axis=1)[None, :, None], a)
+            worked = hrs * np.where(rider, 1 - SHIRK, 1.0)
+            g = worked[..., None] * a * skill[..., None] * w.work_yield          # [R, N, C]
             busy = g.reshape(R, S, M, C).sum(axis=2) > 1e-9                      # [R, S, C]
             apart = (cexp < t) & (not full)                                         # [R, N, S]
             exposed = np.einsum("rns,rsc->rnc", apart, busy) > 0                 # works beside a stream it has not talked to
@@ -323,7 +346,7 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
                 g2 = g
                 gain = g.reshape(R, S, M, C).sum(axis=2) - taken
             lost = 1 - g2.sum(axis=(1, 2)) / g.sum(axis=(1, 2))
-            ws = (hrs[..., None] * a).reshape(R, S, M, C).sum(axis=2)
+            ws = (worked[..., None] * a).reshape(R, S, M, C).sum(axis=2)
             work_share = ws / np.maximum(ws.sum(axis=2, keepdims=True), 1e-12)
             a_eff = trusted(B, stamp, va, t)
 
@@ -349,12 +372,15 @@ def run_arm(world: Bottleneck, arm: Arm, R: int, seed: int, eng: Engine = Engine
         cap = np.maximum(cap * (1 - wear) + gain, 0.01)
         leak = np.maximum(leak - 1, 0)
         value = cap.min(axis=2)
+        value_sum += value
+        own_sum += (cap[:, stream, :] * own[None]).sum(axis=2) / own.sum(axis=1)[None, :]
         out["throughput"][:, t] = S * np.exp(np.log(value).mean(axis=1))
         new = pend & (value >= 0.9 * p_pre) & ~done["recovery"]
         lag_sum["recovery"] += (t + 1 - p_t)[new].sum(); lag_n["recovery"] += int(new.sum()); done["recovery"] |= new
 
     out["lags"] = {k: (lag_sum[k] / lag_n[k] if lag_n[k] else float("nan")) for k in done}
     out["lag_counts"] = lag_n
+    out["credit"], out["own_number"], out["stream_value"] = credit, own_sum / T, value_sum / T
     return out
 
 
