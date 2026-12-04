@@ -2,8 +2,10 @@
 
 Each stream is a chain of five constraints. Value flows through the chain and is
 capped by the tightest one, so only work on the bottleneck raises value. Capacity
-wears away every cycle, shocks move the bottleneck without warning, and work on
-one stream's constraint takes a little from the same constraint in the others.
+wears away every cycle and shocks move the bottleneck without warning. Streams
+share a platform: when two streams change the same constraint in the same cycle
+without having coordinated, the changes may clash and the work is lost. Agents
+also discover better practices, which help only those who come to know them.
 
 Each agent reads only the two constraints it owns, with noise. Everything else it
 knows must reach it from someone else. That gap is what an organization's
@@ -41,7 +43,11 @@ class Bottleneck:
 
     # Dials from the design, each run at three settings
     shock_rate: float = 0.05    # chance per stream per cycle: calm 0.01, moderate 0.05, turbulent 0.15
-    coupling: float = 0.25      # share of work gain taken from other streams: 0, 0.25, 0.5
+    coupling: float = 0.25      # chance that uncoordinated work on the same constraint clashes: 0, 0.25, 0.5
+
+    # Practices: better ways of working, each found by one agent at some cycle
+    practices: int = 40         # found per org over the run
+    practice_sd: float = 0.06   # each raises its knower's work yield by about this much
 
     collapse: float = 0.3       # a collapse shock multiplies capacity by this
     windfall: float = 1.6       # a windfall shock multiplies capacity by this
@@ -82,9 +88,11 @@ def water_fill(capacity: np.ndarray, budget: np.ndarray) -> np.ndarray:
 def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
     """Run R worlds under a reference policy.
 
-    policy "oracle":   every stream knows its true capacities and fills the lowest.
-    policy "isolated": nobody talks; each agent works on the lower of the two
-                       constraints it can read.
+    policy "oracle":   every stream knows its true capacities and fills the lowest,
+                       streams coordinate, and every practice is known to all at once.
+    policy "isolated": nobody talks; each agent works on the lowest constraint it
+                       can read, streams do not coordinate, and a practice stays
+                       with whoever found it.
     policy "random":   each agent picks a constraint of its stream at random.
     """
     w = world
@@ -95,8 +103,17 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
     cap = np.full((R, S, C), w.start_capacity)
     leak = np.zeros((R, S, C), dtype=int)                  # cycles of leak left
     out = {"throughput": np.zeros((R, T)), "value": np.zeros((R, T, S)),
-           "focus": np.zeros((R, T)), "shock": np.zeros((R, T, S), dtype=bool)}
+           "focus": np.zeros((R, T)), "shock": np.zeros((R, T, S), dtype=bool),
+           "clashes": np.zeros((R, T))}
     rows = np.arange(R)[:, None]
+
+    # Practices are drawn up front: who finds each one, when, and what it is worth.
+    P = w.practices
+    p_effect = np.abs(rng.normal(0.0, w.practice_sd, (R, P)))
+    p_finder = rng.integers(0, N, (R, P))
+    p_cycle = rng.integers(0, T, (R, P))
+    known = np.zeros((R, N, P), dtype=bool)
+    out["skill"] = np.zeros((R, T))
 
     for t in range(T):
         # ---- randomness at fixed shapes ----
@@ -105,6 +122,16 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
         r_kind = rng.random((R, S))
         r_read = rng.normal(0.0, w.read_noise, (R, N, C))
         r_pick = rng.random((R, N, C))
+        r_clash = rng.random((R, C))
+
+        # ---- practices found this cycle ----
+        found = p_cycle == t                               # [R, P]
+        if policy == "oracle":
+            known |= found[:, None, :]
+        else:
+            known[np.arange(R)[:, None], p_finder, np.arange(P)[None, :]] |= found
+        skill = np.where(known, 1 + p_effect[:, None, :], 1.0).prod(axis=2)   # [R, N]
+        out["skill"][:, t] = skill.mean(axis=1)
 
         # ---- shocks: nobody is told ----
         hit = r_shock < w.shock_rate
@@ -121,9 +148,9 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
         true_own = cap[:, stream, :]                       # [R, N, C] its stream's capacities
         binding = true_own <= true_own.min(axis=2, keepdims=True) * 1.10
         if policy == "oracle":
-            budget = np.full((R, S), M * w.hours * w.work_yield)
+            budget = w.hours * w.work_yield * skill.reshape(R, S, M).sum(axis=2)
             gain = water_fill(cap, budget)                 # [R, S, C]
-            hours_on = gain / w.work_yield                 # hours per constraint
+            hours_on = gain                                # in units of gain, for the focus measure
             near = cap <= cap.min(axis=2, keepdims=True) * 1.10
             focus = (hours_on * near).sum(axis=(1, 2)) / hours_on.sum(axis=(1, 2))
         else:
@@ -137,14 +164,17 @@ def run(world: Bottleneck, policy: str, R: int, seed: int) -> dict:
             choice = score.argmin(axis=2)                  # [R, N]
             work = np.zeros((R, N, C))
             np.put_along_axis(work, choice[..., None], w.hours, axis=2)
-            hours_on = work.reshape(R, S, M, C).sum(axis=2)
-            gain = hours_on * w.work_yield
+            gain = (work * skill[..., None]).reshape(R, S, M, C).sum(axis=2) * w.work_yield
             focus = (work * binding).sum(axis=(1, 2)) / work.sum(axis=(1, 2))
 
         # ---- the world moves ----
-        taken = w.coupling * (gain.sum(axis=1, keepdims=True) - gain) / max(S - 1, 1)
+        if policy != "oracle":                             # uncoordinated streams may clash
+            busy = (gain > 0).sum(axis=1)                  # streams changing each constraint
+            clash = (busy >= 2) & (r_clash < w.coupling)   # [R, C]
+            gain = np.where(clash[:, None, :], 0.0, gain)
+            out["clashes"][:, t] = clash.sum(axis=1)
         wear = w.wear * np.where(leak > 0, 3.0, 1.0)
-        cap = np.maximum(cap * (1 - wear) + gain - taken, 0.01)
+        cap = np.maximum(cap * (1 - wear) + gain, 0.01)
         leak = np.maximum(leak - 1, 0)
 
         value = cap.min(axis=2)                            # each stream is capped by its bottleneck
