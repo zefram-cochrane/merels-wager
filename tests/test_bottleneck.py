@@ -25,7 +25,9 @@ def test_reference_points_are_ordered_in_every_regime():
                 w = replace(W, shock_rate=rate, coupling=coupling, owned_per_agent=own)
                 thr = {p: run(w, p, 200, 4)["throughput"][:, 20:].mean()
                        for p in ("oracle", "isolated", "random")}
-                assert thr["oracle"] > thr["isolated"] > thr["random"]
+                assert thr["oracle"] > 1.05 * max(thr["isolated"], thr["random"])
+                if own == 2:        # a specialist who never moves does no better than chance
+                    assert thr["isolated"] > thr["random"]
 
 
 def test_every_agent_reads_only_its_own_constraints():
