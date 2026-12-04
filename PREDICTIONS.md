@@ -71,3 +71,80 @@ Limits stated in advance, whatever the result:
 - The world is XSCALE's picture of work. A win here is a win at XSCALE's game.
 - The SAFe, Open Space and Haudenosaunee arms are coded from Claude's reading of
   published material and have not been checked by a practitioner of each.
+
+# Stage B: black hats and reward models in the same world
+
+Written on 4 December 2026 after the first run above, and before any black-hat or
+reward code exists for this world. The first run stands as recorded: with honest
+agents, structure alone did not separate Camelot from its rivals.
+
+## Rules added for this stage
+
+Black hats, carried over from the Tragedy world and translated to this one:
+
+- **Liar** (the open black hat): works only on the constraint it measures, and
+  reports that constraint as 40% lower than it is, to draw others' effort to it.
+- **Free-rider**: tells no lies, works half its working hours and teaches nobody.
+- **Cartel**: works honestly and teaches practices only to other cartel members.
+- **Veto hostage-taker**: blocks every agreement at any table that decides by
+  consent (Camelot's tables, the Haudenosaunee councils). Planted as a stress
+  test only; it does not spread.
+
+The liar and the free-rider each take a private gain worth 10% of a wage (the
+skim of the Tragedy world, or leisure). The cartel takes none. The patient black
+hat and the credit ring are left out: this world has no trust ledger yet, so
+they would have nothing to exploit.
+
+Rewards, per season of 60 cycles:
+
+- **XSCALE**: everyone in the org is paid on its one throughput number, and 10%
+  of the pool is an innovation bonus shared by the gain adopters actually saw
+  from practices each person taught.
+- **Own objectives** (command hierarchy): half a flat wage, half on the agent's
+  own team's value against the org average.
+- **Flat wage** (Open Space, and SAFe, which pays nobody on local numbers).
+- **Common harvest** (Haudenosaunee): the org's throughput shared equally.
+
+Spread: a league of orgs starts with one third black hats. After each season
+some agents compare themselves with one other person, half the time in their own
+org and half the time in another, and copy that person's kind if it was better
+off. Ten seasons.
+
+Each rival runs with its native reward and with the XSCALE reward. Camelot runs
+with the XSCALE reward and, as a control, with a flat wage. Native visibility only.
+
+## Pete's prediction
+
+Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbulent.
+
+## Claude's predictions
+
+1. Under a flat wage the league goes black whatever the structure, and throughput
+   ends more than 10% below the same structure with the XSCALE reward.
+2. Under the XSCALE reward the pink share ends above where it started in every
+   structure. Inside a single org the free-rider still comes out ahead of its pink
+   colleagues; the reward works only because people can see better-paid orgs.
+3. Any rival given the XSCALE reward ends within 10% of Camelot with the XSCALE
+   reward. The advantage belongs to the reward, not to Camelot's structure.
+4. The Haudenosaunee council with its common harvest ends within 10% of Camelot
+   with the XSCALE reward. The innovation bonus adds under 10%.
+5. The command hierarchy with pay on team objectives does worst of the native setups.
+6. One veto hostage-taker per org costs Camelot under 5% of throughput at 25%
+   coupling, because coordination also travels second-hand.
+
+## What counts as Camelot and the Wager losing this stage
+
+1. The Wager loses if, under the XSCALE reward in Camelot, the pink share ends
+   below where it started in more than half of the parameter draws.
+2. Camelot with the XSCALE reward loses to a rival if that rival with its native
+   reward ends ahead of it, or within 10% of it, in more than half of the draws
+   (moderate world).
+3. Camelot's structure adds nothing if a rival given the XSCALE reward ends
+   within 10% of it in more than half of the draws. That would be a win for the
+   XSCALE reward and not for Camelot.
+4. Camelot loses on robustness if one veto hostage-taker per org costs it more
+   than 10% of throughput.
+
+Limit stated in advance: black hats here are fixed bundles of behaviour and the
+only thing that moves is who copies whom, so the result depends on the copying
+rule and on the size of the private gain. Both are swept.
