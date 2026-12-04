@@ -1,0 +1,236 @@
+grid done
+equal hours done
+sweep done
+{
+ "1_turbulent_draws_rival_ahead_or_within_10pct": 1.0,
+ "1_turbulent_draws_rival_ahead": 0.725,
+ "1_turbulent_draws_camelot_ahead_by_10pct": 0.0,
+ "2_book_rival_within_10pct_in_all_three_worlds_default": {
+  "Command hierarchy + open book": true,
+  "SAFe as published": false,
+  "Open Space + open book": true,
+  "Haudenosaunee council + open book": true
+ },
+ "2_draws_where_some_book_rival_within_10pct_in_all_three": 1.0,
+ "3_lead_over_best_native_rival_default": {
+  "calm": -0.01998462071015017,
+  "moderate": -0.013705712167257578,
+  "turbulent": 0.001220441853457821
+ },
+ "3_lead_median_over_draws": {
+  "calm": -0.0372233758329234,
+  "moderate": -0.03151509321463475,
+  "turbulent": -0.015871162310652498
+ },
+ "3_draws_where_lead_grows_calm_to_turbulent": 1.0,
+ "4_lead_at_equal_hours": {
+  "calm | 0.4h": -0.013547952454665113,
+  "moderate | 0.4h": -0.0015842172382312114,
+  "turbulent | 0.4h": 0.027483536011027043,
+  "calm | 0.8h": -0.03188278729920491,
+  "moderate | 0.8h": -0.025858642431986545,
+  "turbulent | 0.8h": -0.010173195097573862,
+  "calm | 1.2h": -0.03813265129000787,
+  "moderate | 1.2h": -0.03404895776105388,
+  "turbulent | 1.2h": -0.02370396531920138
+ },
+ "best_native_arm_by_draw": {
+  "calm": {
+   "Camelot 2.0": 0.0,
+   "Command hierarchy": 0.3,
+   "SAFe as published": 0.0,
+   "Open Space": 0.0,
+   "Haudenosaunee council": 0.7
+  },
+  "moderate": {
+   "Camelot 2.0": 0.025,
+   "Command hierarchy": 0.325,
+   "SAFe as published": 0.0,
+   "Open Space": 0.0,
+   "Haudenosaunee council": 0.65
+  },
+  "turbulent": {
+   "Camelot 2.0": 0.275,
+   "Command hierarchy": 0.325,
+   "SAFe as published": 0.0,
+   "Open Space": 0.0,
+   "Haudenosaunee council": 0.4
+  }
+ },
+ "range_over_draws": {
+  "calm": {
+   "Full knowledge": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "No communication": [
+    0.5070112036504256,
+    0.592628801205904,
+    0.6881400294171993
+   ],
+   "Camelot 2.0": [
+    0.7174238785495569,
+    0.7680547571575873,
+    0.8184421308101476
+   ],
+   "Command hierarchy": [
+    0.6729003251463871,
+    0.7438629983064304,
+    0.8309218944565981
+   ],
+   "SAFe as published": [
+    0.5968088692998464,
+    0.6855268433584935,
+    0.7499687984881366
+   ],
+   "Open Space": [
+    0.6540251807352098,
+    0.7285744848882332,
+    0.8068328335851082
+   ],
+   "Haudenosaunee council": [
+    0.7348053386662448,
+    0.786058353152572,
+    0.8380116612845897
+   ],
+   "Command hierarchy + open book": [
+    0.6923669893480483,
+    0.7517581502607339,
+    0.8283266752958881
+   ],
+   "Open Space + open book": [
+    0.6261710953174758,
+    0.7025215520831526,
+    0.788930558697495
+   ],
+   "Haudenosaunee council + open book": [
+    0.7036645167777069,
+    0.7608041328156682,
+    0.8119377849039829
+   ],
+   "Camelot 2.0, no book": [
+    0.7298955579855484,
+    0.7830925009347757,
+    0.8280770639569472
+   ]
+  },
+  "moderate": {
+   "Full knowledge": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "No communication": [
+    0.4776346743667346,
+    0.5656056265282636,
+    0.6570704570795014
+   ],
+   "Camelot 2.0": [
+    0.7212860240160337,
+    0.7721039944818686,
+    0.8234433886071338
+   ],
+   "Command hierarchy": [
+    0.6609725187687304,
+    0.7428661840158399,
+    0.8313811546426931
+   ],
+   "SAFe as published": [
+    0.5935014093244996,
+    0.6832551851385198,
+    0.7516659546377521
+   ],
+   "Open Space": [
+    0.6529452297061614,
+    0.7276906263745859,
+    0.8065997811805925
+   ],
+   "Haudenosaunee council": [
+    0.7357202494240705,
+    0.7867155250361247,
+    0.8377502178274863
+   ],
+   "Command hierarchy + open book": [
+    0.6928938508431296,
+    0.7527653849583656,
+    0.8285285536586472
+   ],
+   "Open Space + open book": [
+    0.630474852701002,
+    0.7055305864916035,
+    0.7940150242246133
+   ],
+   "Haudenosaunee council + open book": [
+    0.7074452909743886,
+    0.7651187167292963,
+    0.8169014277310324
+   ],
+   "Camelot 2.0, no book": [
+    0.726737277095699,
+    0.7747208165858337,
+    0.821044280090387
+   ]
+  },
+  "turbulent": {
+   "Full knowledge": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "No communication": [
+    0.4325750816642364,
+    0.5239591279928799,
+    0.6216140781148616
+   ],
+   "Camelot 2.0": [
+    0.7304718515590183,
+    0.7822511868085291,
+    0.8323869107562567
+   ],
+   "Command hierarchy": [
+    0.6354115841623292,
+    0.7405508819516127,
+    0.8350848664792276
+   ],
+   "SAFe as published": [
+    0.5821863100767027,
+    0.6753207750709749,
+    0.7552684823684874
+   ],
+   "Open Space": [
+    0.6504115429089017,
+    0.7197258235926034,
+    0.8022642690262628
+   ],
+   "Haudenosaunee council": [
+    0.7372280064189154,
+    0.7873302515471026,
+    0.8335347282323144
+   ],
+   "Command hierarchy + open book": [
+    0.6792043233656193,
+    0.7544484418955838,
+    0.8271296893884679
+   ],
+   "Open Space + open book": [
+    0.6362637539493919,
+    0.7122449212039463,
+    0.8025707647905941
+   ],
+   "Haudenosaunee council + open book": [
+    0.7148783314765607,
+    0.7750610114358776,
+    0.8258133952554727
+   ],
+   "Camelot 2.0, no book": [
+    0.7196225486288594,
+    0.7654375623161777,
+    0.8077946094696056
+   ]
+  }
+ }
+}
+real	10m21.219s
+user	10m18.334s
+sys	0m0.104s

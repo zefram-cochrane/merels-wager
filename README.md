@@ -39,3 +39,16 @@ Two things were changed after seeing output, and both are reported here so nobod
    and both are reported.
 
 No parameter was tuned to change a verdict.
+
+## Architecture comparison (first run, honest agents)
+
+`wager/architectures.py` puts five architectures into the moving-bottleneck world:
+Camelot 2.0, a command hierarchy, SAFe as published, Open Space and the Haudenosaunee
+council. `python -m wager.compare_arms` writes `results/architectures.json`.
+`PREDICTIONS.md` was committed first and says what counts as Camelot losing.
+
+Result: by those criteria Camelot loses this stage. Camelot, the Haudenosaunee council
+and the command hierarchy finish within about 3% of each other in every world and at
+every parameter draw; no arm leads by the 10% set as the smallest difference that matters.
+This stage has honest agents only, so it does not test the reward model, the veto or
+Leadership as a Service.
