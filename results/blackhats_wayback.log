@@ -1,0 +1,149 @@
+{
+ "C3_draws_rival_with_xscale_within_10pct_and_10_points": 0.875,
+ "C3_by_rival": {
+  "Command hierarchy | xscale": 0.4166666666666667,
+  "SAFe as published | xscale": 0.2916666666666667,
+  "Open Space | xscale": 0.5,
+  "Haudenosaunee council | xscale": 0.5416666666666666
+ },
+ "1_draws_pink_share_fell_under_camelot_xscale": 0.25,
+ "2_draws_native_rival_ahead_or_within_10pct": 0.7083333333333334,
+ "2_by_rival": {
+  "Command hierarchy | own objectives": 0.5833333333333334,
+  "SAFe as published | flat wage": 0.0,
+  "Open Space | flat wage": 0.375,
+  "Haudenosaunee council | common harvest": 0.7083333333333334
+ },
+ "3_draws_rival_with_xscale_within_10pct": 1.0,
+ "3_by_rival": {
+  "Command hierarchy | xscale": 0.7083333333333334,
+  "SAFe as published | xscale": 0.2916666666666667,
+  "Open Space | xscale": 0.7083333333333334,
+  "Haudenosaunee council | xscale": 0.9583333333333334
+ },
+ "range_over_draws": {
+  "Camelot 2.0 | xscale": {
+   "throughput_end": [
+    0.5075688654974068,
+    0.6192322911454207,
+    0.7557112499033994
+   ],
+   "pink_end": [
+    0.5039583333333333,
+    0.7250000000000001,
+    0.9768055555555555
+   ]
+  },
+  "Camelot 2.0 | flat wage": {
+   "throughput_end": [
+    0.36466195784283595,
+    0.5188498241103133,
+    0.6245290396876386
+   ],
+   "pink_end": [
+    0.07034722222222223,
+    0.4340277777777778,
+    0.7772569444444443
+   ]
+  },
+  "Command hierarchy | own objectives": {
+   "throughput_end": [
+    0.43758648442998843,
+    0.5623667424822756,
+    0.6684895037729478
+   ],
+   "pink_end": [
+    0.1098263888888889,
+    0.5027777777777778,
+    0.8522916666666666
+   ]
+  },
+  "Command hierarchy | xscale": {
+   "throughput_end": [
+    0.5149951325813958,
+    0.5779111532627046,
+    0.6914251705926848
+   ],
+   "pink_end": [
+    0.34489583333333335,
+    0.5854166666666667,
+    0.8480902777777778
+   ]
+  },
+  "SAFe as published | flat wage": {
+   "throughput_end": [
+    0.31858159105318123,
+    0.45563797032198783,
+    0.5496661078798748
+   ],
+   "pink_end": [
+    0.07034722222222223,
+    0.434375,
+    0.7797916666666665
+   ]
+  },
+  "SAFe as published | xscale": {
+   "throughput_end": [
+    0.42704128767842087,
+    0.5272046896942434,
+    0.6709229657645255
+   ],
+   "pink_end": [
+    0.49954861111111115,
+    0.7100694444444444,
+    0.9720833333333332
+   ]
+  },
+  "Open Space | flat wage": {
+   "throughput_end": [
+    0.3607296919006476,
+    0.5254642054947809,
+    0.6163285823687484
+   ],
+   "pink_end": [
+    0.044062500000000004,
+    0.40347222222222223,
+    0.7161458333333334
+   ]
+  },
+  "Open Space | xscale": {
+   "throughput_end": [
+    0.4336430567195085,
+    0.6061409637946085,
+    0.6587163781965455
+   ],
+   "pink_end": [
+    0.2407638888888889,
+    0.6489583333333333,
+    0.9196527777777778
+   ]
+  },
+  "Haudenosaunee council | common harvest": {
+   "throughput_end": [
+    0.4586616482048679,
+    0.5893940935734339,
+    0.6862270441439723
+   ],
+   "pink_end": [
+    0.14881944444444448,
+    0.45208333333333334,
+    0.7785416666666666
+   ]
+  },
+  "Haudenosaunee council | xscale": {
+   "throughput_end": [
+    0.5020718107591208,
+    0.6447790422082613,
+    0.7312921739423655
+   ],
+   "pink_end": [
+    0.28739583333333335,
+    0.6600694444444444,
+    0.8964930555555556
+   ]
+  }
+ }
+}
+real	6m31.075s
+user	25m23.708s
+sys	0m27.185s

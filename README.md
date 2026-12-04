@@ -67,3 +67,13 @@ the XSCALE reward, liars lose in the structures with an open book (Camelot, and 
 boards) and the pink share rises from 68% to 88%. With testing and a flat wage it still falls.
 At the default settings Camelot with the XSCALE reward leads every rival's native setup by 22%
 or more; across the parameter sweep it does not, because public shut-outs amplify false alarms.
+
+## Stage D: a way back from a shut-out
+
+`python -m wager.blackhats --wayback` writes `results/blackhats_wayback.json`. Letting catches
+lapse, and requiring two catchers before a shut-out goes public, removes most of Camelot's
+fragility across the sweep (median throughput 50% to 62%). It also halves how often liars are
+shut out, so in Camelot they end level with pinks instead of 14% behind.
+
+All rules added in stages B to D are one author's guesses, added after seeing results. They are
+under review for realism and should not be read as findings about real organizations.
