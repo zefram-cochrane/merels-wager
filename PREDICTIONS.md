@@ -227,3 +227,124 @@ Everything else is as in stage C, and the losing criteria are the same three.
    harvest stays within 10% of Camelot in more than half of the draws.
 4. Criterion 3 is still lost: a rival given the XSCALE reward stays within 10% of
    Camelot's throughput and 10 points of its pink share in more than half of the draws.
+
+# Stage E: the rules corrected after an independent review
+
+Written on 4 December 2026, before any stage E code, after Peter Merel asked for a
+critical review of the rules ("I'm worried we're getting unrealistic") and then for
+all its corrections to be made. The review is "Critical review of the simulation
+rules" (https://claude.ai/artifact/Jq5xiZZoPnCFmcjjkWietV). Stages A to D stand as
+recorded, but their black-hat results rest on rules the review found invented, so
+they should not be cited as evidence for or against Camelot. Stage E is a new
+module (`wager/realism.py`); the earlier code is left as it was, so the earlier
+results still reproduce.
+
+## The clock
+
+One cycle is a two-week iteration with 8 hours of attention per agent. Cadences
+follow from that: SAFe PI planning every 5 cycles (10 weeks), the Open Space event
+every 7 cycles (about 100 days, the Open Space Agility rhythm), the Haudenosaunee
+Grand Council every 4 cycles (Pete's 2022 figure of two months) and, as a second
+version, every 26 cycles (called annually, per Johansen & Mann p. 127).
+
+## Rules changed
+
+1. **Cheating pays only where the rules let it.** A free-rider's leisure is real
+   under every reward (10% of a wage at full shirk). A liar gains only from the
+   local number it lies about, in proportion to the share of its pay that rides on
+   local numbers, and only in cycles when its claim was not caught. Under one
+   shared number (XSCALE, common harvest) a lie earns nothing.
+2. **No shut-out.** In every structure a caught claim is corrected: the catcher
+   (and, with an open book, everyone) replaces it with the checked value.
+   Catches travel by gossip in every conversation, within and across teams; a
+   person who knows of a live catch against someone ignores that person's
+   readings, but still teaches them. Catches lapse with a chance of one in ten
+   a cycle. Then each structure gets its own real consequence:
+   - Command hierarchy, SAFe (line management) and Open Space (it runs inside a
+     host firm): a team lead who knows of two live catches against a member
+     dismisses them. The newcomer who replaces them starts with no practices.
+   - Haudenosaunee: council members (two per nation) are impeached after three
+     live catches known in their nation, the three warnings of the Great Law.
+     Ordinary members face gossip only.
+   - Camelot: correction and gossip only. XSCALE publishes no further
+     consequence; Pete has been asked whether Agilign has one.
+   A dismissed or impeached person is paid only for the share of the season
+   they served, and the newcomer's kind is drawn from the league's current mix.
+3. **Liars adapt.** A liar under-reports its constraint by a set share (swept
+   from 5% to 40%, default 20%) but never so far that the free check would catch
+   it outright.
+4. **Rivals get realistic pay, and firms can fail.** SAFe: base salary, a
+   company-wide bonus of 20% of pay on the org's throughput, and 10% of pay on
+   team objectives. Open Space: the host firm's pay on own objectives (half the
+   wage on the team's number). Command hierarchy: own objectives, as before.
+   Haudenosaunee: common harvest. Camelot: the XSCALE reward, and a flat wage as a
+   control. Each season the worst-performing tenth of orgs in a league fails: its
+   people lose 30% of that season's pay and the org is restaffed from the league's
+   mix. The failure share is swept from 0 to 20%.
+5. **Learning is found, not handed out.** Practices are no longer dropped in at a
+   fixed rate. Each agent finds them at a base rate in proportion to the hours it
+   works, and every conversation between people in different streams has an
+   extra chance of producing one (recombination). Learning flow, the primary
+   outcome, is measured as the growth rate of the org's work skill per cycle (how
+   fast its ways of working improve). The fitted growth rate of throughput and the
+   time to recover from a shock are reported beside it, and throughput is
+   secondary.
+6. **Camelot as published.** Each cycle: quality circles (one from each team),
+   then each team's alignment meeting, run by LaaS so a decision is always made
+   (the DRI decides if the team runs out of time), then circle reviews. One
+   hostage-taker cannot block a LaaS table, and a circle veto needs all three
+   members. SAFe's PI planning is a committee: each team's plan is the average of
+   its members' preferred plans, so the one person who has seen a moved
+   bottleneck is outweighed.
+7. **The cartel is dropped** (it could only lose), and cross-org copying is swept
+   down to 0.
+
+Native setups in stage E: Camelot + XSCALE, command hierarchy + own objectives,
+SAFe + company bonus, Open Space + host-firm pay, Haudenosaunee + common harvest
+(Grand Council every 2 months, and annually). Each rival also runs with the
+XSCALE reward.
+
+## Pete's prediction
+
+Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbulent.
+
+## Claude's predictions
+
+1. Under the XSCALE reward and the common harvest, liars end no better off than
+   pinks in every structure, open book or not: the reward removes the motive, so
+   stage C's open-book advantage on pink share largely disappears. A rival given
+   the XSCALE reward ends within 10 points of Camelot's pink share.
+2. The free-rider is the black hat that survives shared pay. Inside an org it is
+   ahead of its pink colleagues in every structure; it loses ground only through
+   firm failure and cross-org copying. With both set to 0 the pink share falls in
+   every structure.
+3. Where pay has a local stake (command hierarchy, Open Space host pay), liars come
+   out ahead despite dismissals, and dismissals of honest people on false catches
+   cost those structures more than 2% of throughput.
+4. Camelot has the highest learning flow of the native setups at its native
+   meeting hours, because it has the most cross-team conversation. The
+   Haudenosaunee council is within 10% of it. At equal meeting hours Camelot's lead
+   in learning flow is under 5%.
+5. The Haudenosaunee council's result changes by under 3% between a two-monthly and
+   an annual Grand Council, because the clans carry most of the cross-team talk.
+6. SAFe with a company bonus ends within 10% of the command hierarchy on throughput
+   (in stage B it was the worst arm because of the flat wage).
+7. Criterion 2 below is lost: a native rival comes within 10% of Camelot's
+   learning flow in more than half of the draws.
+
+## What counts as losing this stage
+
+1. The Wager loses if, in Camelot with the XSCALE reward, the pink share ends below
+   where it started in more than half of the parameter draws.
+2. Camelot with the XSCALE reward loses to a rival if that rival's native setup
+   ends within 10% of Camelot's learning flow, or ahead of it, in more than half of
+   the draws.
+3. Camelot's structure adds nothing if a rival given the XSCALE reward ends within
+   10% of Camelot's learning flow and within 10 points of its pink share in more
+   than half of the draws.
+4. With honest agents, Camelot's lead in learning flow disappears (under 10%) when
+   every structure is held to the same meeting hours.
+
+Limits stated in advance: every number is still a guess and is swept; 18 agents per
+org; the agents are rule-based and do not choose to lie, they are born liars and
+change only by copying; and the world is still XSCALE's picture of work.
