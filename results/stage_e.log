@@ -1,0 +1,264 @@
+{
+ "1_draws_pink_share_fell_under_camelot_xscale": 0.25,
+ "2_draws_native_rival_within_10pct_learning_flow": 0.5,
+ "2_by_rival": {
+  "Command hierarchy | own objectives": 0.0,
+  "SAFe | company bonus": 0.4583333333333333,
+  "Open Space | own objectives": 0.041666666666666664,
+  "Haudenosaunee council | common harvest": 0.041666666666666664
+ },
+ "3_draws_rival_with_xscale_within_10pct_and_10_points": 0.6666666666666666,
+ "3_by_rival": {
+  "Command hierarchy | xscale": 0.041666666666666664,
+  "SAFe | xscale": 0.625,
+  "Open Space | xscale": 0.041666666666666664,
+  "Haudenosaunee council | xscale": 0.20833333333333334
+ },
+ "throughput_draws_native_rival_within_10pct": 0.5,
+ "range_over_draws": {
+  "Camelot 2.0 | xscale": {
+   "learning_flow_end": [
+    0.005314333322557085,
+    0.014636862537205132,
+    0.031020155757411877
+   ],
+   "throughput_end": [
+    38.29657375643276,
+    55.95541518083109,
+    110.06967335888663
+   ],
+   "pink_end": [
+    0.5098958333333333,
+    0.7927083333333333,
+    0.9240972222222222
+   ]
+  },
+  "Camelot 2.0 | flat wage": {
+   "learning_flow_end": [
+    0.002085046984079371,
+    0.008737727613956393,
+    0.02177582185029099
+   ],
+   "throughput_end": [
+    25.791161791513403,
+    41.482965924783485,
+    99.01791649189668
+   ],
+   "pink_end": [
+    0.04336805555555556,
+    0.5138888888888888,
+    0.8447569444444443
+   ]
+  },
+  "Command hierarchy | own objectives": {
+   "learning_flow_end": [
+    0.0023047840906773253,
+    0.006182853460701149,
+    0.011050391684920734
+   ],
+   "throughput_end": [
+    33.03923386641139,
+    43.55424378355859,
+    73.67575414188009
+   ],
+   "pink_end": [
+    0.05357638888888889,
+    0.5184027777777778,
+    0.8885069444444444
+   ]
+  },
+  "Command hierarchy | xscale": {
+   "learning_flow_end": [
+    0.003615586685183932,
+    0.007976215615821187,
+    0.011436957190977282
+   ],
+   "throughput_end": [
+    37.31441536225392,
+    46.015506968995524,
+    82.75636213230865
+   ],
+   "pink_end": [
+    0.31052083333333336,
+    0.7350694444444444,
+    0.8960416666666666
+   ]
+  },
+  "SAFe | company bonus": {
+   "learning_flow_end": [
+    0.004191175046621005,
+    0.014451877151055288,
+    0.031689618444005946
+   ],
+   "throughput_end": [
+    30.03981499193561,
+    51.58082576854311,
+    91.2490014191009
+   ],
+   "pink_end": [
+    0.08229166666666667,
+    0.5847222222222223,
+    0.8423263888888888
+   ]
+  },
+  "SAFe | xscale": {
+   "learning_flow_end": [
+    0.005079344224705272,
+    0.01608727592888726,
+    0.03334593201346555
+   ],
+   "throughput_end": [
+    33.330111275542706,
+    62.19513321506035,
+    103.62804809612555
+   ],
+   "pink_end": [
+    0.1584375,
+    0.7895833333333333,
+    0.9703472222222221
+   ]
+  },
+  "Open Space | own objectives": {
+   "learning_flow_end": [
+    0.00377276713366558,
+    0.010124234149752526,
+    0.01634170950698415
+   ],
+   "throughput_end": [
+    32.98063035856451,
+    46.59523357112877,
+    80.68816551265718
+   ],
+   "pink_end": [
+    0.058368055555555555,
+    0.6138888888888889,
+    0.887222222222222
+   ]
+  },
+  "Open Space | xscale": {
+   "learning_flow_end": [
+    0.004431267865547834,
+    0.011348844511133077,
+    0.016827044946697588
+   ],
+   "throughput_end": [
+    35.95401305273353,
+    51.84090561708915,
+    89.97763113315285
+   ],
+   "pink_end": [
+    0.16541666666666666,
+    0.8020833333333333,
+    0.9781944444444444
+   ]
+  },
+  "Haudenosaunee council | common harvest": {
+   "learning_flow_end": [
+    0.0023645801314191865,
+    0.009044163484961946,
+    0.015040350652301365
+   ],
+   "throughput_end": [
+    28.005642893722342,
+    45.88240962936411,
+    85.33984143038113
+   ],
+   "pink_end": [
+    0.150625,
+    0.5597222222222222,
+    0.8557291666666665
+   ]
+  },
+  "Haudenosaunee council | xscale": {
+   "learning_flow_end": [
+    0.004746896059718677,
+    0.012289739640367368,
+    0.01903603335763449
+   ],
+   "throughput_end": [
+    37.83884813308752,
+    52.97797178792065,
+    93.13900423808107
+   ],
+   "pink_end": [
+    0.4705902777777778,
+    0.8006944444444444,
+    0.9411111111111111
+   ]
+  },
+  "Haudenosaunee council, annual | common harvest": {
+   "learning_flow_end": [
+    0.002343724777295075,
+    0.00854060583920873,
+    0.01408327887224731
+   ],
+   "throughput_end": [
+    28.054605896861933,
+    46.31121330657652,
+    85.4542161726425
+   ],
+   "pink_end": [
+    0.13802083333333334,
+    0.5649305555555555,
+    0.8752777777777776
+   ]
+  }
+ },
+ "pink_fell_by_condition": {
+  "across=0, failure=0": {
+   "Camelot 2.0 | xscale": 0.4,
+   "Camelot 2.0 | flat wage": 1.0,
+   "Command hierarchy | own objectives": 1.0,
+   "Command hierarchy | xscale": 1.0,
+   "SAFe | company bonus": 1.0,
+   "SAFe | xscale": 0.8,
+   "Open Space | own objectives": 1.0,
+   "Open Space | xscale": 0.6,
+   "Haudenosaunee council | common harvest": 1.0,
+   "Haudenosaunee council | xscale": 0.6,
+   "Haudenosaunee council, annual | common harvest": 1.0
+  },
+  "across=0, failure=>0": {
+   "Camelot 2.0 | xscale": 0.0,
+   "Camelot 2.0 | flat wage": 0.75,
+   "Command hierarchy | own objectives": 0.75,
+   "Command hierarchy | xscale": 0.25,
+   "SAFe | company bonus": 0.75,
+   "SAFe | xscale": 0.5,
+   "Open Space | own objectives": 0.75,
+   "Open Space | xscale": 0.25,
+   "Haudenosaunee council | common harvest": 0.75,
+   "Haudenosaunee council | xscale": 0.0,
+   "Haudenosaunee council, annual | common harvest": 0.75
+  },
+  "across=>0, failure=0": {
+   "Camelot 2.0 | xscale": 0.2,
+   "Camelot 2.0 | flat wage": 1.0,
+   "Command hierarchy | own objectives": 0.6,
+   "Command hierarchy | xscale": 0.2,
+   "SAFe | company bonus": 0.6,
+   "SAFe | xscale": 0.0,
+   "Open Space | own objectives": 0.6,
+   "Open Space | xscale": 0.2,
+   "Haudenosaunee council | common harvest": 0.8,
+   "Haudenosaunee council | xscale": 0.2,
+   "Haudenosaunee council, annual | common harvest": 0.8
+  },
+  "across=>0, failure=>0": {
+   "Camelot 2.0 | xscale": 0.3,
+   "Camelot 2.0 | flat wage": 0.8,
+   "Command hierarchy | own objectives": 0.7,
+   "Command hierarchy | xscale": 0.5,
+   "SAFe | company bonus": 0.8,
+   "SAFe | xscale": 0.4,
+   "Open Space | own objectives": 0.7,
+   "Open Space | xscale": 0.4,
+   "Haudenosaunee council | common harvest": 0.6,
+   "Haudenosaunee council | xscale": 0.4,
+   "Haudenosaunee council, annual | common harvest": 0.6
+  }
+ }
+}
+real	29m11.790s
+user	94m59.052s
+sys	20m14.921s

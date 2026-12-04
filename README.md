@@ -77,3 +77,18 @@ shut out, so in Camelot they end level with pinks instead of 14% behind.
 
 All rules added in stages B to D are one author's guesses, added after seeing results. They are
 under review for realism and should not be read as findings about real organizations.
+
+## Stage E: the rules corrected after an independent review
+
+`python -m wager.league_e --honest` and `python -m wager.league_e` write `results/stage_e_honest.json` and
+`results/stage_e.json`, using a new engine, `wager/realism.py` (stages A to D are unchanged and still reproduce).
+The review found the shut-out, the fixed private gain, the flat wage and several other rules invented; stage E
+replaces them (see PREDICTIONS.md, "Stage E"). Learning flow (growth of work skill) is now the primary outcome.
+
+Result: with the XSCALE reward the pink share ends at 84-88% in every structure, so the reward, not the structure
+or the open book, decides who prospers. Careful liars are rarely caught anywhere and gain nothing under shared pay.
+With honest agents at equal meeting hours, Camelot leads the best rival on learning flow by 12% (median), but only
+when conversations across teams produce new practices at a meaningful rate; with that rate low, its lead is under 5%.
+By the pre-registered criteria the Wager holds (pink share fell in 25% of draws), criterion 2 is level (a native rival
+within 10% in exactly half of the draws), criterion 3 is lost (SAFe given the XSCALE reward matches Camelot), and
+criterion 4 holds.
