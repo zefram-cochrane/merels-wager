@@ -200,3 +200,30 @@ Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbul
 3. Camelot's structure adds nothing if a rival given the XSCALE reward, with its
    native visibility, ends within 10% of Camelot's throughput and within 10
    points of its pink share in more than half of the draws.
+
+# Stage D: a way back from a shut-out
+
+Written on 4 December 2026 after stage C, and before the code. Stage C found that
+Camelot was fragile to how testing is tuned, because a public shut-out turns one
+person's mistaken catch into everyone's. Stage C stands as recorded.
+
+## Rules added
+
+- **A way back.** Each cycle a catch on someone's record lapses with a chance of
+  one in ten, so a record clears in about ten cycles unless the person keeps
+  being caught. This applies in every structure.
+- **A second opinion.** With an open book, a shut-out goes public only when at
+  least two different people have a live catch against the person.
+
+Everything else is as in stage C, and the losing criteria are the same three.
+
+## Claude's predictions
+
+1. Camelot's median throughput across the sweep, with the XSCALE reward, rises
+   from 50% to within 5% of the Haudenosaunee council's with the same reward.
+2. Liars still lose in Camelot at the default settings, and its pink share still
+   ends at 80% or more.
+3. Criterion 2 is still lost, narrowly: the Haudenosaunee council with its common
+   harvest stays within 10% of Camelot in more than half of the draws.
+4. Criterion 3 is still lost: a rival given the XSCALE reward stays within 10% of
+   Camelot's throughput and 10 points of its pink share in more than half of the draws.
