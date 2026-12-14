@@ -1,33 +1,67 @@
-# Merel's Wager, rule-based tier (stage 0)
+# Merel's Wager: rule-based simulations
 
-A rule-based simulation of the Tragedy of the PMO, built to test Merel's Wager
-before any money is spent on language-model agents. It follows the "Camelot 2.0
-simulation design (v0.4)" and applies the evidence criteria fixed in its section 7.
+Merel's Wager is the claim that cooperative alignment can be made self-reinforcing
+through organizational design, not control alone: when everyone is paid on one shared
+outcome and work is visible, honest agents prosper and deceptive ones do not.
+
+This repository tests that claim with rule-based agents, as a cheap first tier before
+any language-model agents are run. Each stage's predictions and losing criteria were
+committed to `PREDICTIONS.md` before that stage's code, and the git history shows the
+order. Every parameter is a guess and is swept; nothing was tuned to change a verdict.
+
+## Where to start
+
+- **Current results:** stage E, below. It replaces the black-hat rules of stages B to D
+  after an independent review found several of them invented.
+- **What was predicted, and what counts as losing:** `PREDICTIONS.md`, one section per stage.
+- **Raw output:** `results/`, one JSON file and one log per run.
+
+| Stage | Question | Module | Command | Output |
+|---|---|---|---|---|
+| 0 | Does the Wager hold in the Tragedy of the PMO world? | `wager/world.py`, `wager/experiments.py` | `python run.py --runs 2000` | `results/results.json` |
+| A | Which organization structure carries news of a moved bottleneck best, with honest agents? | `wager/architectures.py` | `python -m wager.compare_arms` | `results/architectures.json` |
+| B | Black hats and reward models across structures | `wager/blackhats.py` | `python -m wager.blackhats` | `results/blackhats.json` |
+| C | Testing of claims | `wager/blackhats.py` | `python -m wager.blackhats --testing` | `results/blackhats_testing.json` |
+| D | A way back from a shut-out | `wager/blackhats.py` | `python -m wager.blackhats --wayback` | `results/blackhats_wayback.json` |
+| E | All of the above with the rules corrected after review | `wager/realism.py`, `wager/league_e.py` | `python -m wager.league_e --honest` and `python -m wager.league_e` | `results/stage_e_honest.json`, `results/stage_e.json` |
 
 ## Run it
 
-    pip install numpy pytest
-    python -m pytest -q tests            # 42 tests
-    python run.py --runs 2000            # all 16 condition combinations, about 2 minutes
-    python -c "from wager.sensitivity import *; print(one_at_a_time())"
+    pip install -r requirements.txt
+    python -m pytest -q tests            # 69 tests, about 30 seconds
 
-Results are written to `results/results.json` and `results/sensitivity.json`.
+Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
+full stage E league took about 29 minutes, and its honest-agent run about 5.
 
 ## What is in it
 
-- `wager/world.py`: the world, the two kinds of agent, and the four condition switches.
-  Every parameter is in the `World` dataclass, and every one is a guess unless marked `[design]`.
+- `wager/world.py`: the Tragedy of the PMO world, the two kinds of agent, and the four condition
+  switches. Every parameter is in the `World` dataclass, and every one is a guess unless marked `[design]`.
 - `wager/experiments.py`: the Wager measures (learning-flow gap, defection premium, drift,
   invasion threshold, deceit caught) and the pre-registered verdict.
-- `wager/sensitivity.py`: how far the results depend on the guessed parameters.
+- `wager/sensitivity.py`: how far the stage 0 results depend on the guessed parameters
+  (`python -c "from wager.sensitivity import *; print(one_at_a_time())"`).
 - `wager/rewards.py`: Great Game of Business reward models (one throughput number, team stakes,
   mini-games, Jack Stack's quarterly bonus schedule) compared for alignment and throughput.
 - `wager/adversaries.py`: smarter black hats (patient, cartel, honest free-rider) against the Wager.
 - `wager/innovations.py`: an innovation bonus on top of one throughput number, for workflow and
   learning-flow innovations.
+- `wager/bottleneck.py`: the moving-bottleneck world used from stage A on.
+- `wager/architectures.py`, `wager/compare_arms.py`: five organization structures (Camelot 2.0, a
+  command hierarchy, SAFe as published, Open Space and the Haudenosaunee council) and their comparison.
+- `wager/blackhats.py`: leagues of orgs with black hats, reward models, testing and a way back (stages B to D).
+- `wager/realism.py`, `wager/league_e.py`: the corrected rules engine and its leagues (stage E).
 - `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
 
-## Choices made after the first run
+## What this tier cannot show
+
+The agents are rule-based: they are born honest or deceptive and change only by copying
+better-paid peers. They do not reason about whether to lie. Whether language-model agents
+reach the same outcome under the same conditions is the question the next tier asks.
+
+# Stage history
+
+## Stage 0: choices made after the first run
 
 Two things were changed after seeing output, and both are reported here so nobody has to trust us:
 
@@ -40,7 +74,7 @@ Two things were changed after seeing output, and both are reported here so nobod
 
 No parameter was tuned to change a verdict.
 
-## Architecture comparison (first run, honest agents)
+## Stage A: architecture comparison (honest agents)
 
 `wager/architectures.py` puts five architectures into the moving-bottleneck world:
 Camelot 2.0, a command hierarchy, SAFe as published, Open Space and the Haudenosaunee
