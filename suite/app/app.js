@@ -175,7 +175,7 @@ function canvasView() {
       const probe = { at: Date.now(), type: 'fillCell', epicId: e.id, row, text: 'x' };
       const err = check(state, probe);
       const editable = !err;
-      const input = h('textarea', { rows: 2, disabled: !editable, title: err ? explain(err) : ROW_PROMPTS[row], placeholder: editable ? ROW_PROMPTS[row] : '' }, e.cells[row] ?? '');
+      const input = h('textarea', { rows: Math.max(2, Math.ceil((e.cells[row]?.length ?? 0) / 28)), disabled: !editable, title: err ? explain(err) : ROW_PROMPTS[row], placeholder: editable ? ROW_PROMPTS[row] : '' }, e.cells[row] ?? '');
       input.addEventListener('change', () => {
         if (input.value.trim() && input.value.trim() !== e.cells[row]) act({ type: 'fillCell', epicId: e.id, row, text: input.value });
       });
