@@ -24,7 +24,7 @@ constraint, then Behavior Mapping for every epic, breadth-first.
 
 ## Learnings from using it
 
-- Canvas cells showed only two lines, so long answers were cut off. Fixed: cells now grow
+- Canvas cells showed only two lines, so long answers were cut off. Fixed: cells now grow (first by text length, which still failed in narrow columns; now by measured height, also while typing and on resize)
   to fit their text.
 - Sandboxed hosts (such as a claude.ai artifact) refuse the browser's prompt dialog and
   downloads, so eliminating, flagging and exporting did nothing there. Fixed: reasons are

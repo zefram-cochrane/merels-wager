@@ -211,7 +211,8 @@ function canvasView() {
       const probe = { at: Date.now(), type: 'fillCell', epicId: e.id, row, text: 'x' };
       const err = check(state, probe);
       const editable = !err;
-      const input = h('textarea', { rows: Math.max(2, Math.ceil((e.cells[row]?.length ?? 0) / 28)), disabled: !editable, title: err ? explain(err) : ROW_PROMPTS[row], placeholder: editable ? ROW_PROMPTS[row] : '' }, e.cells[row] ?? '');
+      const input = h('textarea', { rows: 2, class: 'grow', disabled: !editable, title: err ? explain(err) : ROW_PROMPTS[row], placeholder: editable ? ROW_PROMPTS[row] : '' }, e.cells[row] ?? '');
+      input.addEventListener('input', () => fit(input));
       input.addEventListener('change', () => {
         if (input.value.trim() && input.value.trim() !== e.cells[row]) act({ type: 'fillCell', epicId: e.id, row, text: input.value });
       });
@@ -502,6 +503,14 @@ function learningView() {
 
 const VIEWS = { canvas: canvasView, map: mapView, bingo: bingoView, release: releaseView, kanban: kanbanView, learning: learningView };
 
+/** Grow a textarea to show all of its text, whatever the column width. */
+function fit(t) {
+  t.style.height = 'auto';
+  t.style.height = `${t.scrollHeight + 2}px`;
+}
+const fitAll = () => document.querySelectorAll('textarea.grow').forEach(fit);
+window.addEventListener('resize', fitAll);
+
 function render() {
   const list = lib.list();
   $('switcher').replaceChildren(...list.map((p) => h('option', { value: p.id, selected: p.id === productId }, p.suckage)));
@@ -520,6 +529,7 @@ function render() {
   const steps = nextSteps(state);
   $('next').replaceChildren(h('strong', {}, 'Next: '), ...steps.slice(0, 3).map((st) => h('a', { href: '#', onclick: (ev) => { ev.preventDefault(); tab = st.tab; render(); } }, st.text)));
   $('view').replaceChildren(VIEWS[tab]());
+  fitAll();
 }
 
 $('new').addEventListener('click', () => { state = null; productId = null; render(); });
