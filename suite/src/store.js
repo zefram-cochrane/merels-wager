@@ -40,7 +40,11 @@ export class Library {
     }
   }
   #write(data) {
-    this.storage.setItem(this.key, JSON.stringify(data));
+    try {
+      this.storage.setItem(this.key, JSON.stringify(data));
+    } catch {
+      // Storage full or refused: the product stays in memory; Export still saves it.
+    }
   }
   list() {
     const d = this.#read();

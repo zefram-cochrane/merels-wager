@@ -131,3 +131,8 @@ ol.learnings li { margin: .3rem 0; }
 footer { padding: 1rem 1.2rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
 footer a { color: var(--accent); }
 @media print { .top, .tabs, .next, footer, button { display: none; } }
+.overlay { position: fixed; inset: 0; background: rgba(20, 24, 33, .45); display: grid; place-items: center; z-index: 20; padding: 1rem; }
+.dialog { width: min(40rem, 100%); display: grid; gap: .7rem; }
+.dialog textarea { width: 100%; }
+.dialog textarea.json { font: 12px/1.4 ui-monospace, Menlo, monospace; }
+.dialog .actions { display: flex; gap: .5rem; flex-wrap: wrap; }

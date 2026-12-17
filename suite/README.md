@@ -50,6 +50,7 @@ if any action breaks one, so a file can't carry a state the method forbids.
 
     cd suite
     npm test                       # rule tests, store tests, random-action storm
+    npm run build                  # dist/xscale-pm.html: the whole suite as one self-contained page
     node e2e/walkthrough.mjs       # browser walkthrough; needs Playwright + Chromium
 
 The storm test plays 90,000 random actions, legal or not, from several starting points

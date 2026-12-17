@@ -2,13 +2,25 @@
 // and every button the engine would refuse is disabled with the rule as its tooltip.
 import {
   apply, check, undo, ROWS, ROW_PROMPTS, METRICS, FIB, TIERS, THEME_KINDS, PATTERNS, STORY_STAGES,
-  openEpics, epicFeatures, epicThemes, featureScenarios, scenarioStories, roi, priorityOrder,
+  openEpics, epicFeatures, epicThemes, featureScenarios, scenarioStories, featureStories, roi, priorityOrder,
   analysis, measures, MAX_RELEASE_FEATURE,
 } from '../src/engine.js';
 import { serialize, parse, Library } from '../src/store.js';
 import { nextSteps } from '../src/guide.js';
 
-const lib = new Library(window.localStorage);
+// Storage can be missing or refused (private windows, sandboxed frames): fall back to memory.
+function storage() {
+  try {
+    const ls = window.localStorage;
+    ls.setItem('xscale-pm:probe', '1');
+    ls.removeItem('xscale-pm:probe');
+    return ls;
+  } catch {
+    const m = new Map();
+    return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)) };
+  }
+}
+const lib = new Library(storage());
 let state = null;
 let productId = null;
 let tab = 'canvas';
@@ -57,6 +69,18 @@ function explain(err) {
   return `Rule ${err.rule}: ${err.detail}`;
 }
 
+/** In-page replacement for the browser's prompt dialog, which sandboxed pages refuse. */
+function ask(question, then) {
+  const input = h('textarea', { rows: 3, 'aria-label': question });
+  const close = () => overlay.remove();
+  const overlay = h('div', { class: 'overlay', onclick: (ev) => ev.target === overlay && close() },
+    h('form', { class: 'card dialog', onsubmit: (ev) => { ev.preventDefault(); close(); then(input.value); } },
+      h('h3', {}, question), input,
+      h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, 'OK'), h('button', { type: 'button', onclick: close }, 'Cancel'))));
+  document.body.append(overlay);
+  input.focus();
+}
+
 // ------------------------------------------------------------------ actions
 
 function act(action, quiet = false) {
@@ -91,8 +115,7 @@ function eliminateButton(kind, id, label = 'Eliminate') {
     class: 'eliminate',
     title: 'Reductive: eliminate with a reason. The reason is logged as a learning.',
     onclick: () => {
-      const reason = window.prompt(`Why eliminate ${kind} ${id}? (logged as a learning)`);
-      if (reason != null) act({ type: 'eliminate', kind, id, reason });
+      ask(`Why eliminate ${kind} ${id}? The reason is logged as a learning.`, (reason) => act({ type: 'eliminate', kind, id, reason }));
     },
   }, label);
 }
@@ -141,6 +164,18 @@ function sample() {
   for (const row of ROWS) cells[row].forEach((text, i) => act({ type: 'fillCell', epicId: `E${i + 1}`, row, text }, true));
 }
 
+async function loadOwnPlan() {
+  // The single-page build carries the file inline; the plain build fetches it.
+  const inline = window.XSCALE_SAMPLES?.['suite-v2'];
+  if (inline) return loadText(JSON.stringify(inline));
+  try {
+    const res = await fetch('dogfood/suite-v2.xscale.json');
+    loadText(await res.text());
+  } catch {
+    toast('Could not fetch the plan file.');
+  }
+}
+
 function newProductView() {
   const suckage = h('input', { type: 'text', class: 'wide', placeholder: 'What sucks? e.g. "Waiting for elective surgery sucks"', required: true });
   const metrics = h('input', { type: 'text', class: 'wide', value: METRICS.join(', ') });
@@ -158,7 +193,8 @@ function newProductView() {
     h('label', {}, 'Pirate metrics (one epic each)', metrics),
     h('label', {}, 'Features in an iteration at once, per epic', wip),
     h('button', { type: 'submit', class: 'primary' }, 'Create product')),
-    h('p', {}, 'Or ', h('button', { onclick: sample }, 'load the "Taxis suck" example'), ' from the XBA course.'));
+    h('p', {}, 'Or ', h('button', { onclick: sample }, 'load the "Taxis suck" example'), ' from the XBA course, or ',
+      h('button', { onclick: loadOwnPlan }, "open the suite's own plan for its next version"), '.'));
 }
 
 // ------------------------------------------------------------------ 1. Pirate Canvas
@@ -279,7 +315,7 @@ function bingoView() {
               h('td', {}, fibSelect(draft.value, (value) => est({ value }), 'value')),
               h('td', {}, r == null ? '–' : r.toFixed(2)),
               h('td', {}, f.cod ? [h('span', { title: f.cod }, '✓ ', f.cod), ' ', actionButton('clear', { type: 'setCod', featureId: f.id, reason: null })]
-                : h('button', { onclick: () => { const why = window.prompt('Which technical dependency or business force trumps ROI?'); if (why != null) act({ type: 'setCod', featureId: f.id, reason: why }); } }, 'flag')),
+                : h('button', { onclick: () => ask('Which technical dependency or business force trumps ROI?', (why) => act({ type: 'setCod', featureId: f.id, reason: why })) }, 'flag')),
               h('td', {},
                 f.ticks.length > 1 ? actionButton('Split by theme', { type: 'splitFeature', featureId: f.id, parts: f.ticks.map((t) => ({ name: `${f.name}: ${state.themes[t].name}`, themeIds: [t] })) }) : null,
                 eliminateButton('feature', f.id)));
@@ -374,7 +410,7 @@ function kanbanView() {
     // Story in Iteration: one sub-row per feature in flight.
     flying.forEach((f, i) => {
       const r = lane + 1 + i;
-      const stories = featureStories(f.id);
+      const stories = featureStories(state, f.id);
       cells.push(h('div', { class: 'band iteration', style: `grid-row:${r};grid-column:${col('Design')} / span 4` }));
       place(r, col('Design'), 1, h('div', { class: `chip feature ${selectedFeature === f.id ? 'selected' : ''}`, onclick: () => { selectedFeature = f.id; render(); } }, f.name,
         h('small', {}, `${featureScenarios(state, f.id).length} scenarios`)));
@@ -395,9 +431,6 @@ function kanbanView() {
     selectedFeature && state.features[selectedFeature]?.status === 'open' ? featurePanel(state.features[selectedFeature]) : null);
 }
 
-function featureStories(featureId) {
-  return featureScenarios(state, featureId).flatMap((sc) => scenarioStories(state, sc.id));
-}
 
 function featurePanel(f) {
   const e = state.epics[f.epicId];
@@ -431,7 +464,7 @@ function featurePanel(f) {
     h('div', { class: 'actions' },
       actionButton('Send to FIT →', { type: 'toFit', featureId: f.id }),
       actionButton('Release ✓', { type: 'releaseFeature', featureId: f.id }, { class: 'primary' }),
-      f.stage === 'fit' ? h('button', { onclick: () => { const why = window.prompt('What failed in FIT? (logged as a learning)'); if (why != null) act({ type: 'rejectFeature', featureId: f.id, reason: why }); } }, 'Reject') : null,
+      f.stage === 'fit' ? h('button', { onclick: () => ask('What failed in FIT? It is logged as a learning.', (why) => act({ type: 'rejectFeature', featureId: f.id, reason: why })) }, 'Reject') : null,
       eliminateButton('feature', f.id)));
 }
 
@@ -493,25 +526,44 @@ $('new').addEventListener('click', () => { state = null; productId = null; rende
 $('undo').addEventListener('click', () => { state = undo(state); lib.save(productId, state); render(); });
 $('switcher').addEventListener('change', (ev) => { productId = ev.target.value; lib.select(productId); state = lib.load(productId); render(); });
 $('export').addEventListener('click', () => {
-  const blob = new Blob([serialize(state)], { type: 'application/json' });
-  const a = h('a', { href: URL.createObjectURL(blob), download: `${state.product.suckage.replace(/[^\w]+/g, '-').toLowerCase()}.xscale.json` });
-  a.click();
-  URL.revokeObjectURL(a.href);
+  const box = h('textarea', { rows: 14, class: 'json', 'aria-label': 'Product file' }, serialize(state));
+  const close = () => overlay.remove();
+  const overlay = h('div', { class: 'overlay', onclick: (ev) => ev.target === overlay && close() },
+    h('div', { class: 'card dialog' },
+      h('h3', {}, 'Product file'),
+      h('p', {}, 'This is the whole product: its list of actions. Copy or download it. To load one, paste a product file here and load it; it is replayed through the rules.'),
+      box,
+      h('div', { class: 'actions' },
+        h('button', { onclick: async () => { try { await navigator.clipboard.writeText(box.value); toast('Copied.', 'ok'); } catch { box.select(); toast('Selected: copy it with your keyboard.', 'ok'); } } }, 'Copy'),
+        h('button', { onclick: () => {
+          const a = h('a', { href: URL.createObjectURL(new Blob([box.value], { type: 'application/json' })), download: `${state.product.suckage.replace(/[^\w]+/g, '-').toLowerCase()}.xscale.json` });
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        } }, 'Download'),
+        h('button', { onclick: () => { if (loadText(box.value)) close(); } }, 'Load this text as a new product'),
+        h('button', { onclick: close }, 'Close'))));
+  document.body.append(overlay);
 });
+function loadText(text) {
+  try {
+    state = parse(text);
+    productId = newId();
+    lib.save(productId, state);
+    toast(`Loaded ${state.product.suckage}: ${state.log.length} actions replayed through the rules.`, 'ok');
+    tab = 'canvas';
+    render();
+    return true;
+  } catch (err) {
+    if (err.name !== 'RuleError') throw err;
+    toast(`Refused: ${explain(err)}`);
+    return false;
+  }
+}
 $('import').addEventListener('change', async (ev) => {
   const file = ev.target.files[0];
   ev.target.value = '';
   if (!file) return;
-  try {
-    state = parse(await file.text());
-    productId = newId();
-    lib.save(productId, state);
-    toast(`Loaded ${state.product.suckage}: ${state.log.length} actions replayed through the rules.`, 'ok');
-    render();
-  } catch (err) {
-    if (err.name !== 'RuleError') throw err;
-    toast(`Refused: ${explain(err)}`);
-  }
+  loadText(await file.text());
 });
 
 productId = lib.currentId();

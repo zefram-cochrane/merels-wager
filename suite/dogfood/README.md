@@ -26,3 +26,8 @@ constraint, then Behavior Mapping for every epic, breadth-first.
 
 - Canvas cells showed only two lines, so long answers were cut off. Fixed: cells now grow
   to fit their text.
+- Sandboxed hosts (such as a claude.ai artifact) refuse the browser's prompt dialog and
+  downloads, so eliminating, flagging and exporting did nothing there. Fixed: reasons are
+  asked in the page, and Export shows the product file with Copy, Download and Load.
+- The single-page build failed on a name used twice across modules. Fixed, and the
+  bundler now refuses to build when top-level names clash.
