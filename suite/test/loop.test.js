@@ -119,3 +119,19 @@ test('L3 actions need a time and states are never mutated', () => {
   apply(s, { at: 1, type: 'setSuckage', text: 'Buses suck' });
   assert.equal(JSON.stringify(s), frozen);
 });
+
+test('S2 the next release goes round the whole method again', () => {
+  let s = act(build(inScience()), science);
+  s = act(s, { type: 'advanceEpic', epicId: 'E1' }); // canvas is still complete
+  refused(s, { type: 'advanceEpic', epicId: 'E1' }, 'A6'); // release 2 needs its own goal
+  s = act(s, { type: 'setReleaseGoal', epicId: 'E1', goal: 'Drivers stay online' });
+  s = act(s, { type: 'advanceEpic', epicId: 'E1' });
+  refused(s, { type: 'commitRelease', epicId: 'E1' }, 'R6'); // constraint must be chosen again
+  s = act(s, { type: 'setConstraint', epicId: 'E1' });
+  s = act(s, { type: 'tierFeature', featureId: 'F2', tier: 'bronze' });
+  s = act(s, { type: 'setReleaseBudget', epicId: 'E1', budget: 3 });
+  s = act(s, { type: 'commitRelease', epicId: 'E1' });
+  assert.deepEqual(s.epics.E1.release.features, ['F2']);
+  assert.equal(s.epics.E1.release.number, 2);
+  refused(s, { type: 'tierFeature', featureId: 'F1', tier: 'bronze' }, 'R1'); // done features stay done
+});
