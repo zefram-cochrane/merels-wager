@@ -39,9 +39,10 @@ def test_decoy_defeats_chasing_the_drop():
 
 
 def test_no_probe_leaves_engine_unchanged():
-    a = run(W, A["SAFe"], 5, 9)["throughput"]
+    # with testing on, a probe also switches catch lapses to a fixed-use sampler (same distribution)
+    a = run(W, A["SAFe"], 5, 9, testing=False)["throughput"]
     p = {"t": np.full(5, 999), "s": np.zeros(5, dtype=int), "sign": 1, "eps": 0.15, "decoy": False}
-    b = run(W, A["SAFe"], 5, 9, probe=p)["throughput"]
+    b = run(W, A["SAFe"], 5, 9, testing=False, probe=p)["throughput"]
     assert np.allclose(a, b)
 
 
