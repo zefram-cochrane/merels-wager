@@ -27,6 +27,19 @@ PINK, LIAR, FREERIDER = 0, 1, 2
 SHIRK = 0.5                     # a free-rider works half its hours
 
 
+def _binom_ppf(u: np.ndarray, n: np.ndarray, p: float) -> np.ndarray:
+    """Binomial draws by inverse CDF from one uniform each (numpy's binomial uses a varying number)."""
+    out = np.zeros(n.shape)
+    pmf = (1 - p) ** n.astype(float)
+    cdf = pmf.copy()
+    for k in range(int(n.max(initial=0))):
+        more = (u > cdf) & (k < n)
+        out += more
+        pmf = pmf * (n - k) / (k + 1) * p / (1 - p)
+        cdf = cdf + pmf
+    return out
+
+
 @dataclass(frozen=True)
 class Talk:
     """How talk, learning and testing work. All guesses; all swept."""
@@ -390,7 +403,10 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
                     f = fixers[:, :, jj]
                     B[:, :, c] = np.where(f, fixv[:, jj][:, None], B[:, :, c])
                 # known catches lapse, then the new ones are added (public with a book)
-                K = K - mrng.binomial(K.astype(int), tk.lapse)
+                if probe is None:
+                    K = K - mrng.binomial(K.astype(int), tk.lapse)
+                else:                               # one uniform per cell, so a probe in one run
+                    K = K - _binom_ppf(mrng.random(K.shape), K.astype(int), tk.lapse)  # leaves the others' draws alone
                 if arm.book:
                     K = K + catch.sum(axis=1)[:, None, :] * (1 - np.eye(N))[None]
                 else:

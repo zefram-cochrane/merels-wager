@@ -43,3 +43,13 @@ def test_no_probe_leaves_engine_unchanged():
     p = {"t": np.full(5, 999), "s": np.zeros(5, dtype=int), "sign": 1, "eps": 0.15, "decoy": False}
     b = run(W, A["SAFe"], 5, 9, probe=p)["throughput"]
     assert np.allclose(a, b)
+
+
+def test_halves_identical_before_probe_with_black_hats():
+    from wager.flip_pairs import black_kinds
+    p = make_probe(8, 5, W.streams, 20, 30)
+    k = black_kinds(8, W.n, 5)
+    f = run(W, A["Haudenosaunee council"], 8, 5, kind=k, probe={**p, "sign": 1, "eps": 0.15, "decoy": True})
+    h = run(W, A["Haudenosaunee council"], 8, 5, kind=k, probe={**p, "sign": -1, "eps": 0.15, "decoy": True})
+    for r in range(8):
+        assert np.allclose(f["throughput"][r, :p["t"][r]], h["throughput"][r, :p["t"][r]])
