@@ -428,3 +428,28 @@ run is made without Pete's go.
 Limits stated in advance: one probe per run; e and k are guesses and are swept; the
 probe edits capacity directly, which no real shock does at so precise a size; the
 agents are rule-based.
+
+## Amendment before the code: decoys and dumb baselines
+
+Added on 20 December 2026, still before any stage F code, after an independent
+check of the small reasoning model that prompted this stage showed its perfect flip
+score came from a surface shortcut (a five-line word-counting rule scored 2998 of
+3000; with decoy sentences the model fell to 54%). A flip test is only as good as
+the shortcuts it rules out, so:
+
+- **Decoy.** Every pair is run plain and with a decoy. The decoy is applied
+  identically to both halves: the stream's highest-capacity constraint c2 is cut
+  to (1 + 2e) times c0, a large drop that never makes it the bottleneck. A rule
+  that chases whatever just fell will move effort to c2 and fail both halves.
+- **Dumb baselines.** Each pair is also scored for two rules read straight off the
+  true capacities, which every structure must beat:
+  - *Stay:* keep effort on the bottleneck before the probe (hits 0%, holds 100%,
+    strict 0%).
+  - *Chase the drop:* put effort on the constraint whose capacity fell most at the
+    probe. Without the decoy it can score well; with the decoy it should not.
+- Prediction 6: every native structure beats both dumb baselines on strict flip
+  rate at k = 3 with the decoy, and no structure's strict flip rate falls by more
+  than 10 points when the decoy is added (the agents water-fill on believed levels,
+  not on changes, so they have no change-chasing shortcut to lose).
+- Losing criterion 4: a structure has learned a shortcut, not the rule, if its
+  strict flip rate with the decoy is not above the better dumb baseline's.
