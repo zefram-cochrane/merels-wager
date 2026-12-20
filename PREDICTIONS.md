@@ -348,3 +348,83 @@ Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbul
 Limits stated in advance: every number is still a guess and is swept; 18 agents per
 org; the agents are rule-based and do not choose to lie, they are born liars and
 change only by copying; and the world is still XSCALE's picture of work.
+
+# Stage F: flip-pair tests
+
+Written on 20 December 2026, before any stage F code. Pete asked (20 December 2026)
+for flip-pair testing to be added to the simulation, after a discussion of
+counterfactual "flip" evaluations of small reasoning models. A flip pair is two
+cases that differ by one small, decision-relevant fact, so that the right action
+in one is wrong in the other (contrast sets, Gardner et al. 2020; counterfactual
+minimal pairs). Getting both halves right shows the decision tracks the fact; an
+org that gets the one it was going to get anyway has learned a habit, not a rule.
+
+## The test
+
+At one probe cycle in each run (drawn between cycles 20 and 50), one stream is
+picked. Its bottleneck c0 and runner-up c1 are read from the true capacities.
+The run is played twice from the same seed, so everything up to the probe is
+identical:
+
+- **Flip:** c1's capacity is set to (1 - e) times c0's. c1 is now the bottleneck,
+  so the right move is to put the stream's effort on c1.
+- **Hold:** c1's capacity is set to (1 + e) times c0's. c0 is still the
+  bottleneck, so the right move is to keep effort on c0.
+
+e is 0.15 (swept 0.05 to 0.30). The two halves differ by one number in one
+stream. Readings, talk, books and meetings carry the news as in stage E; nothing
+about the probe is announced.
+
+Measures, over a window of k cycles from the probe (k = 1 and k = 3):
+
+- **Hit:** in the flip half, c1 gets more of the stream's effort than any other constraint.
+- **Hold:** in the hold half, c1 does not.
+- **Flip rate (strict):** both. This is the headline.
+- **Effort gap:** c1's share of the stream's effort in the flip half minus in the
+  hold half (a continuous version that does not depend on a threshold).
+
+Full knowledge is the ceiling and no communication the floor. Stage E's rules are
+used unchanged (`wager/realism.py`); the probe only adds the one edit and the
+effort log. Runs are made with honest agents and with stage E's default black-hat
+mix (a third black, half liars and half free-riders), with kinds fixed (no league).
+
+## What this tier can and cannot show
+
+The rule-based agents do not learn to read the world better, so here the flip rate
+measures how well a structure carries a decision-relevant fact to the people who
+act on it: sensing, not learning. For the language-model tier the same harness
+becomes the learning test: each agent decision gets flip pairs, and learning flow
+can be read as the growth rate of flip accuracy across cycles. Accuracy that rises
+while flip accuracy stays flat is shortcut learning. That is design only; no paid
+run is made without Pete's go.
+
+## Claude's predictions
+
+1. Full knowledge scores above 95% strict at k = 1; no communication scores under
+   10% at k = 1, because only the one owner of c1 sees the change.
+2. The open book carries the fact in the same cycle, so at k = 1 Camelot has the
+   highest strict flip rate of the native structures, and SAFe (also with a book) is
+   at least 10 points below it because half its effort is committed to the PI plan.
+3. By k = 3 the gap between Camelot and the Haudenosaunee council and command
+   hierarchy narrows to under 10 points.
+4. With liars, hold falls more in structures with an open book: a liar who owns c1
+   under-reports it below c0 and the book spreads the false reading, so the hold
+   half flips wrongly. Camelot's strict flip rate falls by more points than the
+   hierarchy's.
+5. Flip rate does not trend upward from early to late probes in any structure
+   (no difference over 5 points), because nothing in this tier learns to sense.
+
+## What counts as losing this stage
+
+1. Camelot loses to a rival if, with honest agents in the moderate world at k = 1,
+   that rival's native strict flip rate is within 10% of Camelot's, or ahead of it,
+   in more than half of the parameter draws.
+2. The open book adds nothing if, at equal meeting hours, a structure without a
+   book is within 10% of Camelot's strict flip rate at k = 1 in more than half of
+   the draws.
+3. With liars, Camelot loses if any native rival's strict flip rate is ahead of
+   Camelot's at k = 1 in more than half of the draws.
+
+Limits stated in advance: one probe per run; e and k are guesses and are swept; the
+probe edits capacity directly, which no real shock does at so precise a size; the
+agents are rule-based.
