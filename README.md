@@ -29,7 +29,7 @@ order. Every parameter is a guess and is swept; nothing was tuned to change a ve
 ## Run it
 
     pip install -r requirements.txt
-    python -m pytest -q tests            # 81 tests, about 45 seconds
+    python -m pytest -q tests            # 75 tests, about 35 seconds
 
 Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
 full stage E league took about 29 minutes, and its honest-agent run about 5.
