@@ -24,11 +24,12 @@ order. Every parameter is a guess and is swept; nothing was tuned to change a ve
 | C | Testing of claims | `wager/blackhats.py` | `python -m wager.blackhats --testing` | `results/blackhats_testing.json` |
 | D | A way back from a shut-out | `wager/blackhats.py` | `python -m wager.blackhats --wayback` | `results/blackhats_wayback.json` |
 | E | All of the above with the rules corrected after review | `wager/realism.py`, `wager/league_e.py` | `python -m wager.league_e --honest` and `python -m wager.league_e` | `results/stage_e_honest.json`, `results/stage_e.json` |
+| F | Flip-pair tests: does a structure's effort follow a one-number change that flips the right move, and not a decoy? | `wager/flip_pairs.py` (probe hook in `wager/realism.py`) | `python -m wager.flip_pairs` | `results/stage_f.json` |
 
 ## Run it
 
     pip install -r requirements.txt
-    python -m pytest -q tests            # 69 tests, about 30 seconds
+    python -m pytest -q tests            # 81 tests, about 45 seconds
 
 Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
 full stage E league took about 29 minutes, and its honest-agent run about 5.
@@ -126,3 +127,24 @@ when conversations across teams produce new practices at a meaningful rate; with
 By the pre-registered criteria the Wager holds (pink share fell in 25% of draws), criterion 2 is level (a native rival
 within 10% in exactly half of the draws), criterion 3 is lost (SAFe given the XSCALE reward matches Camelot), and
 criterion 4 holds.
+
+## Stage F: flip-pair tests
+
+Each run is played twice from one seed. At a probe cycle, one stream's runner-up
+constraint is set just below the bottleneck (flip: effort should move to it) or just
+above (hold: effort should stay). A strict flip is getting both halves right. A
+two-step decoy (a windfall then a hard fall on a constraint that never becomes the
+bottleneck) and two dumb baselines ("stay", "chase the drop") check for shortcuts.
+Rules, predictions and two amendments made before the full run are in `PREDICTIONS.md`.
+
+Two engine changes apply only when a probe is set: catch lapses and newcomer draws use a
+fixed number of random draws, so a probe in one run cannot shift another run's random
+numbers. Stage E results are unaffected.
+
+Result (moderate world, 200 runs, strict flip in the first cycle): Camelot 74%, SAFe 61%,
+Open Space 60%, Haudenosaunee 59%, command hierarchy 43%, no communication 29%, full
+knowledge 100%. Without the decoy, "chase the drop" scores about 90%, ahead of every
+structure; with it, about 2%, and no structure's score moves. Verdict: criteria 1, 3 and
+4 held; criterion 2 lost (at equal meeting hours the command hierarchy reaches 64% and a
+bookless structure is within 10% of Camelot in 58% of draws). With black hats Camelot
+loses least at defaults (70%) but SAFe is level with it across the sweep.
