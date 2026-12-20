@@ -453,3 +453,27 @@ the shortcuts it rules out, so:
   not on changes, so they have no change-chasing shortcut to lose).
 - Losing criterion 4: a structure has learned a shortcut, not the rule, if its
   strict flip rate with the decoy is not above the better dumb baseline's.
+
+## Second amendment, after one trial run at defaults (decoy strength)
+
+Added on 20 December 2026 after a single trial run at default settings (100 runs per
+arm, moderate world), before any full run or sweep. Reported here so nobody has to
+trust us. The trial showed two things:
+
+- The decoy as written was too weak. Water-filling keeps a managed stream's
+  constraints within a few percent of each other, so cutting the top constraint to
+  (1 + 2e) times c0 is a smaller fall than c1's, and "chase the drop" still scored
+  78-95% with the decoy. The same tightness means the hold half is usually a small
+  rise for c1 and the flip half a fall, so in this world "what fell" and "what is
+  lowest" go together and chasing the drop is close to the right rule. The decoy is
+  now two steps, identical in both halves: one cycle before the probe the top
+  constraint gets a windfall to at least twice c0, and at the probe it falls back to
+  (1 + 2e) times c0. Its fall is then larger than c1's, so a drop-chaser moves to it,
+  while it never becomes the bottleneck.
+- At k = 3, even full knowledge scores only about 78% strict, because once c1 has
+  been raised the right effort goes back to c0. k = 1 is the cleaner window. All
+  criteria are reported at both windows; criterion 4 was written for k = 3 and is
+  reported as written, with k = 1 beside it.
+
+Nothing else was changed. The trial also already shows prediction 1 failing for no
+communication (about 32% strict, not under 10%): that stands as a miss.
