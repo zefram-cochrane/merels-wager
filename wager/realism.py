@@ -291,12 +291,16 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
     def replace_agent(mask, t):
         """Remove the agents in mask [R, N]; newcomers start with nothing."""
         nonlocal kind, K
+        if probe is not None:               # draw every time, so a probe in one run leaves the others' draws alone
+            u = mrng.random((R, N))
         if not mask.any():
             return
+        if probe is None:
+            u = mrng.random((R, N))
         first = mask & ~removed
         served[first] = t
         removed[mask] = True
-        draw = (mrng.random((R, N))[..., None] > np.cumsum(mix, axis=1)[:, None, :]).sum(axis=2)
+        draw = (u[..., None] > np.cumsum(mix, axis=1)[:, None, :]).sum(axis=2)
         n_removed[:] += mask.sum(axis=1)
         n_removed_honest[:] += (mask & (kind == PINK)).sum(axis=1)
         kind = np.where(mask, np.minimum(draw, 2), kind)
