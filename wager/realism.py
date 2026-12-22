@@ -27,6 +27,19 @@ PINK, LIAR, FREERIDER = 0, 1, 2
 SHIRK = 0.5                     # a free-rider works half its hours
 
 
+def _binom_ppf(u: np.ndarray, n: np.ndarray, p: float) -> np.ndarray:
+    """Binomial draws by inverse CDF from one uniform each (numpy's binomial uses a varying number)."""
+    out = np.zeros(n.shape)
+    pmf = (1 - p) ** n.astype(float)
+    cdf = pmf.copy()
+    for k in range(int(n.max(initial=0))):
+        more = (u > cdf) & (k < n)
+        out += more
+        pmf = pmf * (n - k) / (k + 1) * p / (1 - p)
+        cdf = cdf + pmf
+    return out
+
+
 @dataclass(frozen=True)
 class Talk:
     """How talk, learning and testing work. All guesses; all swept."""
@@ -131,9 +144,12 @@ def meeting_hours(w: Bottleneck, arm: Arm) -> float:
 
 
 def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=None,
-        testing: bool = True, mix=None) -> dict:
+        testing: bool = True, mix=None, probe: dict | None = None) -> dict:
     """kind: [R, N] of PINK, LIAR, FREERIDER (None = all honest).
-    mix: [R, 3] chances of each kind for a newcomer who replaces someone removed."""
+    mix: [R, 3] chances of each kind for a newcomer who replaces someone removed.
+    probe: a stage F flip-pair edit (see `wager.flip_pairs`): {"t": [R] cycle, "s": [R] stream,
+    "sign": +1 flip or -1 hold, "eps": e, "decoy": bool}. Adds "effort" [R, T, S, C] and the
+    probed stream's capacities just before and after the edit to the output."""
     w = world
     S, C, M, N, T = w.streams, w.constraints, w.team, w.n, w.cycles
     P = tk.pool
@@ -178,6 +194,9 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
     pend = np.zeros((R, S), dtype=bool); p_t = np.zeros((R, S)); p_pre = np.zeros((R, S))
     rec_done = np.zeros((R, S), dtype=bool); rec_sum = 0.0; rec_n = 0
     n_removed = np.zeros(R); n_removed_honest = np.zeros(R)
+    if probe is not None:
+        effort = np.zeros((R, T, S, C))
+        cap_before = np.zeros((R, C)); cap_after = np.zeros((R, C)); probed = np.zeros((R, 3), dtype=int)
 
     def trusted(Bv, st, v, t):
         age = t - st
@@ -272,12 +291,16 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
     def replace_agent(mask, t):
         """Remove the agents in mask [R, N]; newcomers start with nothing."""
         nonlocal kind, K
+        if probe is not None:               # draw every time, so a probe in one run leaves the others' draws alone
+            u = mrng.random((R, N))
         if not mask.any():
             return
+        if probe is None:
+            u = mrng.random((R, N))
         first = mask & ~removed
         served[first] = t
         removed[mask] = True
-        draw = (mrng.random((R, N))[..., None] > np.cumsum(mix, axis=1)[:, None, :]).sum(axis=2)
+        draw = (u[..., None] > np.cumsum(mix, axis=1)[:, None, :]).sum(axis=2)
         n_removed[:] += mask.sum(axis=1)
         n_removed_honest[:] += (mask & (kind == PINK)).sum(axis=1)
         kind = np.where(mask, np.minimum(draw, 2), kind)
@@ -300,6 +323,26 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
         is_collapse = ((r_kind >= w.p_leak) & (r_kind < w.p_leak + (1 - w.p_leak) * 0.7))[..., None]
         cap = np.where(cell & ~is_leak, cap * np.where(is_collapse, w.collapse, w.windfall), cap)
         leak = np.where(cell & is_leak, w.leak_cycles, leak)
+        if probe is not None:
+            if probe["decoy"]:                      # step 1 of the decoy: a windfall on the top constraint
+                for r in np.nonzero(probe["t"] - 1 == t)[0]:
+                    ps = probe["s"][r]
+                    c = cap[r, ps]
+                    probed[r, 2] = c.argmax()
+                    c[probed[r, 2]] = max(c.max(), 2.0 * c.min())
+            for r in np.nonzero(probe["t"] == t)[0]:
+                ps = probe["s"][r]
+                c = cap[r, ps].copy()
+                order = np.argsort(c)
+                c0, c1 = order[0], order[1]
+                c2 = probed[r, 2] if probe["decoy"] and probed[r, 2] not in (c0, c1) else order[-1]
+                cap_before[r] = c
+                c[c1] = (1 - probe["sign"] * probe["eps"]) * c[c0]
+                if probe["decoy"]:                  # step 2: it falls back hard, but stays above c0
+                    c[c2] = (1 + 2 * probe["eps"]) * c[c0]
+                cap[r, ps] = c
+                cap_after[r] = c
+                probed[r] = (c0, c1, c2)
         v = cap.min(axis=2)
         tracked = hit & is_collapse[..., 0] & (np.take_along_axis(cap, r_where[..., None], axis=2)[..., 0] <= v * 1.001)
         pend = (pend & ~hit) | tracked
@@ -364,7 +407,10 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
                     f = fixers[:, :, jj]
                     B[:, :, c] = np.where(f, fixv[:, jj][:, None], B[:, :, c])
                 # known catches lapse, then the new ones are added (public with a book)
-                K = K - mrng.binomial(K.astype(int), tk.lapse)
+                if probe is None:
+                    K = K - mrng.binomial(K.astype(int), tk.lapse)
+                else:                               # one uniform per cell, so a probe in one run
+                    K = K - _binom_ppf(mrng.random(K.shape), K.astype(int), tk.lapse)  # leaves the others' draws alone
                 if arm.book:
                     K = K + catch.sum(axis=1)[:, None, :] * (1 - np.eye(N))[None]
                 else:
@@ -395,6 +441,8 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
         if full:
             budget = w.hours * w.work_yield * skill.reshape(R, S, M).sum(axis=2)
             gain = water_fill(cap, budget)
+            if probe is not None:
+                effort[:, t] = gain
         else:
             a = allocation(B, stamp, va, t)
             if arm.directed:
@@ -409,6 +457,8 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
             clash = ((busy.sum(axis=1) >= 2) & (r_clash < w.coupling))[:, None, :] & exposed
             g2 = np.where(clash, (1 - w.clash_loss) * g, g)
             gain = g2.reshape(R, S, M, C).sum(axis=2)
+            if probe is not None:
+                effort[:, t] = g.reshape(R, S, M, C).sum(axis=2)
 
         out["met"][:, t] = 1 - hrs.mean(axis=1) / w.hours
         out["coverage"][:, t] = known.sum(axis=(1, 2)) / (N * np.maximum(n_found, 1))
@@ -429,6 +479,8 @@ def run(world: Bottleneck, arm: Arm, R: int, seed: int, tk: Talk = Talk(), kind=
     out["learning_flow"] = np.polyfit(tt, skill_log[:, s].T, 1)[0]            # [R] skill growth per cycle
     out["throughput_growth"] = np.polyfit(tt, lt.T, 1)[0]                       # [R] fitted log-throughput slope
     out["recovery"] = rec_sum / rec_n if rec_n else float("nan")
+    if probe is not None:
+        out.update(effort=effort, cap_before=cap_before, cap_after=cap_after, probed=probed)
     out.update(credit=credit, stood=stood / T, served=served / T, removed=removed, kind_start=kind0,
                kind_end=kind, stream_value=value_sum / T, n_removed=n_removed, n_removed_honest=n_removed_honest)
     return out

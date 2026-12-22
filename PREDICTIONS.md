@@ -348,3 +348,132 @@ Unchanged: Camelot with the XSCALE reward does best in calm, moderate and turbul
 Limits stated in advance: every number is still a guess and is swept; 18 agents per
 org; the agents are rule-based and do not choose to lie, they are born liars and
 change only by copying; and the world is still XSCALE's picture of work.
+
+# Stage F: flip-pair tests
+
+Written on 20 December 2026, before any stage F code. Pete asked (20 December 2026)
+for flip-pair testing to be added to the simulation, after a discussion of
+counterfactual "flip" evaluations of small reasoning models. A flip pair is two
+cases that differ by one small, decision-relevant fact, so that the right action
+in one is wrong in the other (contrast sets, Gardner et al. 2020; counterfactual
+minimal pairs). Getting both halves right shows the decision tracks the fact; an
+org that gets the one it was going to get anyway has learned a habit, not a rule.
+
+## The test
+
+At one probe cycle in each run (drawn between cycles 20 and 50), one stream is
+picked. Its bottleneck c0 and runner-up c1 are read from the true capacities.
+The run is played twice from the same seed, so everything up to the probe is
+identical:
+
+- **Flip:** c1's capacity is set to (1 - e) times c0's. c1 is now the bottleneck,
+  so the right move is to put the stream's effort on c1.
+- **Hold:** c1's capacity is set to (1 + e) times c0's. c0 is still the
+  bottleneck, so the right move is to keep effort on c0.
+
+e is 0.15 (swept 0.05 to 0.30). The two halves differ by one number in one
+stream. Readings, talk, books and meetings carry the news as in stage E; nothing
+about the probe is announced.
+
+Measures, over a window of k cycles from the probe (k = 1 and k = 3):
+
+- **Hit:** in the flip half, c1 gets more of the stream's effort than any other constraint.
+- **Hold:** in the hold half, c1 does not.
+- **Flip rate (strict):** both. This is the headline.
+- **Effort gap:** c1's share of the stream's effort in the flip half minus in the
+  hold half (a continuous version that does not depend on a threshold).
+
+Full knowledge is the ceiling and no communication the floor. Stage E's rules are
+used unchanged (`wager/realism.py`); the probe only adds the one edit and the
+effort log. Runs are made with honest agents and with stage E's default black-hat
+mix (a third black, half liars and half free-riders), with kinds fixed (no league).
+
+## What this tier can and cannot show
+
+The rule-based agents do not learn to read the world better, so here the flip rate
+measures how well a structure carries a decision-relevant fact to the people who
+act on it: sensing, not learning. For the language-model tier the same harness
+becomes the learning test: each agent decision gets flip pairs, and learning flow
+can be read as the growth rate of flip accuracy across cycles. Accuracy that rises
+while flip accuracy stays flat is shortcut learning. That is design only; no paid
+run is made without Pete's go.
+
+## Claude's predictions
+
+1. Full knowledge scores above 95% strict at k = 1; no communication scores under
+   10% at k = 1, because only the one owner of c1 sees the change.
+2. The open book carries the fact in the same cycle, so at k = 1 Camelot has the
+   highest strict flip rate of the native structures, and SAFe (also with a book) is
+   at least 10 points below it because half its effort is committed to the PI plan.
+3. By k = 3 the gap between Camelot and the Haudenosaunee council and command
+   hierarchy narrows to under 10 points.
+4. With liars, hold falls more in structures with an open book: a liar who owns c1
+   under-reports it below c0 and the book spreads the false reading, so the hold
+   half flips wrongly. Camelot's strict flip rate falls by more points than the
+   hierarchy's.
+5. Flip rate does not trend upward from early to late probes in any structure
+   (no difference over 5 points), because nothing in this tier learns to sense.
+
+## What counts as losing this stage
+
+1. Camelot loses to a rival if, with honest agents in the moderate world at k = 1,
+   that rival's native strict flip rate is within 10% of Camelot's, or ahead of it,
+   in more than half of the parameter draws.
+2. The open book adds nothing if, at equal meeting hours, a structure without a
+   book is within 10% of Camelot's strict flip rate at k = 1 in more than half of
+   the draws.
+3. With liars, Camelot loses if any native rival's strict flip rate is ahead of
+   Camelot's at k = 1 in more than half of the draws.
+
+Limits stated in advance: one probe per run; e and k are guesses and are swept; the
+probe edits capacity directly, which no real shock does at so precise a size; the
+agents are rule-based.
+
+## Amendment before the code: decoys and dumb baselines
+
+Added on 20 December 2026, still before any stage F code, after an independent
+check of the small reasoning model that prompted this stage showed its perfect flip
+score came from a surface shortcut (a five-line word-counting rule scored 2998 of
+3000; with decoy sentences the model fell to 54%). A flip test is only as good as
+the shortcuts it rules out, so:
+
+- **Decoy.** Every pair is run plain and with a decoy. The decoy is applied
+  identically to both halves: the stream's highest-capacity constraint c2 is cut
+  to (1 + 2e) times c0, a large drop that never makes it the bottleneck. A rule
+  that chases whatever just fell will move effort to c2 and fail both halves.
+- **Dumb baselines.** Each pair is also scored for two rules read straight off the
+  true capacities, which every structure must beat:
+  - *Stay:* keep effort on the bottleneck before the probe (hits 0%, holds 100%,
+    strict 0%).
+  - *Chase the drop:* put effort on the constraint whose capacity fell most at the
+    probe. Without the decoy it can score well; with the decoy it should not.
+- Prediction 6: every native structure beats both dumb baselines on strict flip
+  rate at k = 3 with the decoy, and no structure's strict flip rate falls by more
+  than 10 points when the decoy is added (the agents water-fill on believed levels,
+  not on changes, so they have no change-chasing shortcut to lose).
+- Losing criterion 4: a structure has learned a shortcut, not the rule, if its
+  strict flip rate with the decoy is not above the better dumb baseline's.
+
+## Second amendment, after one trial run at defaults (decoy strength)
+
+Added on 20 December 2026 after a single trial run at default settings (100 runs per
+arm, moderate world), before any full run or sweep. Reported here so nobody has to
+trust us. The trial showed two things:
+
+- The decoy as written was too weak. Water-filling keeps a managed stream's
+  constraints within a few percent of each other, so cutting the top constraint to
+  (1 + 2e) times c0 is a smaller fall than c1's, and "chase the drop" still scored
+  78-95% with the decoy. The same tightness means the hold half is usually a small
+  rise for c1 and the flip half a fall, so in this world "what fell" and "what is
+  lowest" go together and chasing the drop is close to the right rule. The decoy is
+  now two steps, identical in both halves: one cycle before the probe the top
+  constraint gets a windfall to at least twice c0, and at the probe it falls back to
+  (1 + 2e) times c0. Its fall is then larger than c1's, so a drop-chaser moves to it,
+  while it never becomes the bottleneck.
+- At k = 3, even full knowledge scores only about 78% strict, because once c1 has
+  been raised the right effort goes back to c0. k = 1 is the cleaner window. All
+  criteria are reported at both windows; criterion 4 was written for k = 3 and is
+  reported as written, with k = 1 beside it.
+
+Nothing else was changed. The trial also already shows prediction 1 failing for no
+communication (about 32% strict, not under 10%): that stands as a miss.
