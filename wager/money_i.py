@@ -1,6 +1,7 @@
 """Stage I: deflationary money. Rules and predictions are in PREDICTIONS.md, "Stage I".
 
     python -m wager.money_i
+    python -m wager.money_i --followup      # smaller stakes and combinations, after seeing the results
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import numpy as np
 from .experiments import plant
 from .league_h import ORGS, SEED, TURNS, League, measure as measure_share
 from .sensitivity import RANGES
-from .world import ALL_ON, FREERIDER, OPEN, World, simulate
+from .world import ALL_ON, FREERIDER, OPEN, PATIENT, World, simulate
 
 CURRENCIES = ("fixed supply", "stable prices", "inflating")
 INFLATION = 0.05        # a turn
@@ -51,13 +52,13 @@ class Purse:
 
 
 def play(money=None, stake=0.0, spend=0.0, paid_in=False, share=0.10, round_=20, black=6,
-         black_kind=OPEN, world=None, leagues=200, turns=TURNS, seed=SEED):
+         black_kind=OPEN, world=None, cond=ALL_ON, leagues=200, turns=TURNS, seed=SEED):
     world = world or World()
     kinds = plant(leagues * ORGS, world.n, black, seed) * black_kind
     league = League(world, share, round_, "learning flow", True, 0.10, black_kind, seed)
     league.newcomers_paid_in = paid_in
     purse = Purse(money, stake, spend) if money else None
-    out = simulate(world, ALL_ON, kinds, seed, drift=True, turns=turns, on_turn=league, purse=purse)
+    out = simulate(world, cond, kinds, seed, drift=True, turns=turns, on_turn=league, purse=purse)
     return out["pink_share"].reshape(leagues, ORGS, turns).mean(axis=1)
 
 
@@ -92,6 +93,32 @@ def sweep_jobs(draws=100):
               "stable prices, stake": dict(money="stable prices", stake=STAKE)}
     return {f"{label} | {i}": dict(m, world=replace(World(), **p), leagues=50)
             for label, m in monies.items() for i, p in enumerate(params)}
+
+
+def followup():
+    """Added after seeing the stage I results, so exploratory."""
+    audited = replace(World(), treaty_counts=True)      # not paying the debt share fails a check
+    jobs = {}
+    for cell in ("no competition", "headline"):
+        f, r = CELLS[cell]
+        k = dict(share=f, round_=r)
+        for m in CURRENCIES:
+            for s in (0.0025, 0.005, 0.01, 0.02, 0.05):
+                jobs[f"{cell} | open | {m} | stake {s:.2%}"] = dict(k, money=m, stake=s)
+            jobs[f"{cell} | open, testing off | {m} | stake 10%"] = dict(
+                k, money=m, stake=STAKE, cond=replace(ALL_ON, testing=False))
+            for s in (0.0, 0.01, STAKE):
+                jobs[f"{cell} | patient | {m} | stake {s:.0%}"] = dict(k, money=m, stake=s, black_kind=PATIENT)
+                jobs[f"{cell} | free-rider, debt share audited | {m} | stake {s:.0%}"] = dict(
+                    k, money=m, stake=s, black_kind=FREERIDER, world=audited)
+        jobs[f"{cell} | patient | baseline"] = dict(k, black_kind=PATIENT)
+        jobs[f"{cell} | free-rider, debt share audited | baseline"] = dict(k, black_kind=FREERIDER, world=audited)
+    with Pool() as pool:
+        res = dict(pool.imap_unordered(named, jobs.items(), chunksize=1))
+    res = {k: res[k] for k in jobs}
+    for name, m in res.items():
+        print(f"{name:76s} {m['honest']:.3f} [{m['ci'][0]:.3f}, {m['ci'][1]:.3f}] 80% at {m['turn_80']}")
+    json.dump(res, open("results/stage_i_followup.json", "w"), indent=1)
 
 
 def main():
@@ -134,4 +161,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    followup() if "--followup" in sys.argv else main()

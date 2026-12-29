@@ -473,7 +473,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
                 recent.pop(0)
             avg = np.mean(recent, axis=0)
             if purse is not None:
-                avg = purse(reward, report_caught | claim_caught, total)
+                avg = purse(reward, report_caught | claim_caught | breach, total)
             peer = (np.arange(N) + r_peer) % N
             other = rows
             if w.imitation_scope == "across":
