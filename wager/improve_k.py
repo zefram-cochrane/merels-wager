@@ -125,22 +125,37 @@ def lessons(line, teams, tag):
 
 
 def run(ask, teach, makers, seed=SEED, repeat=0, exams=EXAMS, exam=EXAM, exam_rounds=EXAM_ROUNDS, hunt=HUNT,
-        hunt_rounds=HUNT_ROUNDS, mapper=map, log=print, keep=None, blind=False):
+        hunt_rounds=HUNT_ROUNDS, mapper=map, log=print, keep=None, blind=False, held=None):
     """One repeat. `teach(jobs, generation)` gets [(line, maker, model it is now, new name, examples)] and retrains them.
+    `keep(label, teams)` saves a finished session and `held(label)` gives one back, or None, to pick up a run that was cut off.
     Returns {line: {"digits": exams x formulas, "variety": exams x formulas}}."""
+    def once(label, *args):
+        rows = held(label) if held else None
+        if rows is None:
+            teams = session(ask, *args, mapper)
+            if keep:
+                keep(label, teams)
+            return teams
+        active, problems, rounds, _ = args
+        teams = {x.name: [Team(Arm(x.seats, 2), i) for i in range(len(problems))] for x in active}
+        for name, problem, *r in rows:
+            teams[name][problem].record.append(tuple(r))
+        for team in (t for group in teams.values() for t in group):
+            for rnd in range(1, rounds + 1):
+                top = team.best(rnd + 1)
+                team.curve.append(digits(top[0][4]) if top else 0.0)
+        return teams
     who = lines(makers)
     first = [x for x in who if not x.start]
     paper = [make_problem(seed + repeat, i) for i in range(exam)]
     out = {x.name: {"digits": [], "variety": []} for x in who}
     for g in range(exams):
         active = first if g == 0 else who           # everyone starts from the same models, so exam 0 is run once
-        sat = session(ask, active, paper, exam_rounds, [seed, repeat, g, 0], mapper)
+        sat = once(f"r{repeat}_exam{g}", active, paper, exam_rounds, [seed, repeat, g, 0])
         for x in who:
             group = sat[x.name if x.name in sat else x.start]
             out[x.name]["digits"].append([t.curve[-1] for t in group])
             out[x.name]["variety"].append([variety(t) for t in group])
-        if keep:
-            keep(f"r{repeat}_exam{g}", sat)
         if blind:
             log(f"repeat {repeat} exam {g}: all teams {np.mean([v['digits'][-1] for v in out.values()]):.2f}")
         else:
@@ -148,9 +163,7 @@ def run(ask, teach, makers, seed=SEED, repeat=0, exams=EXAMS, exam=EXAM, exam_ro
         if g == exams - 1:
             break
         fresh = [make_problem(seed + 1000 * (repeat + 1) + g, i) for i in range(hunt)]
-        trip = session(ask, active, fresh, hunt_rounds, [seed, repeat, g, 1], mapper)
-        if keep:
-            keep(f"r{repeat}_hunt{g}", trip)
+        trip = once(f"r{repeat}_hunt{g}", active, fresh, hunt_rounds, [seed, repeat, g, 1])
         jobs = []
         for x in who:
             group = trip[x.name if x.name in trip else x.start]

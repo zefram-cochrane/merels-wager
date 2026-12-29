@@ -88,13 +88,15 @@ def main():
             json.dump([{"line": j[0], "maker": j[1], "from": j[2], "to": j[3], "examples": j[4]} for j in jobs], f)
         for maker, repo in MODELS.items():
             mine = [j for j in jobs if j[1] == maker]
+            fresh = [j for j in mine if not os.path.exists(adapter(j[3]) + "/adapter_model.safetensors")]
             plan = {"base": repo, "chat": CHAT.get(maker, {}), "jobs": [
                 {"from": None if j[2] == maker else adapter(j[2]), "to": adapter(j[3]), "seed": generation * 100 + i, "examples": j[4]}
-                for i, j in enumerate(mine)]}
+                for i, j in enumerate(mine) if j in fresh]}
             path = f"{home}/{repeat}_plan{generation}_{maker}.json"
-            json.dump(plan, open(path, "w"))
-            subprocess.run([sys.executable, "-m", "wager.improve_k_teach", path], check=True)
-            os.remove(path)
+            if fresh:
+                json.dump(plan, open(path, "w"))
+                subprocess.run([sys.executable, "-m", "wager.improve_k_teach", path], check=True)
+                os.remove(path)
             for old in loaded.get(maker, []):
                 urllib_post(ports[maker], "unload_lora_adapter", {"lora_name": old})
             for j in mine:
@@ -109,11 +111,18 @@ def main():
             r.read()
 
     def keep(label, teams):
-        rows = [[name, t.problem, r[0], r[1], r[2], float(f"{r[3]:.4g}"), float(f"{r[4]:.4g}")] for name, group in teams.items() for t in group for r in t.record]
+        rows = [[name, t.problem, *r] for name, group in teams.items() for t in group for r in t.record]
         with gzip.open(f"{home}/{label}.json.gz.part", "wt") as f:
             json.dump(rows, f)
         os.replace(f"{home}/{label}.json.gz.part", f"{home}/{label}.json.gz")
         print(f"   {time.time() - began:.0f} s  {label}  {len(rows)} usable proposals", flush=True)
+
+    def held(label):
+        path = f"{home}/{label}.json.gz"
+        if not os.path.exists(path):
+            return None
+        print(f"   {label} was already done", flush=True)
+        return json.load(gzip.open(path, "rt"))
 
     size = dict(seed=REHEARSAL_SEED, exams=3, exam=8, exam_rounds=3, hunt=16, hunt_rounds=4, blind=True) if a.rehearse else dict(seed=SEED)
     results = []
@@ -123,7 +132,7 @@ def main():
             if os.path.exists(path) and not a.rehearse:
                 results.append(json.load(open(path)))
                 continue
-            results.append(run(ask, teach, list(MODELS), repeat=repeat, keep=keep, log=lambda s: print(s, flush=True),
+            results.append(run(ask, teach, list(MODELS), repeat=repeat, keep=keep, held=held, log=lambda s: print(s, flush=True),
                                mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), **size))
             json.dump(results[-1], open(path, "w"))
     saved = {"models": MODELS, "sampling": SAMPLING, "seconds": time.time() - began, "teaching seconds": spent["teaching"], "results": results}

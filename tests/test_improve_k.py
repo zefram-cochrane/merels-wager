@@ -67,6 +67,18 @@ def test_a_run_uses_retrained_models_and_repeats():
     assert one["mixed"]["digits"][0] == one["mixed-twin"]["digits"][0] == one["private"]["digits"][0]
 
 
+def test_a_run_cut_off_picks_up_where_it_was():
+    ask = lambda maker, models, prompts, seeds: [f"c0*{IDEA[maker]}+c1*{'xyz'[s % 3]}" for s in seeds]
+    small = dict(exams=3, exam=2, exam_rounds=2, hunt=2, hunt_rounds=2, log=lambda s: None)
+    store, first, again = {}, [], []
+    keep = lambda label, teams: store.__setitem__(label, [[n, t.problem, *r] for n, g in teams.items() for t in g for r in t.record])
+    whole = run(ask, lambda jobs, g: first.append(jobs), M, keep=keep, **small)
+    assert list(store) == ["r0_exam0", "r0_hunt0", "r0_exam1", "r0_hunt1", "r0_exam2"]
+    for label in list(store)[3:]:
+        del store[label]
+    assert run(ask, lambda jobs, g: again.append(jobs), M, held=store.get, **small) == whole and again == first
+
+
 def world(mixed, copies, twin=0.0, variety_left=0.9):
     rng = np.random.default_rng(3)
     out = []
