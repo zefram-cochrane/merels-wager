@@ -26,11 +26,12 @@ criteria and results arrived in one commit, so the history can't show their orde
 | E | All of the above with the rules corrected after review | `wager/realism.py`, `wager/league_e.py` | `python -m wager.league_e --honest` and `python -m wager.league_e` | `results/stage_e_honest.json`, `results/stage_e.json` |
 | F | Flip-pair tests: does a structure's effort follow a one-number change that flips the right move, and not a decoy? | `wager/flip_pairs.py` (probe hook in `wager/realism.py`) | `python -m wager.flip_pairs` | `results/stage_f.json` |
 | H | Do honest orgs displace dishonest ones when orgs compete? (Stage G is drafted, not run.) | `wager/league_h.py` | `python -m wager.league_h`, then with `--followup` | `results/stage_h.json`, `results/stage_h_followup.json` |
+| I | Does a deflationary currency help honest agents, as savings or as a stake? | `wager/money_i.py` | `python -m wager.money_i`, then with `--followup` | `results/stage_i.json`, `results/stage_i_followup.json` |
 
 ## Run it
 
     pip install -r requirements.txt
-    python -m pytest -q tests            # 81 tests, about 35 seconds
+    python -m pytest -q tests            # 86 tests, about 40 seconds
 
 Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
 full stage E league took about 29 minutes, and its honest-agent run about 5.
@@ -54,6 +55,7 @@ full stage E league took about 29 minutes, and its honest-agent run about 5.
 - `wager/blackhats.py`: leagues of orgs with black hats, reward models, testing and a way back (stages B to D).
 - `wager/realism.py`, `wager/league_e.py`: the corrected rules engine and its leagues (stage E).
 - `wager/league_h.py`: a league of stage 0's orgs, where the slowest learners are replaced by copies of the fastest (stage H).
+- `wager/money_i.py`: stage H's league with savings, three currencies and a stake (stage I).
 - `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
 
 ## What this tier cannot show
@@ -208,3 +210,46 @@ Follow-up runs, added after seeing these results and so exploratory:
 - **Patient black hats mostly beat themselves.** With no competition the honest share is already
   77%, because they are shut out each time they cash in. These ones cash in as soon as they are
   trusted. One that waits until nobody has anything left to teach it is not modelled.
+
+## Stage I: deflationary money
+
+Stage H's league again, but agents save their pay and copy whoever has saved the most. Money is
+either fixed in supply like bitcoin (prices fall as output grows), stable, or inflating at 5% a
+turn. A stake, when on, takes 10% of an agent's savings each turn that a check on it fails.
+Rules, predictions and losing criteria were committed before the code.
+
+Honest share at the end, from half honest against open black hats (200 leagues):
+
+| Money | No competition | Headline | Headline, with the stake |
+|---|---|---|---|
+| None saved (stage H) | 8% | 29% | not run |
+| Fixed supply | 3% | 17% | 97% |
+| Stable prices | 6% | 18% | 97% |
+| Inflating | 5% | 20% | 98% |
+
+- **Criterion 1, deflation helps by itself: lost.** Fixed supply is no better than stable prices
+  and worse than stage H. It leads stable prices by 10 points in 10% of 100 parameter draws.
+- **Criterion 2, deflation makes a stake bite harder: no test, as registered.** With a 10% stake
+  every currency reaches the ceiling that newcomers set.
+- **Criterion 3, the stake helps: not lost.** It holds in all 100 draws and needs no competition:
+  97% honest without it, and past 80% by turn 19.
+- **The stake does nothing about free-riders**, who tell no lies: 3-6% honest at the headline
+  setting in every currency.
+
+Six of Claude's seven predictions came true, two of them (2 and 3) by less than the margin of
+error. The miss was that fixed supply would beat stable prices once there was a stake (5).
+
+Follow-up runs, added after seeing these results and so exploratory:
+
+- **A 1% stake is enough with competition** (97% in every currency). Without competition it gives
+  53-70%.
+- **At smaller stakes deflation is slightly worse, not better.** At the headline setting a 0.25%
+  stake ends at 54% honest with fixed supply and 72% with stable prices.
+- **The stake needs testing.** With testing off, a 10% stake ends at 3-5% honest.
+- **Auditing each agent's share of the debt lets the stake reach free-riders.** With a 1% stake
+  that gives 84-88% honest without competition and 97% with it.
+
+Read the stake's result with care. Stage 0's rules re-execute every report every turn, and these
+black hats go on lying whatever it costs them. An agent that shaded its reports to stay inside the
+test's tolerance, or that chose when to lie, is not modelled. Nor can these agents plan ahead, so
+the usual argument for hard money, that it makes people more patient, cannot show up here.
