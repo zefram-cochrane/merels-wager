@@ -5,9 +5,9 @@ through organizational design, not control alone: when everyone is paid on one s
 outcome and work is visible, honest agents prosper and deceptive ones do not.
 
 This repository tests that claim with rule-based agents, as a cheap first tier before
-any language-model agents are run. Each stage's predictions and losing criteria were
-committed to `PREDICTIONS.md` before that stage's code, and the git history shows the
-order. Every parameter is a guess and is swept; nothing was tuned to change a verdict.
+any language-model agents are run. From stage A on, each stage's predictions and losing
+criteria were committed to `PREDICTIONS.md` before that stage's code. Stage 0's code,
+criteria and results arrived in one commit, so the history can't show their order. Every parameter is a guess and is swept; nothing was tuned to change a verdict.
 
 ## Where to start
 
@@ -61,6 +61,14 @@ better-paid peers. They do not reason about whether to lie. Whether language-mod
 reach the same outcome under the same conditions is the question the next tier asks.
 
 # Stage history
+
+## Stage 0: result
+
+By its own criteria, stage 0 gave no evidence for the Wager. With all four conditions on,
+all-honest orgs out-learned orgs with four black hats in twelve by 18%, and a lone defector
+earned 8% less than its honest twin. But orgs that started half honest ended 1.5% honest on
+average, and 94% went entirely black. Stage 0 runs each org alone, so it does not test
+whether honest orgs displace dishonest ones.
 
 ## Stage 0: choices made after the first run
 
@@ -120,8 +128,8 @@ under review for realism and should not be read as findings about real organizat
 The review found the shut-out, the fixed private gain, the flat wage and several other rules invented; stage E
 replaces them (see PREDICTIONS.md, "Stage E"). Learning flow (growth of work skill) is now the primary outcome.
 
-Result: with the XSCALE reward the pink share ends at 84-88% in every structure, so the reward, not the structure
-or the open book, decides who prospers. Careful liars are rarely caught anywhere and gain nothing under shared pay.
+Result: with the XSCALE reward the pink share ends at 83-88% in four structures and 71-73% in the command
+hierarchy, so the reward matters more than the structure. Careful liars are rarely caught anywhere and gain nothing under shared pay.
 With honest agents at equal meeting hours, Camelot leads the best rival on learning flow by 12% (median), but only
 when conversations across teams produce new practices at a meaningful rate; with that rate low, its lead is under 5%.
 By the pre-registered criteria the Wager holds (pink share fell in 25% of draws), criterion 2 is level (a native rival
@@ -144,7 +152,12 @@ numbers. Stage E results are unaffected.
 Result (moderate world, 200 runs, strict flip in the first cycle): Camelot 74%, SAFe 61%,
 Open Space 60%, Haudenosaunee 59%, command hierarchy 43%, no communication 29%, full
 knowledge 100%. Without the decoy, "chase the drop" scores about 90%, ahead of every
-structure; with it, about 2%, and no structure's score moves. Verdict: criteria 1, 3 and
-4 held; criterion 2 lost (at equal meeting hours the command hierarchy reaches 64% and a
+structure; with it, about 2%, and no structure's score moves. Verdict in the
+first cycle: criteria 1, 3 and 4 held; criterion 2 lost (at equal meeting hours the command hierarchy reaches 64% and a
 bookless structure is within 10% of Camelot in 58% of draws). With black hats Camelot
 loses least at defaults (70%) but SAFe is level with it across the sweep.
+
+`PREDICTIONS.md` promised every criterion at both windows, and this section first reported only
+one. Criterion 1 held at k = 1 but was lost at k = 3, where a native rival was ahead of Camelot
+in 96% of draws. Criterion 3 went the same way: with black hats, a rival was ahead in 42% of
+draws at k = 1 and 88% at k = 3. Criterion 2 is lost at both and criterion 4 holds at both.
