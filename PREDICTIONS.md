@@ -561,3 +561,79 @@ competition that the Wager needs, and not as a win.
 Limits stated in advance: replacement is imposed by rule, so this measures how strong
 selection must be and not whether the world supplies it; the agents are rule-based and never
 choose; learning compounds without limit; there are no humans in it.
+
+# Stage I: deflationary money
+
+Written on 30 December 2026, before any stage I code and with no trial run. Pete asked for stage H
+to be run "with a deflationary currency like bitcoin".
+
+If agents compare only what they were just paid, a currency cannot matter: it scales every pay
+packet in an org alike. It can matter in two ways. Agents may copy whoever has *saved* the most,
+and money that gains value keeps early earnings alive. And savings can be *staked*, so that a
+caught lie costs more the more the savings are worth. This stage tests both.
+
+## Rules added to stage H
+
+Everything in stage H stands: its world, league, newcomers and default parameters. Added:
+
+- **Savings.** Agents save all their pay in the currency and copy a colleague only if that
+  colleague's savings are larger, by stage 0's rule (the chance is in proportion to the
+  difference, measured against a tenth of the org's average savings). Newcomers arrive with
+  nothing. A copied org keeps its parent's savings.
+- **Currency.** A turn's pay is turned into coins at that turn's price level.
+  - *Fixed supply* (bitcoin): the same number of coins is spent across the league every turn, so
+    prices fall as fast as output grows, and a coin saved early buys more later.
+  - *Stable prices*: a coin always buys the same.
+  - *Inflating*: prices rise 5% a turn.
+- **Stake.** Off, or 10% of an agent's savings lost each turn that a report or claim of its own
+  fails re-execution, shared equally across the org. Honest claims sometimes fail by bad luck,
+  and they pay too.
+- **Baseline.** Stage H as it was: agents compare the last five turns' pay, and nothing is saved.
+
+Each currency runs with and without the stake, from half and two-thirds honest, with no
+competition, at stage H's headline (10% of orgs replaced every 20 turns) and at 20% every
+5 turns, against open black hats and against free-riders.
+
+Checks on two of the choices, at the headline with fixed supply: agents spend 10% of their savings
+a turn; newcomers arrive with the org's average savings.
+
+## Pete's prediction
+
+None recorded. He asked for the run and did not say what he expects.
+
+## Claude's predictions
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 1 | Without a stake, from half honest at the headline, fixed supply ends no more than 10 points above stable prices | 75% |
+| 2 | It ends below stable prices, because black hats earn early and deflation preserves early earnings | 60% |
+| 3 | Without a stake, inflating money ends at least as honest as fixed supply | 55% |
+| 4 | With the stake, fixed supply reaches 80% honest at the headline from half honest | 65% |
+| 5 | With the stake, fixed supply ends above stable prices | 60% |
+| 6 | The stake adds more than the choice of currency does, at the headline from half honest | 85% |
+| 7 | Free-riders still leave under 20% honest at the headline in every currency, stake or not | 80% |
+
+## What counts as losing this stage
+
+All at the headline from half honest, against open black hats, over 200 leagues and then over
+stage 0's 100 parameter draws. Ten points is the smallest difference that counts.
+
+1. **Deflation helps by itself** loses if fixed supply, with no stake, is less than 10 points above
+   stable prices, or less than 10 points above the baseline. It also loses if it is not ahead of
+   stable prices by 10 points in at least half of the draws.
+2. **Deflation makes a stake bite harder** loses if fixed supply with the stake is less than
+   10 points above stable prices with the stake. If stable prices with the stake already reach 80%
+   there is little room left to improve, and the result is reported as no test.
+3. **The stake helps** loses if it adds less than 10 points in fixed supply.
+
+## Checks before anyone reads a result
+
+1. The baseline reproduces stage H's published shares exactly.
+2. With no growth in output and no stake, fixed supply and stable prices give identical results.
+3. Coins paid out across a league with fixed supply add up to the same number every turn.
+4. A stake moves savings between colleagues and never creates or destroys them.
+
+Limits stated in advance: this is money as a store of savings and a stake, nothing more. There is
+no lending, no price swings, no hoarding that starves investment and no miners. Output here grows
+about 8% a turn, so deflation is far stronger than any real currency has seen. Agents still do not
+choose or plan, so lower time preference, the usual argument for hard money, cannot appear.
