@@ -765,3 +765,19 @@ criterion 2. It is reported beside the criteria and is not one of them.
 
 The models are not themselves rewarded for learning here. The run asks where the learning is, not
 whether an agent wants it.
+
+## Changed after the first rehearsal, before the run
+
+Added on 30 December 2026. The first rehearsal (8 separate formulas, 4 rounds) showed three faults,
+all in the setup:
+
+- **The formula reader threw away good answers** over their layout, such as "= w" at the end or a copied
+  "leaves 5.6%". Usable replies were 88% (Qwen), 80% (SmolLM3), 38% (Granite) and 35% (Phi). The reader now
+  accepts these layouts, and formulas may use 16 constants, up from 10, because models often wanted more.
+- **The problems were too hard to show learning.** Hidden formulas now add two terms, not three.
+- **The record shown to agents repeated each formula with its fitted numbers**, and models copied the
+  layout. It now shows the error and the formula only.
+
+The changes apply to every team alike. That rehearsal printed four-round scores for each team, and
+Claude saw them. They were small and scattered, and no prediction or criterion was changed. From now
+on a rehearsal prints only the average over all teams, and each one uses new formulas.

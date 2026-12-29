@@ -1,6 +1,6 @@
 """Stage J on a Colab GPU: four small open models served side by side by vLLM.
 
-    python -m wager.partners_j_colab --rehearse     # 8 separate formulas, 4 rounds; scores not used
+    python -m wager.partners_j_colab --rehearse     # 8 separate formulas, 6 rounds; scores not used
     python -m wager.partners_j_colab                # the run
 """
 
@@ -83,13 +83,14 @@ def asker(ports, samples):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rehearse", action="store_true")
+    ap.add_argument("--take", type=int, default=0, help="which set of rehearsal formulas")
     ap.add_argument("--formulas", type=int, default=FORMULAS)
     ap.add_argument("--models", default=",".join(MODELS))
     ap.add_argument("--share", type=float, default=0.22)
     ap.add_argument("--out", default="/content")
     a = ap.parse_args()
     repos = {n: {**MODELS, **SPARES}[n] for n in a.models.split(",")}
-    seed, formulas, rounds = (REHEARSAL_SEED, 8, 4) if a.rehearse else (SEED, a.formulas, ROUNDS)
+    seed, formulas, rounds = (REHEARSAL_SEED + a.take, 8, 6) if a.rehearse else (SEED, a.formulas, ROUNDS)
     stem = f"{a.out}/stage_j" + ("_rehearsal" if a.rehearse else "")
     ports, samples, began = serve(repos, a.share), {}, time.time()
 
@@ -104,7 +105,7 @@ def main():
 
     with mp.get_context("spawn").Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
         play(asker(ports, samples), list(repos), seed, formulas, rounds,
-             mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), log=lambda s: print(s, flush=True), after=after)
+             mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), log=lambda s: print(s, flush=True), after=after, blind=a.rehearse)
     if a.rehearse:
         print("rehearsal done; its scores are not used")
         return

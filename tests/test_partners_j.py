@@ -23,11 +23,11 @@ def test_the_truth_scores_the_ceiling_and_a_constant_scores_nothing():
 def test_constants_are_fitted():
     x = np.random.default_rng(0).uniform(-2, 2, (264, 3))
     y = 2.5 * x[:, 0] - 0.7 * x[:, 1] ** 2 + 1
-    err, unseen, shown = fit(("c0*x+c1*y**2+c2", Problem("", x[:64], y[:64], x[64:], y[64:])))
-    assert unseen < 1e-12 and "(2.5)" in shown and "(-0.7)" in shown
+    err, unseen = fit(("c0*x+c1*y**2+c2", Problem("", x[:64], y[:64], x[64:], y[64:])))
+    assert unseen < 1e-12
 
 
-@pytest.mark.parametrize("bad", ["__import__('os')", "x.real", "x if y else z", "open(x)", "lambda: x", "x[0]", "q+x", "c10*x", "", "x" * 300])
+@pytest.mark.parametrize("bad", ["__import__('os')", "x.real", "x if y else z", "open(x)", "lambda: x", "x[0]", "q+x", "c16*x", "", "x" * 300])
 def test_only_formulas_are_read(bad):
     with pytest.raises(Unusable):
         compile_formula(bad)
@@ -36,6 +36,9 @@ def test_only_formulas_are_read(bad):
 def test_replies_are_tidied():
     assert read_reply("<think>hm x+y</think>\nw = c0*x + c1*y^2.") == "c0*x+c1*y**2"
     assert read_reply("Here is my idea:\n`c0*np.sin(c1*x)`") == "c0*sin(c1*x)"
+    assert read_reply("c0*x + c1*tanh(z) = w") == "c0*x+c1*tanh(z)"
+    assert read_reply("c0*sin(x)+c3   leaves 5.6%   (fitted: (0.6)*sin(x))") == "c0*sin(x)+c3"
+    assert read_reply("1. w = c0*exp(-c1*x) + c2, where c0=1.0, c1=0.2") == "c0*exp(-c1*x)+c2"
     assert read_reply("I cannot do that") is None and read_reply("c0") is None
 
 
@@ -49,7 +52,7 @@ def test_same_budget_everywhere():
 
 
 def test_a_whatif_sees_only_the_past_and_loners_only_their_own():
-    t = Team(Arm(tuple(M)), 0, record=[(1, 0, "x", .5, .5, "x"), (2, 1, "y", .1, .1, "y"), (3, 0, "z", .2, .2, "z")])
+    t = Team(Arm(tuple(M)), 0, record=[(1, 0, "x", .5, .5), (2, 1, "y", .1, .1), (3, 0, "z", .2, .2)])
     assert [r[2] for r in t.best(4)] == ["y", "z", "x"]
     assert [r[2] for r in t.best(2)] == ["x"]
     assert [r[2] for r in t.best(4, seat=0)] == ["z", "x"]
@@ -66,7 +69,7 @@ def fake(ideas):
     def ask(model, prompts, seeds):
         out = []
         for p, s in zip(prompts, seeds):
-            best = [l.split("   ")[0][3:] for l in p.splitlines() if l.startswith("1. ")]
+            best = [l.split("%: ")[1] for l in p.splitlines() if "%: " in l][:1]
             i = 0 if not best else best[0].count("c")
             out.append((best[0] + "+" if best and i < 8 else "") + ideas[model].replace("C", f"c{i if i < 8 else 0}"))
         return out

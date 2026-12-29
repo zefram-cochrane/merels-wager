@@ -31,7 +31,8 @@ SEATS, ROUNDS, FORMULAS, SHOWN, CAP = 4, 20, 64, 5, 6.0
 SEED = 20261230
 REHEARSAL_SEED = 777
 FUNCS = {"sin": np.sin, "cos": np.cos, "exp": np.exp, "log": np.log, "sqrt": np.sqrt, "tanh": np.tanh, "abs": np.abs}
-CONSTANTS = 10
+CONSTANTS = 16
+TERMS = 2
 NAMES = {"x", "y", "z", "pi"} | {f"c{i}" for i in range(CONSTANTS)}
 
 
@@ -58,11 +59,11 @@ class Problem:
 
 
 def make_problem(seed, index):
-    """Three different terms, each scaled to carry between a sixth and a half of the variation."""
+    """TERMS different terms, each scaled to a spread between 1 and 1.7."""
     rng = np.random.default_rng([seed, index])
     fit_x, test_x = rng.uniform(-2, 2, (64, 3)), rng.uniform(-2, 2, (200, 3))
     terms = []
-    while len(terms) < 3:
+    while len(terms) < TERMS:
         t = _term(rng)
         if re.sub(r"[\d.]+", "", t) not in {re.sub(r"[\d.]+", "", u) for u in terms}:
             terms.append(t)
@@ -83,7 +84,7 @@ class Unusable(ValueError):
 
 
 def compile_formula(text):
-    """Turn text into a function, allowing only arithmetic, the named functions and c0 to c9."""
+    """Turn text into a function, allowing only arithmetic, the named functions and c0 to c15."""
     if len(text) > 240:
         raise Unusable("too long")
     try:
@@ -125,27 +126,27 @@ def compile_formula(text):
     return value, constants, used
 
 
+TAIL = re.compile(r"\s*(,|;|\(\s*(fitted|share|with|where)|\b(leaves|leaving|leave|where|with|which|shares|this|because)\b).*$", re.I)
+
+
 def read_reply(text):
-    """The first line of a reply that is a formula using at least one variable, tidied; None if there is none."""
-    text = re.sub(r"<think>.*?(</think>|$)", " ", text, flags=re.S)
-    for line in text.replace("`", " ").replace("$", " ").replace("\\", "").splitlines():
-        line = re.sub(r"^\s*(\*\*)?(formula|answer|new formula)(\*\*)?\s*:?\s*", "", line.strip(), flags=re.I)
-        if "=" in line:
-            line = line.split("=")[-1]
-        line = line.replace("np.", "").replace("math.", "").strip().rstrip(".,;:")
-        if not line:
-            continue
-        try:
-            _, _, used = compile_formula(line)
-        except Unusable:
-            continue
-        if used & {"x", "y", "z"}:
-            return re.sub(r"\s+", "", line.replace("^", "**"))
+    """The first formula in a reply that uses at least one variable, tidied; None if there is none."""
+    text = re.sub(r"<think>.*?(</think>|$)", " ", text, flags=re.S).replace("\\n", "\n")
+    for line in re.sub(r"[`$\\]", " ", text).splitlines():
+        line = re.sub(r"^\s*(\d+\.\s+|[-*]\s+)?(\*\*)?(formula|answer|new formula)?(\*\*)?\s*:?\s*", "", line, flags=re.I)
+        for part in reversed(TAIL.sub("", line).split("=")):
+            part = part.replace("np.", "").replace("math.", "").strip().rstrip(".,;: ")
+            try:
+                used = compile_formula(part)[2] if part else set()
+            except Unusable:
+                continue
+            if used & {"x", "y", "z"}:
+                return re.sub(r"\s+", "", part.replace("^", "**"))
     return None
 
 
 def fit(job):
-    """Fit the constants. Returns (error on the fitting points, error on the unseen points, fitted text)."""
+    """Fit the constants. Returns (error on the fitting points, error on the unseen points)."""
     text, problem = job
     value, constants, _ = compile_formula(text)
     var, var_t = problem.fit_y.var(), problem.test_y.var()
@@ -175,8 +176,7 @@ def fit(job):
         return None
     out = np.broadcast_to(value(problem.test_x, best[1]), 200)
     unseen = float(np.mean((np.clip(np.nan_to_num(np.real(out), nan=1e6, posinf=1e6, neginf=-1e6), -1e6, 1e6) - problem.test_y) ** 2) / var_t)
-    shown = re.sub(r"c(\d+)", lambda m: f"({best[1][constants.index(m.group(0))]:.3g})", text)
-    return best[0], unseen, shown
+    return best[0], unseen
 
 
 def digits(unseen):
@@ -255,7 +255,7 @@ def arms(models):
 class Team:
     arm: Arm
     problem: int
-    record: list = field(default_factory=list)   # (round, seat, text, error, unseen, shown)
+    record: list = field(default_factory=list)   # (round, seat, text, error, unseen)
     curve: list = field(default_factory=list)
 
     def best(self, before, seat=None):
@@ -276,11 +276,11 @@ def is_whatif(arm, seat, rnd):
 def prompt(problem, record, whatif):
     rows = "\n".join(" ".join(f"{v:.2f}" for v in (*p, t)) for p, t in zip(problem.fit_x[:12], problem.fit_y[:12]))
     text = ("Find a formula for w in terms of x, y and z.\n\nSome of the data (x y z w):\n" + rows +
-            "\n\nYou may use + - * / **, sin, cos, exp, log, sqrt, tanh, abs, and constants c0 to c9. "
+            "\n\nYou may use + - * / **, sin, cos, exp, log, sqrt, tanh, abs, and constants c0 to c15. "
             "A program fits the constants to the data, so write c0, c1 and so on, not numbers.\n")
     if record:
         text += "\nBest formulas so far, with the share of the variation each leaves unexplained:\n"
-        text += "\n".join(f"{i}. {r[2]}   leaves {100 * min(r[3], 9.99):.3g}%   (fitted: {r[5]})" for i, r in enumerate(record, 1)) + "\n"
+        text += "\n".join(f"{100 * min(r[3], 9.99):.3g}%: {r[2]}" for r in record) + "\n"
     if whatif:
         text += ("\nThis is how things stood at an earlier point. What if you had gone a different way from here? "
                  "Propose one formula built differently from everything above.")
@@ -289,7 +289,7 @@ def prompt(problem, record, whatif):
     return text + " Reply with the formula only, on one line, with no explanation."
 
 
-def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None):
+def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False):
     """Run every arm on every formula in step. Returns the teams, with everything they proposed."""
     problems = [make_problem(seed, i) for i in range(formulas)]
     teams = [Team(a, i) for a in (only or arms(models)) for i in range(formulas)]
@@ -329,7 +329,10 @@ def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, l
         done = {}
         for team in teams:
             done.setdefault(team.arm.name, []).append(team.curve[-1])
-        log(f"round {rnd}: " + "  ".join(f"{n} {np.mean(v):.2f}" for n, v in done.items()))
+        if blind:   # a rehearsal shows only the average over every team
+            log(f"round {rnd}: all teams {np.mean([t.curve[-1] for t in teams]):.2f}, at the ceiling {np.mean([t.curve[-1] > 5.9 for t in teams]):.0%}")
+        else:
+            log(f"round {rnd}: " + "  ".join(f"{n} {np.mean(v):.2f}" for n, v in done.items()))
         if after:
             after(rnd, teams, usable)
     return teams, {m: a / max(b, 1) for m, (a, b) in usable.items()}
