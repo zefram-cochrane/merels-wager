@@ -422,15 +422,18 @@ def score(curves, models):
     c1 = boot(lead[:, -1])
     diff, other, picks = leaver(curves, models)
     c2, c3 = boot(diff), boot(lead[:, -1] - lead[:, mid])
-    share_mixed, share_solo = (mixed(0) - mixed(0, "alone"))[:, -1], (solo(0) - solo(0, "alone"))[:, -1]
-    c4 = boot(share_mixed - share_solo)
+    alone_too = "mixed|0|alone" in curves     # the rerun leaves these arms out
+    if alone_too:
+        share_mixed, share_solo = (mixed(0) - mixed(0, "alone"))[:, -1], (solo(0) - solo(0, "alone"))[:, -1]
+        c4 = boot(share_mixed - share_solo)
     out["criteria"] = {
         "1 diversity beats copies": {"lead": c1, "copies": base, "ratio": c1[0] / base if base else None, "verdict": verdict(c1, base)},
         "2 the strongest loses by leaving": {"lead": c2, "leaver": float(other.mean()), "ratio": c2[0] / float(other.mean()) if other.mean() else None,
                                              "picked": picks, "verdict": verdict(c2, float(other.mean()))},
         "3 the lead grows": {"change": c3, "verdict": verdict(c3)},
-        "4 the benefit is mutual": {"difference": c4, "mixed": boot(share_mixed), "copies": boot(share_solo), "verdict": verdict(c4)},
     }
+    if alone_too:
+        out["criteria"]["4 the benefit is mutual"] = {"difference": c4, "mixed": boot(share_mixed), "copies": boot(share_solo), "verdict": verdict(c4)}
     extra_solo, extra_mixed = (solo(2) - solo(0))[:, -1], (mixed(2) - mixed(0))[:, -1]
     out["whatifs"] = {
         "mixed by share": {w: boot(mixed(w)[:, -1]) for w in (0, 2, 4)},
@@ -439,17 +442,19 @@ def score(curves, models):
         "half adds more to copies": boot(extra_solo - extra_mixed),
         "all adds to copies": boot((solo(4) - solo(0))[:, -1]), "all adds to mixed": boot((mixed(4) - mixed(0))[:, -1]),
     }
-    alone = np.mean([curves[f"{t}|0|alone"][:, -1] for t in ("mixed", *models)], 0)
-    shared = np.mean([curves[f"{t}|0|share"][:, -1] for t in ("mixed", *models)], 0)
-    out["sharing beats alone"] = boot(shared - alone)
+    if alone_too:
+        alone = np.mean([curves[f"{t}|0|alone"][:, -1] for t in ("mixed", *models)], 0)
+        shared = np.mean([curves[f"{t}|0|share"][:, -1] for t in ("mixed", *models)], 0)
+        out["sharing beats alone"] = boot(shared - alone)
     late = leaver(curves, models, late=True)
     out["late learning against the leaver"] = {"difference": boot(late[0]), "leaver": float(late[1].mean())}
     means = {w: out["whatifs"]["mixed by share"][w][0] for w in (0, 2, 4)}
     out["predictions"] = {
-        1: c1[0] > 0, 2: c1[0] >= 0.10 * base, 3: c2[0] > 0, 4: c3[0] > 0, 5: c4[0] > 0,
-        6: out["sharing beats alone"][0] > 0, 7: max(means, key=means.get) == 0,
+        1: c1[0] > 0, 2: c1[0] >= 0.10 * base, 3: c2[0] > 0, 4: c3[0] > 0, 7: max(means, key=means.get) == 0,
         8: out["whatifs"]["half adds to copies"][0] > 0, 9: out["whatifs"]["half adds more to copies"][0] > 0,
         12: out["late learning against the leaver"]["difference"][0] > 0}
+    if alone_too:
+        out["predictions"].update({5: c4[0] > 0, 6: out["sharing beats alone"][0] > 0})
     out["lead by round"] = [boot(lead[:, r], draws=2000) for r in range(lead.shape[1])]
     return out
 

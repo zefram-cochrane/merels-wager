@@ -787,3 +787,24 @@ but agents kept piling on terms. That made 43% of Phi's replies unusable and the
 agent is now told that the true formula is two terms added together, and a formula may use at most
 8 constants. The program solves exactly for the constants a formula is linear in, which finds slightly
 better fits than before.
+
+# Stage J rerun: 512 new formulas
+
+Written on 30 December 2026, before the rerun. Stage J's second criterion, that even the strongest model
+would lose by leaving, was lost by a hair on 64 formulas. Checked afterwards, a test that size would have passed
+only 27% of the time if the effect it saw were real. On 512 it would pass 92% of the time.
+
+- **Same as before:** the models, prompts, budget, 20 rounds, scoring and criteria 1 to 3, word for word.
+- **Different:** 512 new formulas from a new seed, and no teams working alone, so criterion 4 is not tested again.
+- **One go.** Whatever this says on criteria 1 to 3 replaces stage J's verdicts on them. The 64 formulas are not pooled in.
+- Every proposal is copied off the machine after each round.
+
+| # | Claude's prediction | Odds |
+| --- | --- | --- |
+| 1 | Criterion 1, diversity beats copies, holds | 95% |
+| 2 | Criterion 2, even the strongest would lose by leaving, holds | 60% |
+| 3 | Criterion 3, the lead grows, holds | 50% |
+| 4 | The mixed team does best with half what-ifs, not none or all | 65% |
+| 5 | The mixed team learns more in rounds 11 to 20 than the leaver's best option | 50% |
+
+Pete's prediction stands as recorded in stage J.

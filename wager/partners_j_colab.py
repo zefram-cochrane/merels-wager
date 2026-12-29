@@ -2,11 +2,13 @@
 
     python -m wager.partners_j_colab --rehearse     # 8 separate formulas, 6 rounds; scores not used
     python -m wager.partners_j_colab                # the run
+    python -m wager.partners_j_colab --rerun        # 512 new formulas, sharing teams only
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import multiprocessing as mp
 import os
@@ -17,11 +19,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-from .partners_j import FORMULAS, MODELS, REHEARSAL_SEED, ROUNDS, SEED, SPARES, curves_of, fit, play, score
+from .partners_j import FORMULAS, MODELS, REHEARSAL_SEED, ROUNDS, SEED, SPARES, arms, curves_of, fit, play, score
 
 CHAT = {"qwen": {"enable_thinking": False}, "smol": {"enable_thinking": False}}
 SAMPLING = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 200}
 PORT = 8100
+RERUN_SEED = 20261231
 
 
 def post(url, body, timeout=600):
@@ -83,6 +86,7 @@ def asker(ports, samples):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rehearse", action="store_true")
+    ap.add_argument("--rerun", action="store_true")
     ap.add_argument("--take", type=int, default=0, help="which set of rehearsal formulas")
     ap.add_argument("--formulas", type=int, default=FORMULAS)
     ap.add_argument("--models", default=",".join(MODELS))
@@ -91,7 +95,10 @@ def main():
     a = ap.parse_args()
     repos = {n: {**MODELS, **SPARES}[n] for n in a.models.split(",")}
     seed, formulas, rounds = (REHEARSAL_SEED + a.take, 8, 6) if a.rehearse else (SEED, a.formulas, ROUNDS)
-    stem = f"{a.out}/stage_j" + ("_rehearsal" if a.rehearse else "")
+    if a.rerun:
+        seed, formulas = RERUN_SEED, 512
+    only = [x for x in arms(list(repos)) if x.share] if a.rerun else None
+    stem = f"{a.out}/stage_j" + ("_rerun" if a.rerun else "") + ("_rehearsal" if a.rehearse else "")
     ports, samples, began = serve(repos, a.share), {}, time.time()
 
     def after(rnd, teams, usable):
@@ -99,13 +106,16 @@ def main():
                  "seconds": time.time() - began, "usable": {m: u / max(n, 1) for m, (u, n) in usable.items()},
                  "curves": {n: c.round(5).tolist() for n, c in curves_of(teams).items()}, "samples": samples}
         json.dump(saved, open(stem + ".json", "w"))
-        rows = [[t.arm.name, t.problem, r[0], r[1], r[2], float(f"{r[3]:.4g}"), float(f"{r[4]:.4g}")] for t in teams for r in t.record]
-        json.dump(rows, open(stem + "_proposals.json", "w"))
+        # this round's proposals in a file of their own, so each can be copied off as it lands
+        rows = [[t.arm.name, t.problem, r[0], r[1], r[2], float(f"{r[3]:.4g}"), float(f"{r[4]:.4g}")] for t in teams for r in t.record if r[0] == rnd]
+        with gzip.open(f"{stem}_proposals_{rnd:02d}.json.gz.part", "wt") as f:
+            json.dump(rows, f)
+        os.replace(f"{stem}_proposals_{rnd:02d}.json.gz.part", f"{stem}_proposals_{rnd:02d}.json.gz")
         print(f"   {time.time() - began:.0f} s   usable " + "  ".join(f"{m} {u:.0%}" for m, u in saved["usable"].items()), flush=True)
 
     with mp.get_context("spawn").Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
         play(asker(ports, samples), list(repos), seed, formulas, rounds,
-             mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), log=lambda s: print(s, flush=True), after=after, blind=a.rehearse)
+             mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), log=lambda s: print(s, flush=True), after=after, blind=a.rehearse, only=only)
     if a.rehearse:
         print("rehearsal done; its scores are not used")
         return

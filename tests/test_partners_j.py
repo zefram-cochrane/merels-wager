@@ -114,3 +114,11 @@ def test_overlap_counts_structures_not_spelling():
 def test_straight_constants_are_found():
     assert straight("c0+c1*x-c2*sin(c3*y)/3") == {"c0", "c1", "c2"}
     assert len(straight("c0*(c1*x+c2*y)")) == 2 and straight("c0*x/c1") == {"c0"} and straight("c0*x+c0") == set()
+
+
+def test_scoring_works_without_the_loners():
+    rng = np.random.default_rng(0)
+    c = {a.name: rng.normal(1 + a.name.startswith("mixed"), .1, (64, 20)) for a in arms(M) if a.share}
+    got = score(c, M)
+    assert len(c) == 15 and len(got["criteria"]) == 3 and 5 not in got["predictions"]
+    assert got["criteria"]["2 the strongest loses by leaving"]["verdict"] == "holds"
