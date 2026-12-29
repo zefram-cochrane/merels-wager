@@ -20,7 +20,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 from .partners_j import FORMULAS, MODELS, REHEARSAL_SEED, ROUNDS, SEED, SPARES, curves_of, fit, play, score
 
 CHAT = {"qwen": {"enable_thinking": False}, "smol": {"enable_thinking": False}}
-SAMPLING = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 160}
+SAMPLING = {"temperature": 0.8, "top_p": 0.95, "max_tokens": 200}
 PORT = 8100
 
 

@@ -31,9 +31,9 @@ SEATS, ROUNDS, FORMULAS, SHOWN, CAP = 4, 20, 64, 5, 6.0
 SEED = 20261230
 REHEARSAL_SEED = 777
 FUNCS = {"sin": np.sin, "cos": np.cos, "exp": np.exp, "log": np.log, "sqrt": np.sqrt, "tanh": np.tanh, "abs": np.abs}
-CONSTANTS = 16
+CONSTANTS = 8     # at most this many in one formula; any of the names c0 to c19 will do
 TERMS = 2
-NAMES = {"x", "y", "z", "pi"} | {f"c{i}" for i in range(CONSTANTS)}
+NAMES = {"x", "y", "z", "pi"} | {f"c{i}" for i in range(20)}
 
 
 # ---------------------------------------------------------------- hidden formulas
@@ -84,8 +84,8 @@ class Unusable(ValueError):
 
 
 def compile_formula(text):
-    """Turn text into a function, allowing only arithmetic, the named functions and c0 to c15."""
-    if len(text) > 240:
+    """Turn text into a function, allowing only arithmetic, the named functions and up to CONSTANTS constants."""
+    if len(text) > 400:
         raise Unusable("too long")
     try:
         tree = ast.parse(text.strip().replace("^", "**"), mode="eval")
@@ -116,6 +116,8 @@ def compile_formula(text):
         raise Unusable("something other than a formula")
 
     body = build(tree.body)
+    if sum(u[0] == "c" for u in used) > CONSTANTS:
+        raise Unusable("too many constants")
     constants = sorted((u for u in used if u[0] == "c"), key=lambda u: int(u[1:]))
 
     def value(points, c):
@@ -145,38 +147,71 @@ def read_reply(text):
     return None
 
 
+def straight(text):
+    """Constants the formula is a straight line in, taken together: these can be solved for exactly."""
+    tree = ast.parse(text, mode="eval")
+    names = [n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and re.fullmatch(r"c\d+", n.id)]
+
+    def walk(n):
+        if isinstance(n, ast.Name) and names.count(n.id) == 1:
+            return {n.id}
+        if isinstance(n, ast.UnaryOp):
+            return walk(n.operand)
+        if isinstance(n, ast.BinOp):
+            if isinstance(n.op, (ast.Add, ast.Sub)):
+                return walk(n.left) | walk(n.right)
+            if isinstance(n.op, ast.Mult):
+                return max(walk(n.left), walk(n.right), key=len)
+            if isinstance(n.op, ast.Div):
+                return walk(n.left)
+        return set()
+    return walk(tree.body)
+
+
 def fit(job):
     """Fit the constants. Returns (error on the fitting points, error on the unseen points)."""
     text, problem = job
     value, constants, _ = compile_formula(text)
-    var, var_t = problem.fit_y.var(), problem.test_y.var()
+    line = straight(text)
+    li = [i for i, c in enumerate(constants) if c in line]
+    ni = [i for i, c in enumerate(constants) if c not in line]
+    var, var_t, huge = problem.fit_y.var(), problem.test_y.var(), 1e6
+    clean = lambda v: np.clip(np.nan_to_num(np.real(v), nan=huge, posinf=huge, neginf=-huge), -huge, huge)
 
-    def residual(c):
-        r = np.broadcast_to(value(problem.fit_x, c), 64) - problem.fit_y
-        return np.clip(np.nan_to_num(np.real(r), nan=1e6, posinf=1e6, neginf=-1e6), -1e6, 1e6)
+    def solve(bent):
+        """The best straight-line constants for given values of the others, and what is left over."""
+        c = np.zeros((len(li) + 1, len(constants)))
+        c[:, ni] = bent
+        c[np.arange(1, len(li) + 1), li] = 1.0
+        out = np.broadcast_to(value(problem.fit_x, [k[:, None] for k in c.T]), (len(li) + 1, 64))
+        if li:
+            base, slopes = clean(out[0]), clean(out[1:] - out[0]).T
+            size = np.maximum(np.linalg.norm(slopes, axis=0), 1e-12)
+            best = np.linalg.lstsq(slopes / size, problem.fit_y - base, rcond=1e-10)[0] / size
+            c[0, li] = best
+            return c[0], clean(np.broadcast_to(value(problem.fit_x, c[0]), 64) - problem.fit_y)
+        return c[0], clean(out[0] - problem.fit_y)
 
     rng = np.random.default_rng(zlib.crc32(text.encode()))
-    starts = [np.ones(len(constants))] + [rng.normal(0, 1.5, len(constants)) for _ in range(3)]
-    best = (np.inf, np.zeros(0))
-    for start in starts if constants else [np.zeros(0)]:
-        c = start
-        if constants:
-            with warnings.catch_warnings():
-                warnings.simplefilter("ignore")
-                try:
-                    c = least_squares(residual, start, method="lm" if len(start) <= 64 else "trf", max_nfev=40 * (len(start) + 1)).x
-                except (ValueError, np.linalg.LinAlgError):
-                    continue
-        err = float(np.mean(residual(c) ** 2) / var)
-        if err < best[0]:
-            best = (err, c)
+    starts = [np.ones(len(ni))] + [rng.normal(0, 1.5, len(ni)) for _ in range(5)] if ni else [np.zeros(0)]
+    err, best = np.inf, None
+    for bent in starts:
+        try:
+            if ni:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    bent = least_squares(lambda b: solve(b)[1], bent, method="lm", max_nfev=20 * (len(ni) + 1)).x
+            c, left = solve(bent)
+        except (ValueError, np.linalg.LinAlgError):
+            continue
+        if np.mean(left ** 2) / var < err:
+            err, best = float(np.mean(left ** 2) / var), c
         if err < 1e-12:
             break
-    if not np.isfinite(best[0]):
+    if best is None:
         return None
-    out = np.broadcast_to(value(problem.test_x, best[1]), 200)
-    unseen = float(np.mean((np.clip(np.nan_to_num(np.real(out), nan=1e6, posinf=1e6, neginf=-1e6), -1e6, 1e6) - problem.test_y) ** 2) / var_t)
-    return best[0], unseen
+    unseen = clean(np.broadcast_to(value(problem.test_x, best), 200)) - problem.test_y
+    return err, float(np.mean(unseen ** 2) / var_t)
 
 
 def digits(unseen):
@@ -276,8 +311,9 @@ def is_whatif(arm, seat, rnd):
 def prompt(problem, record, whatif):
     rows = "\n".join(" ".join(f"{v:.2f}" for v in (*p, t)) for p, t in zip(problem.fit_x[:12], problem.fit_y[:12]))
     text = ("Find a formula for w in terms of x, y and z.\n\nSome of the data (x y z w):\n" + rows +
-            "\n\nYou may use + - * / **, sin, cos, exp, log, sqrt, tanh, abs, and constants c0 to c15. "
-            "A program fits the constants to the data, so write c0, c1 and so on, not numbers.\n")
+            "\n\nYou may use + - * / **, sin, cos, exp, log, sqrt, tanh, abs, and at most 8 constants, c0 to c7. "
+            "A program fits the constants to the data, so write c0, c1 and so on, not numbers. "
+            "The true formula is short, two terms added together, so keep yours short.\n")
     if record:
         text += "\nBest formulas so far, with the share of the variation each leaves unexplained:\n"
         text += "\n".join(f"{100 * min(r[3], 9.99):.3g}%: {r[2]}" for r in record) + "\n"

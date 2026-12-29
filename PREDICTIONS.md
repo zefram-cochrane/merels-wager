@@ -781,3 +781,9 @@ all in the setup:
 The changes apply to every team alike. That rehearsal printed four-round scores for each team, and
 Claude saw them. They were small and scattered, and no prediction or criterion was changed. From now
 on a rehearsal prints only the average over all teams, and each one uses new formulas.
+
+The second rehearsal (8 new formulas, 6 rounds, averages only) showed learning, from 0.86 to 1.12 digits,
+but agents kept piling on terms. That made 43% of Phi's replies unusable and the fitting too slow. Every
+agent is now told that the true formula is two terms added together, and a formula may use at most
+8 constants. The program solves exactly for the constants a formula is linear in, which finds slightly
+better fits than before.

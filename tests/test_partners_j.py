@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from wager.partners_j import (Arm, Problem, Team, Unusable, arms, compile_formula, curves_of, digits, fit, is_whatif,
-                              make_problem, overlap, play, prompt, read_reply, score, shape, verdict)
+                              make_problem, overlap, play, prompt, read_reply, score, shape, straight, verdict)
 
 M = ["a", "b", "c", "d"]
 
@@ -27,7 +27,7 @@ def test_constants_are_fitted():
     assert unseen < 1e-12
 
 
-@pytest.mark.parametrize("bad", ["__import__('os')", "x.real", "x if y else z", "open(x)", "lambda: x", "x[0]", "q+x", "c16*x", "", "x" * 300])
+@pytest.mark.parametrize("bad", ["__import__('os')", "x.real", "x if y else z", "open(x)", "lambda: x", "x[0]", "q+x", "c20*x", "+".join(f"c{i}*x" for i in range(9)), "", "x" * 500])
 def test_only_formulas_are_read(bad):
     with pytest.raises(Unusable):
         compile_formula(bad)
@@ -71,7 +71,7 @@ def fake(ideas):
         for p, s in zip(prompts, seeds):
             best = [l.split("%: ")[1] for l in p.splitlines() if "%: " in l][:1]
             i = 0 if not best else best[0].count("c")
-            out.append((best[0] + "+" if best and i < 8 else "") + ideas[model].replace("C", f"c{i if i < 8 else 0}"))
+            out.append((best[0] + "+" if best and i < 7 else "") + ideas[model].replace("C", f"c{i if i < 7 else 0}"))
         return out
     return ask
 
@@ -109,3 +109,8 @@ def test_overlap_counts_structures_not_spelling():
     rows = [["m", 0, 1, 0, "c0*x"], ["m", 0, 1, 1, "x*c1"], ["m", 0, 1, 2, "c0*y"], ["m", 0, 2, 0, "c0*x"], ["m", 0, 2, 1, "c0*z"]]
     got = overlap(rows)["m"]
     assert got["same round"][0] == 1 / 4 and got["tried before"][0] == 1 / 5
+
+
+def test_straight_constants_are_found():
+    assert straight("c0+c1*x-c2*sin(c3*y)/3") == {"c0", "c1", "c2"}
+    assert len(straight("c0*(c1*x+c2*y)")) == 2 and straight("c0*x/c1") == {"c0"} and straight("c0*x+c0") == set()
