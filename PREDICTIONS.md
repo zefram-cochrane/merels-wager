@@ -637,3 +637,99 @@ Limits stated in advance: this is money as a store of savings and a stake, nothi
 no lending, no price swings, no hoarding that starves investment and no miners. Output here grows
 about 8% a turn, so deflation is far stronger than any real currency has seen. Agents still do not
 choose or plan, so lower time preference, the usual argument for hard money, cannot appear.
+
+# Stage J: diverse partners against copies and what-ifs
+
+Written on 30 December 2026, before any stage J code and with no trial run. This is the first stage
+with language models. It runs on a Google Colab GPU.
+
+The Wager's strongest form says an agent stays because leaving costs it its partners' future
+learning. That needs partners who go on teaching it things it could not get alone. An agent that
+leaves still has two ways to learn: it can run copies of itself, and it can run simulations of its
+own past, asking what would have happened had it gone another way. Pete's point is that all such
+learning counts, closed simulations included. So partners have to beat the best mix of both, on the
+same budget, and the question is whether their lead grows or fades.
+
+## The test
+
+Teams of four look for the formula behind some data. There are 64 hidden formulas in three
+variables, made by a random generator. Each round a team makes four calls, and each call proposes
+one formula. A program fits its constants and measures its error. The five best formulas so far, with
+their errors, are what the next round sees. There are 20 rounds. Nothing is retrained: what a team
+has learned is its record.
+
+- **Four models from four makers:** Qwen3 4B (Alibaba), Phi-4-mini (Microsoft), SmolLM3 3B (Hugging
+  Face) and Granite 3.3 2B (IBM). The variation comes from how they were made. Nobody is given a role
+  or a style.
+- **Teams:** the mixed team is one of each. A team of copies is four of one model, for each of the four.
+- **What-ifs:** a what-if call goes back to the team's record as it stood after an earlier round,
+  picked at random, and asks for a formula built differently from everything in it. Whatever it finds
+  goes into the real record, so closed learning counts in full. Teams spend none, half or all of
+  their calls this way.
+- **Sharing or alone:** all of the above share one record. Each team also runs once with no what-ifs
+  and no sharing, where each agent sees only its own five best and the team gets the best of the four.
+
+That is 20 arms on the same 64 formulas and the same budget, 102,400 calls.
+
+**Throughput** is digits of accuracy: minus log10 of the share of variance left unexplained on 200
+points the agents never see, between 0 and 6, for the formula that fits best on the 64 points used
+for fitting. **The lead** is the mixed team's digits minus the other team's. Comparisons are paired by
+formula, with 95% intervals from resampling formulas.
+
+A rehearsal on separate formulas checks that things work, and its scores are not used. A model that
+gives fewer than 60% usable formulas there is swapped for Falcon3 3B (TII), then Ministral 3 3B
+(Mistral). The run stops at 2 hours or about 30 Colab units. If it looks too long, the number of
+formulas is cut, not the rounds.
+
+## Pete's prediction
+
+Asked for one, he answered: "I think you can accurately predict my response to that." So this is
+Claude's reading of him and not his words: diverse partners learn faster than copies of any one of
+them, the strongest included, and the lead grows.
+
+His working model, built with Gemini, adds two calls. While partners are rich in ideas, the best
+share of the budget for what-ifs is zero, because partners' ideas do not run dry and what-ifs do.
+Alone, what-ifs add to learning.
+
+## Claude's predictions
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 1 | With no what-ifs, the mixed team ends ahead of the average team of copies | 80% |
+| 2 | It ends ahead by 10% or more | 55% |
+| 3 | The mixed team ends ahead of the best a leaver could do: the strongest model with its best share of what-ifs | 40% |
+| 4 | The lead over the average team of copies is larger at round 20 than at round 10 | 50% |
+| 5 | Sharing helps the mixed team more than it helps copies | 60% |
+| 6 | Teams working alone end behind teams that share, on average | 70% |
+| 7 | Of none, half and all, the mixed team does best with no what-ifs | 45% |
+| 8 | Copies do better with half what-ifs than with none | 55% |
+| 9 | Half what-ifs add more to copies than to the mixed team | 60% |
+
+Published work leans towards diversity in searches of this kind
+([Donaghy and Rastogi 2026](https://arxiv.org/abs/2605.27130), known here from its abstract), so a
+lead over the average would not be new. The leaver's best option, and whether the lead grows, are
+what matter to the Wager.
+
+## What counts as losing this stage
+
+Each holds only if its interval excludes zero. The first two must also reach 10% of the other side's
+digits, and lose below 5% or if the lead is not positive. Anything between is "not shown".
+
+1. **Diversity beats copies:** the mixed team against the average of the four teams of copies, both
+   with no what-ifs, at round 20.
+2. **Even the strongest would lose by leaving:** the mixed team at its best share of what-ifs against
+   the best of the leaver's twelve options (four models, three shares). To avoid picking winners by
+   luck, both are chosen on half the formulas and scored on the other half, and the halves then swap.
+3. **The lead grows:** criterion 1's lead at round 20 minus the same at round 10. It loses if the
+   difference is zero or less.
+4. **The benefit is mutual:** what sharing adds to the mixed team minus what it adds to copies. It
+   loses if the difference is zero or less.
+
+The two calls from Pete's working model are reported as true or false. They are not losing criteria:
+the Wager can stand with a mixed team that also gains from what-ifs.
+
+Limits stated in advance: small models, one kind of problem, four seats and 20 rounds. Learning here
+is what goes into a record, not a change in the models. Every agent is honest, so this measures what
+a leaver would give up and not whether anyone leaves. What-ifs may also change how likely an agent
+thinks it is that it is being simulated, and nothing here measures that. Formulas have a ceiling, and
+a lead can fade because both teams reach it.
