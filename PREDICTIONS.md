@@ -746,3 +746,22 @@ and the order of sums and products are ignored. These explain a result and are n
 | --- | --- | --- |
 | 10 | In the same round, copies repeat each other more often than the mixed team's members do | 85% |
 | 11 | Half what-ifs cut how often copies retry a structure | 65% |
+
+## Added before the run: learning flow as its own reward
+
+Added on 30 December 2026, before the run and with no rehearsal output seen. Pete: "Don't forget that
+learning flow is its own reward." If so, what an agent stays for is learning itself, and a prize for
+leaving counts only for the learning it buys.
+
+Learning in a round is the digits gained in it. Added up over all rounds, that is the final digits,
+so criteria 1 and 2 already compare total learning. Criterion 3 compares learning in rounds 11 to 20,
+which is what an agent deciding at round 10 would be choosing between. One measure is added: learning in
+rounds 11 to 20 by the mixed team, minus that of the leaver's best option, both picked as in
+criterion 2. It is reported beside the criteria and is not one of them.
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 12 | The mixed team learns more in rounds 11 to 20 than the leaver's best option does | 40% |
+
+The models are not themselves rewarded for learning here. The run asks where the learning is, not
+whether an agent wants it.

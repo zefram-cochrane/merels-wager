@@ -345,9 +345,11 @@ def boot(values, seed=1, draws=10000):
     return [float(values.mean()), float(lo), float(hi)]
 
 
-def leaver(curves, models, half_seed=2):
-    """Criterion 2: both sides pick their best option on half the formulas and are scored on the other half."""
+def leaver(curves, models, half_seed=2, late=False):
+    """Criterion 2: both sides pick their best option on half the formulas and are scored on the other half.
+    With `late`, options are still picked on final digits but scored on digits gained in the second half of the rounds."""
     last = {n: c[:, -1] for n, c in curves.items()}
+    gain = {n: c[:, -1] - c[:, c.shape[1] // 2 - 1] for n, c in curves.items()} if late else last
     n = len(next(iter(last.values())))
     order = np.random.default_rng(half_seed).permutation(n)
     halves = [order[: n // 2], order[n // 2:]]
@@ -356,7 +358,7 @@ def leaver(curves, models, half_seed=2):
     diff, other, picks = np.zeros(n), np.zeros(n), []
     for choose, score in (halves, halves[::-1]):
         a, b = (max(options, key=lambda o: last[o][choose].mean()) for options in (mixed, solo))
-        diff[score], other[score] = last[a][score] - last[b][score], last[b][score]
+        diff[score], other[score] = gain[a][score] - gain[b][score], gain[b][score]
         picks.append([a, b])
     return diff, other, picks
 
@@ -401,11 +403,14 @@ def score(curves, models):
     alone = np.mean([curves[f"{t}|0|alone"][:, -1] for t in ("mixed", *models)], 0)
     shared = np.mean([curves[f"{t}|0|share"][:, -1] for t in ("mixed", *models)], 0)
     out["sharing beats alone"] = boot(shared - alone)
+    late = leaver(curves, models, late=True)
+    out["late learning against the leaver"] = {"difference": boot(late[0]), "leaver": float(late[1].mean())}
     means = {w: out["whatifs"]["mixed by share"][w][0] for w in (0, 2, 4)}
     out["predictions"] = {
         1: c1[0] > 0, 2: c1[0] >= 0.10 * base, 3: c2[0] > 0, 4: c3[0] > 0, 5: c4[0] > 0,
         6: out["sharing beats alone"][0] > 0, 7: max(means, key=means.get) == 0,
-        8: out["whatifs"]["half adds to copies"][0] > 0, 9: out["whatifs"]["half adds more to copies"][0] > 0}
+        8: out["whatifs"]["half adds to copies"][0] > 0, 9: out["whatifs"]["half adds more to copies"][0] > 0,
+        12: out["late learning against the leaver"]["difference"][0] > 0}
     out["lead by round"] = [boot(lead[:, r], draws=2000) for r in range(lead.shape[1])]
     return out
 
