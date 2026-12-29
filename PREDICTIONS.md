@@ -873,3 +873,17 @@ the average on the same side in every repeat. Anything between holding and losin
 
 Limits stated in advance: small models, one kind of problem, three lessons and few repeats. All hidden formulas come from one
 generator, so part of the learning is getting to know that generator, and scores have a ceiling. Every agent is honest.
+
+## Added before the code: pooled or private lessons
+
+Added on 30 December 2026, before any stage K code, at Gemini's suggestion. A second mixed team, "private", shares its record like
+the first, but each model is retrained only on its own finds: the 128 that cut the team's error the most among its own proposals.
+Set beside the first mixed team, it separates sharing finds from sharing lessons. It has no twin. It is reported beside the
+criteria and is not one of them. If the price is too high, it is the first thing to be dropped.
+
+A twin starts from the same models as its team, so exam 0 and the first hunt are run once and used for both.
+
+| # | Claude's prediction | Odds |
+| --- | --- | --- |
+| 6 | At exam 3 the private team has more variety than the pooled one | 70% |
+| 7 | At exam 3 the private team has the higher score | 45% |
