@@ -34,6 +34,7 @@ class League:
         self.k = int(round(share * orgs))
         self.newcomers, self.black_kind, self.orgs = newcomers, black_kind, orgs
         self.rng = np.random.default_rng([seed, 99])
+        self.newcomers_paid_in = False
 
     def score(self, thr):
         """One number per org over the round just played: what the league ranks on."""
@@ -79,6 +80,9 @@ class League:
             s["trust_pub"][new] = 1.0
             s["cashing"][new] = False
             s["good_turns"][new] = 0
+            if "savings" in s:                          # stage I: newcomers bring nothing,
+                org = s["savings"].mean(axis=1, keepdims=True) * np.ones(shape)
+                s["savings"][new] = org[new] if self.newcomers_paid_in else 0.0     # or a buy-in
             r, i = np.nonzero(new)
             s["trust_priv"][r, :, i] = 1.0
             s["trust_priv"][r, i, :] = 1.0
@@ -94,7 +98,7 @@ def play(share=0.10, round_=20, by="learning flow", carry=True, newcomers=0.10, 
     return out["pink_share"].reshape(leagues, ORGS, turns).mean(axis=1)      # [league, turn]
 
 
-def measure(kw):
+def measure(kw, play=play):
     t0 = time.time()
     share = play(**kw)
     final = share[:, -YEAR:].mean(axis=1)

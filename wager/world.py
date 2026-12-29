@@ -166,7 +166,7 @@ ALL_ON = Conditions()
 
 
 def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
-             drift: bool = False, turns: int | None = None, on_turn=None) -> dict:
+             drift: bool = False, turns: int | None = None, on_turn=None, purse=None) -> dict:
     """Run R independent games.
 
     black0: array [R, N]. Bool: True where the agent starts as an OPEN black hat.
@@ -174,6 +174,8 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
     drift:  if True, agents may copy the hat of a better-paid agent.
     on_turn: if set, called as on_turn(t, state) after each turn, where state holds the
             arrays that carry over. It may change them in place (stage H's leagues do).
+    purse:  if set, agents compare savings and not recent pay when they copy. It is called as
+            purse(reward, caught, total_output) each turn and returns savings (stage I).
     Returns per-turn and per-agent records as numpy arrays.
     """
     w = world
@@ -470,6 +472,8 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             if len(recent) > w.imitation_window:
                 recent.pop(0)
             avg = np.mean(recent, axis=0)
+            if purse is not None:
+                avg = purse(reward, report_caught | claim_caught, total)
             peer = (np.arange(N) + r_peer) % N
             other = rows
             if w.imitation_scope == "across":
@@ -490,7 +494,7 @@ def simulate(world: World, cond: Conditions, black0: np.ndarray, seed: int,
             good_turns = np.where(changed, 0, good_turns)
 
         if on_turn is not None:
-            on_turn(t, {"kind": kind, "skill": skill, "debt": debt, "last_output": last_output,
+            on_turn(t, {**({} if purse is None else {"savings": purse.savings}), "kind": kind, "skill": skill, "debt": debt, "last_output": last_output,
                         "trust_pub": trust_pub, "trust_priv": trust_priv, "p_exp": p_exp,
                         "cashing": cashing, "good_turns": good_turns, "recent": recent,
                         "throughput": history_thr})
