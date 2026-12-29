@@ -325,13 +325,22 @@ def prompt(problem, record, whatif):
     return text + " Reply with the formula only, on one line, with no explanation."
 
 
-def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False):
-    """Run every arm on every formula in step. Returns the teams, with everything they proposed."""
+def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False, saved=()):
+    """Run every arm on every formula in step. Returns the teams, with everything they proposed.
+    `saved` holds the proposals of rounds already finished, as the runner writes them, to pick up a run that was cut off."""
     problems = [make_problem(seed, i) for i in range(formulas)]
     teams = [Team(a, i) for a in (only or arms(models)) for i in range(formulas)]
     usable = {m: [0, 0] for m in models}
     cache = {}
-    for rnd in range(1, rounds + 1):
+    where = {(t.arm.name, t.problem): t for t in teams}
+    for name, problem, rnd, seat, text, err, unseen in saved:
+        where[name, problem].record.append((rnd, seat, text, err, unseen))
+    done = max((r[2] for r in saved), default=0)
+    for rnd in range(1, done + 1):
+        for team in teams:
+            top = team.best(rnd + 1)
+            team.curve.append(digits(top[0][4]) if top else 0.0)
+    for rnd in range(done + 1, rounds + 1):
         calls = {m: [] for m in models}
         for k, team in enumerate(teams):
             for seat, model in enumerate(team.arm.team):

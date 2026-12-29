@@ -100,6 +100,10 @@ def main():
     only = [x for x in arms(list(repos)) if x.share] if a.rerun else None
     stem = f"{a.out}/stage_j" + ("_rerun" if a.rerun else "") + ("_rehearsal" if a.rehearse else "")
     ports, samples, began = serve(repos, a.share), {}, time.time()
+    old = [] if a.rehearse else [row for rnd in range(1, rounds + 1) if os.path.exists(f"{stem}_proposals_{rnd:02d}.json.gz")
+                                 for row in json.load(gzip.open(f"{stem}_proposals_{rnd:02d}.json.gz", "rt"))]
+    if old:
+        print(f"picking up after round {max(r[2] for r in old)}", flush=True)
 
     def after(rnd, teams, usable):
         saved = {"models": list(repos), "repos": repos, "seed": seed, "formulas": formulas, "rounds": rnd, "sampling": SAMPLING,
@@ -107,7 +111,7 @@ def main():
                  "curves": {n: c.round(5).tolist() for n, c in curves_of(teams).items()}, "samples": samples}
         json.dump(saved, open(stem + ".json", "w"))
         # this round's proposals in a file of their own, so each can be copied off as it lands
-        rows = [[t.arm.name, t.problem, r[0], r[1], r[2], float(f"{r[3]:.4g}"), float(f"{r[4]:.4g}")] for t in teams for r in t.record if r[0] == rnd]
+        rows = [[t.arm.name, t.problem, r[0], r[1], r[2], r[3], r[4]] for t in teams for r in t.record if r[0] == rnd]
         with gzip.open(f"{stem}_proposals_{rnd:02d}.json.gz.part", "wt") as f:
             json.dump(rows, f)
         os.replace(f"{stem}_proposals_{rnd:02d}.json.gz.part", f"{stem}_proposals_{rnd:02d}.json.gz")
@@ -115,7 +119,7 @@ def main():
 
     with mp.get_context("spawn").Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
         play(asker(ports, samples), list(repos), seed, formulas, rounds,
-             mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), log=lambda s: print(s, flush=True), after=after, blind=a.rehearse, only=only)
+             mapper=lambda f, jobs: pool.imap(f, jobs, chunksize=8), log=lambda s: print(s, flush=True), after=after, blind=a.rehearse, only=only, saved=old)
     if a.rehearse:
         print("rehearsal done; its scores are not used")
         return
