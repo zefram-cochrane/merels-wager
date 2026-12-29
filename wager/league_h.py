@@ -1,6 +1,7 @@
 """Stage H: orgs that compete. Rules and predictions are in PREDICTIONS.md, "Stage H".
 
     python -m wager.league_h
+    python -m wager.league_h --followup     # controls added after seeing the results
 """
 from __future__ import annotations
 
@@ -58,15 +59,17 @@ class League:
                             h[self.lost] = h[self.won]
                     elif name != "throughput":
                         a[self.lost] = a[self.won]
-            if not self.carry:                          # everyone starts a fresh game
-                s["skill"][:] = 1.0
+            if self.carry is not True:                  # everyone starts a fresh game
+                if self.carry != "skill":               # unless its skill comes along
+                    s["skill"][:] = 1.0
+                    s["p_exp"][:] = self.w.p_experiment
+                if self.carry != "record":              # or its record does
+                    s["trust_pub"][:] = 1.0
+                    s["trust_priv"][:] = 1.0
+                    s["cashing"][:] = False
+                    s["good_turns"][:] = 0
                 s["debt"][:] = self.w.debt0
                 s["last_output"][:] = 0.0
-                s["trust_pub"][:] = 1.0
-                s["trust_priv"][:] = 1.0
-                s["p_exp"][:] = self.w.p_experiment
-                s["cashing"][:] = False
-                s["good_turns"][:] = 0
                 s["recent"].clear()
         if self.newcomers:
             shape = s["kind"].shape
@@ -170,6 +173,31 @@ def sweep_jobs(cell, draws=100):
                     for where, (f, r) in cells.items() for i, p in enumerate(params)}
 
 
+def followup():
+    """Added after seeing the stage H results, so exploratory: controls and causes."""
+    cells = {"headline": dict(share=0.10, round_=20), "weakest": dict(share=0.20, round_=5),
+             "no competition": dict(share=0.0, round_=20)}
+    debt_counts = replace(World(), treaty_counts=True)
+    jobs = {}
+    for where, k in cells.items():
+        for start, black in (("6/12", 6), ("8/12", 4)):
+            for carry in (False, "skill", "record"):
+                jobs[f"run again, carries {carry or 'nothing'} | {where} | start {start}"] = {**k, "carry": carry, "black": black}
+            jobs[f"open | {where} | start {start}"] = {**k, "black": black}
+            jobs[f"patient | {where} | start {start}"] = {**k, "black": black, "black_kind": PATIENT}
+            jobs[f"free-rider | {where} | start {start}"] = {**k, "black": black, "black_kind": FREERIDER}
+            jobs[f"free-rider, audited debt share | {where} | start {start}"] = {
+                **k, "black": black, "black_kind": FREERIDER, "world": debt_counts}
+            jobs[f"open, audited debt share | {where} | start {start}"] = {**k, "black": black, "world": debt_counts}
+    with Pool() as pool:
+        res = dict(pool.imap_unordered(named, jobs.items(), chunksize=1))
+    res = {k: res[k] for k in jobs}
+    for name, m in res.items():
+        print(f"{name:66s} {m['honest']:.3f} [{m['ci'][0]:.3f}, {m['ci'][1]:.3f}] 80% at {m['turn_80']} "
+              f"leagues over 80%: {m['leagues_80']:.2f}")
+    json.dump(res, open("results/stage_h_followup.json", "w"), indent=1)
+
+
 def main():
     with Pool() as pool:
         def run(jobs):
@@ -214,4 +242,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    followup() if "--followup" in sys.argv else main()
