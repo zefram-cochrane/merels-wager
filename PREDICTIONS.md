@@ -808,3 +808,68 @@ only 27% of the time if the effect it saw were real. On 512 it would pass 92% of
 | 5 | The mixed team learns more in rounds 11 to 20 than the leaver's best option | 50% |
 
 Pete's prediction stands as recorded in stage J.
+
+# Stage K: partners that improve themselves
+
+Written on 30 December 2026, before any stage K code. In stage J a team's record grew but its models never
+changed. Here they do. Each team retrains its models on its own best finds, and the improved models make
+the next finds. Pete asked for this as recursive self-improvement (RSI). It is a mild form: the models learn from their
+own work, but cannot change their code or how they are trained, and the number of generations is fixed.
+
+It bears on the Wager in two ways. If learning flow is its own reward, what matters is whether learning keeps growing, and with
+whom. And partners who all learn from the same finds may come to think alike, so that sharing uses up
+the variety that made it worth staying.
+
+## The test
+
+- **Teams:** stage J's mixed team and four teams of copies. Everyone spends half their calls on what-ifs, the best share for the
+  mixed team in stage J, and shares one record.
+- **A generation** has three steps. *Exam:* 48 formulas, 6 rounds. The same 48 come back every generation and are never trained on.
+  *Hunt:* 64 new formulas, 8 rounds, the same for every team. *Lesson:* the team's models are retrained on 128 of its
+  own proposals from the hunt, each with the prompt that led to it.
+- **Which 128:** the ones that cut the team's error the most when they were made. In the mixed team all four models get
+  the same 128, whoever found them. A team of copies has one model to retrain. Every model gets the same number of
+  examples and the same training.
+- **Twins:** every team has a twin that starts from the same models and gets 128 of its own usable proposals picked at random.
+  Only what a team gains beyond its twin counts as learning from success.
+- **Three lessons, so four exams,** numbered 0 to 3. Each lesson builds on the last.
+- **Three repeats,** each with its own exam, hunts and random choices, so 144 exam formulas in all.
+- **Score:** stage J's digits of accuracy, at the end of each exam.
+
+If a rehearsal prices this above what is left of the 120 units set for this and the stage J rerun, repeats are cut to
+two. Below two it is not run.
+
+## Pete's prediction
+
+He has not been asked for one on this test. From what he has said, that mutual benefit accelerates learning flow in a
+virtuous cycle, Claude reads him as expecting partners to improve faster and the gains to grow. That is a reading and not
+his words.
+
+## Claude's predictions
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 1 | Learning from success works: teams gain more than their twins | 75% |
+| 2 | Partners improve faster than copies | 40% |
+| 3 | After three lessons the mixed team is ahead of the best team of copies | 45% |
+| 4 | The mixed team keeps at least half of its lead in variety | 45% |
+| 5 | The mixed team's gains grow from lesson to lesson | 15% |
+
+## What counts
+
+Intervals are 95%, from resampling exam formulas within each repeat. "Holds" needs the interval clear of the mark and
+the average on the same side in every repeat. Anything between holding and losing is "not shown".
+
+0. **No answer:** if the five teams' average gain from exam 0 to exam 3 is not above their twins' with an interval clear of zero, the
+   retraining did not teach success, and criteria 1 and 4 count neither way.
+1. **Partners improve faster:** the mixed team's gain from exam 0 to 3, minus the average gain of the teams of copies. Holds
+   above zero. Loses at zero or less.
+2. **Even the best copies fall behind:** the mixed team at exam 3 against the best of the four teams of copies, chosen on half the formulas and
+   scored on the other half. Holds at 10% or more of the copies' digits. Loses below 5%.
+3. **Variety survives sharing:** variety is how often two calls in the same round of an exam give different structures. The mixed
+   team's lead in variety over copies at exam 3, less half of that lead at exam 0. Holds above zero. Loses at zero or less.
+4. **Learning flow accelerates:** the mixed team's gain from the last lesson minus its gain from the first. Holds above zero. Loses
+   at zero or less.
+
+Limits stated in advance: small models, one kind of problem, three lessons and few repeats. All hidden formulas come from one
+generator, so part of the learning is getting to know that generator, and scores have a ceiling. Every agent is honest.
