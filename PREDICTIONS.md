@@ -477,3 +477,87 @@ trust us. The trial showed two things:
 
 Nothing else was changed. The trial also already shows prediction 1 failing for no
 communication (about 32% strict, not under 10%): that stands as a miss.
+
+# Stage H: orgs that compete
+
+Written on 30 December 2026, before any stage H code and with no trial run. (Stage G, on
+variety of worlds, is drafted but not committed or run.) Stage 0 ran each org alone. Honest
+orgs out-learned mixed ones there, yet inside an org black hats spread until most orgs that
+started half honest had collapsed. So stage 0 never tested the Wager's larger claim: that
+honest groups displace dishonest ones. This stage does.
+
+## The test
+
+Stage 0's world, agents, rewards and copying are used unchanged, all four conditions on.
+Twenty orgs of twelve form a league and play for 240 turns. At the end of each round the
+slowest learners among the orgs are replaced by copies of the fastest. A copy takes over
+everything: its parent's people, skill, debt and trust.
+
+| Dial | Settings (headline first) |
+| --- | --- |
+| Share of orgs replaced each round | 10%; also 0, 5, 20, 30, 50% |
+| Turns in a round | 20 (stage 0's game length); also 5, 10, 40 |
+| Ranked by | learning flow (fitted growth of throughput over the round); also throughput, and at random |
+| What a copy carries | everything ("market"); or only its mix of agents, with every org starting a fresh game each round ("run again") |
+| Newcomers | 10% of seats a year of 20 turns, half of them black hats; also 0, 30% |
+| Start | exactly half honest in every org; also 2/3, 5/6, 11/12 |
+| Black hats | open; also patient (behaves until trusted, then cashes in) and free-rider |
+
+"Run again" is the simulation half of the Wager: agents that did well are simulated again.
+"Market" is the learning half: what an org learned compounds. Random replacement is the
+control: any gain that it shows too is not competition's doing.
+
+Newcomers matter. Without them, one org that happened to become all honest could never fall
+again and would win by default.
+
+The headline measure is the honest share of the league, averaged over the last 20 turns, over
+200 leagues. An honest share of 50% or more, lower end of the 95% interval, counts as holding,
+as in stage 0. Eighty per cent or more counts as outcompeting; newcomers keep 100% out of reach.
+
+## Pete's prediction
+
+In his words, 30 December 2026: "mutual benefit accelerates learning flow in a virtuous cycle
+that rapidly outcompetes paperclippers across the Bostromverse". Scored here as: at the
+headline setting the honest share reaches 80%, and does so within 120 turns. That scoring is
+Claude's reading and Pete has not reviewed it.
+
+## Claude's predictions
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 1 | With no replacement, leagues that start half honest end under 10% honest | 90% |
+| 2 | At the headline setting the honest share ends below 50% | 75% |
+| 3 | Some setting of share and round length, ranked by learning flow, ends at 50% or more | 70% |
+| 4 | Random replacement never does, at any setting | 90% |
+| 5 | Leagues that start 5/6 honest end at 50% or more at the headline setting | 65% |
+| 6 | Ranking by throughput does at least as well as ranking by learning flow in most cells | 60% |
+| 7 | "Market" does at least as well as "run again" in most cells | 60% |
+| 8 | With testing switched off, no setting holds from half honest | 60% |
+| 9 | Patient black hats leave a lower honest share than open ones at the weakest setting that holds | 75% |
+
+## What counts as losing this stage
+
+1. **The strong Wager** loses if, at the headline setting, the honest share ends below 50% in
+   more than half of 100 draws of stage 0's parameter ranges.
+2. **"Rapidly outcompetes"** loses if the headline setting does not reach 80% within 120 turns
+   at stage 0's default parameters.
+3. **Competition** loses as the mechanism if no setting ranked by learning flow holds from half
+   honest, or if random replacement comes within 10 points wherever one does.
+4. **The Wager's conditions** are each tested at the weakest setting that holds (fewest orgs
+   replaced a turn; the longer round if tied). A condition does not matter there if the league
+   still holds with it switched off.
+
+If the headline fails and some other setting holds, the result is reported as the strength of
+competition that the Wager needs, and not as a win.
+
+## Checks before anyone reads a result
+
+1. With no replacement and no newcomers, orgs that start half honest are at stage 0's published
+   1.45% honest at turn 60, from the same seed and runs.
+2. Stage 0's published gap and premium come back unchanged from the edited engine.
+3. In a league that is all honest, with no newcomers, the honest share stays at 100%.
+4. A copied org equals its parent in kinds, skill, debt and trust.
+
+Limits stated in advance: replacement is imposed by rule, so this measures how strong
+selection must be and not whether the world supplies it; the agents are rule-based and never
+choose; learning compounds without limit; there are no humans in it.
