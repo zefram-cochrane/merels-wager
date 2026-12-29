@@ -15,7 +15,7 @@
   "smol": 0.96,
   "granite": 0.84
  },
- "note": "Per-formula digits at rounds 10 and 20 to three decimals, checksummed against the run; mean curves for ten arms. The raw proposals and full curves were on the Colab machine when this was written. Raw stage_j.json sha256 8c4b47f67809616d09f3a0db660ce3b299386e865de786ac31f77a716f27f195.",
+ "note": "Per-formula digits at rounds 10 and 20 to three decimals, checksummed against the run; mean curves for ten arms. The raw proposals and full curves were lost when the Colab machine closed. Raw stage_j.json sha256 8c4b47f67809616d09f3a0db660ce3b299386e865de786ac31f77a716f27f195.",
  "score": {
   "arms": {
    "mixed|0|share": [

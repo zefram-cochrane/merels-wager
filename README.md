@@ -292,8 +292,20 @@ more in 75%. The verdict stands as registered, and a run with more formulas is n
 Averages here also lean on a few formulas solved outright. With each score capped at 2 digits, criteria 1 and 3
 still hold and criterion 2 is still lost.
 
+**Looked at afterwards, from the saved scores (exploratory):**
+
+- The mixed team beat the average team of copies at every share of what-ifs: by 0.23 digits with none, 0.32 with half and
+  0.15 with all, each interval clear of zero. With half, it was ahead of all twelve of the leaver's options, and clear of zero against nine.
+- No model was strongest throughout. With half what-ifs, each model's copies did best on 12 to 21 of the 64 formulas. The mixed
+  team's 0.96 matched the 0.97 from picking the best of the four teams of copies on each formula with hindsight, which costs four times the calls.
+- The late climb of the mixed team with half what-ifs is mostly two formulas solved outright. They make up 0.18 of its 0.25 gain
+  after round 10, so it is not evidence that learning speeds up.
+- The run was too small for criterion 2. If the real effect is what was seen here, 64 formulas would pass it 27% of the time,
+  256 about 70% and 512 about 92%.
+
 **Limits:** small models, one kind of problem, and a shared record rather than models that change.
 Every agent was honest, so this measures what a leaver gives up and not whether anyone leaves. Three
 rehearsals led to fixes before the run, listed in `PREDICTIONS.md`. The run took 33 minutes on one A100
-from commit `ae8288d`. `results/stage_j.json` holds each formula's digits at rounds 10 and 20, not the raw proposals.
+from commit `ae8288d`. `results/stage_j.json` holds each formula's digits at rounds 10 and 20. The raw proposals were lost
+when the Colab machine closed.
 
