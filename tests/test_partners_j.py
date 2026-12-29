@@ -122,3 +122,14 @@ def test_scoring_works_without_the_loners():
     got = score(c, M)
     assert len(c) == 15 and len(got["criteria"]) == 3 and 5 not in got["predictions"]
     assert got["criteria"]["2 the strongest loses by leaving"]["verdict"] == "holds"
+
+
+def test_a_run_cut_off_picks_up_where_it_was():
+    ideas = {"a": "C*x*y", "b": "C*sin(x)", "c": "C*z**2", "d": "C*x"}
+    kw = dict(seed=5, formulas=2, log=lambda s: None)
+    whole, _ = play(fake(ideas), M, rounds=4, **kw)
+    part, _ = play(fake(ideas), M, rounds=2, **kw)
+    saved = [[t.arm.name, t.problem, *r] for t in part for r in t.record]
+    rest, _ = play(fake(ideas), M, rounds=4, saved=saved, **kw)
+    assert [t.curve for t in rest] == [t.curve for t in whole]
+    assert [sorted(t.record) for t in rest] == [sorted(t.record) for t in whole]
