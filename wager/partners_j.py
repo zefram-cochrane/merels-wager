@@ -464,4 +464,8 @@ def curves_of(teams):
 if __name__ == "__main__":
     path = sys.argv[1] if len(sys.argv) > 1 else "results/stage_j.json"
     saved = json.load(open(path))
-    print(json.dumps(score({n: np.array(c) for n, c in saved["curves"].items()}, saved["models"]), indent=1))
+    if "digits" in saved:    # the committed copy: digits at rounds 10 and 20
+        curves = {n: np.array([d["round 10"], d["round 20"]]).T for n, d in saved["digits"].items()}
+    else:                    # the runner's own output: every round
+        curves = {n: np.array(c) for n, c in saved["curves"].items()}
+    print(json.dumps(score(curves, list(saved["models"])), indent=1))

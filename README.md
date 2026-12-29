@@ -5,7 +5,7 @@ through organizational design, not control alone: when everyone is paid on one s
 outcome and work is visible, honest agents prosper and deceptive ones do not.
 
 This repository tests that claim with rule-based agents, as a cheap first tier before
-any language-model agents are run. From stage A on, each stage's predictions and losing
+any language-model agents are run. Stage J is the first stage with them. From stage A on, each stage's predictions and losing
 criteria were committed to `PREDICTIONS.md` before that stage's code. Stage 0's code,
 criteria and results arrived in one commit, so the history can't show their order. Every parameter is a guess and is swept; nothing was tuned to change a verdict.
 
@@ -27,11 +27,12 @@ criteria and results arrived in one commit, so the history can't show their orde
 | F | Flip-pair tests: does a structure's effort follow a one-number change that flips the right move, and not a decoy? | `wager/flip_pairs.py` (probe hook in `wager/realism.py`) | `python -m wager.flip_pairs` | `results/stage_f.json` |
 | H | Do honest orgs displace dishonest ones when orgs compete? (Stage G is drafted, not run.) | `wager/league_h.py` | `python -m wager.league_h`, then with `--followup` | `results/stage_h.json`, `results/stage_h_followup.json` |
 | I | Does a deflationary currency help honest agents, as savings or as a stake? | `wager/money_i.py` | `python -m wager.money_i`, then with `--followup` | `results/stage_i.json`, `results/stage_i_followup.json` |
+| J | Do four different language models out-learn copies of one, even copies that also run what-ifs? | `wager/partners_j.py` | `python -m wager.partners_j_colab` on a GPU; `python -m wager.partners_j` prints the scores | `results/stage_j.json` |
 
 ## Run it
 
     pip install -r requirements.txt
-    python -m pytest -q tests            # 86 tests, about 40 seconds
+    python -m pytest -q tests            # 109 tests, about 40 seconds
 
 Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
 full stage E league took about 29 minutes, and its honest-agent run about 5.
@@ -56,6 +57,7 @@ full stage E league took about 29 minutes, and its honest-agent run about 5.
 - `wager/realism.py`, `wager/league_e.py`: the corrected rules engine and its leagues (stage E).
 - `wager/league_h.py`: a league of stage 0's orgs, where the slowest learners are replaced by copies of the fastest (stage H).
 - `wager/money_i.py`: stage H's league with savings, three currencies and a stake (stage I).
+- `wager/partners_j.py`, `wager/partners_j_colab.py`: teams of language models looking for hidden formulas, and the GPU runner (stage J).
 - `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
 
 ## What this tier cannot show
@@ -253,3 +255,45 @@ Read the stake's result with care. Stage 0's rules re-execute every report every
 black hats go on lying whatever it costs them. An agent that shaded its reports to stay inside the
 test's tolerance, or that chose when to lie, is not modelled. Nor can these agents plan ahead, so
 the usual argument for hard money, that it makes people more patient, cannot show up here.
+
+## Stage J: diverse partners against copies and what-ifs
+
+The first stage with language models. An agent that leaves can still learn from copies of itself and
+from what-ifs: simulations that go back to its own past and try another way. Do diverse partners
+teach it more? Four small open models from four makers looked for 64 hidden formulas, over 20 rounds
+with four calls a round. The score is digits of accuracy on points they never saw.
+
+![Learning curves and final accuracy by team](results/stage_j.png)
+
+| Criterion | Result | Verdict |
+| --- | --- | --- |
+| 1. The mixed team beats the average team of copies | 0.73 against 0.50 digits, a lead of 0.23 (95% interval 0.09 to 0.44), or 47% | **Holds** |
+| 2. Even the strongest would lose by leaving | a lead of 0.04 (-0.03 to 0.11), or 4.95%, against a line of 5% | **Lost** |
+| 3. The lead grows from round 10 to round 20 | by 0.055 (0.0005 to 0.121) | **Holds**, barely |
+| 4. Sharing helps the mixed team more than copies | by 0.03 (-0.15 to 0.26) | **Not shown** |
+
+- **What-ifs work.** Copies gained 0.14 digits (0.08 to 0.21) from spending half their calls on
+  what-ifs, and 0.18 (0.11 to 0.26) from all of them. That took the best copies to 0.80, level with a mixed
+  team that ran none (0.73). So an agent that leaves is not cut off from learning.
+- **The highest score was partners and what-ifs together:** 0.96 digits, with half the calls on what-ifs.
+  Over none, the mixed team's gain from half was 0.24 (-0.06 to 0.56), so it is not firm. The working
+  model's call that partners make what-ifs worthless was false. Its call that what-ifs help a lone agent was true.
+- **Why partners helped:** with no what-ifs, two copies gave the same idea in the same round 48% of the
+  time, against 10% in the mixed team. What-ifs cut that to 18% for copies.
+- **Late learning:** in rounds 11 to 20 the mixed team did not learn more than the leaver's best option
+  (-0.03, from -0.10 to 0.02).
+
+Of Claude's 12 predictions, 9 came true. The misses: that no what-ifs would suit the mixed team best, that
+what-ifs would add more to copies than to the mixed team, and that the mixed team would learn more late.
+
+**How firm is criterion 2?** Not very. It scores one random split of the formulas, and lost by a hair. Over 300
+other splits, checked afterwards, the mixed side was ahead in 92%, by 22% on average, and by 10% or
+more in 75%. The verdict stands as registered, and a run with more formulas is needed to settle it.
+Averages here also lean on a few formulas solved outright. With each score capped at 2 digits, criteria 1 and 3
+still hold and criterion 2 is still lost.
+
+**Limits:** small models, one kind of problem, and a shared record rather than models that change.
+Every agent was honest, so this measures what a leaver gives up and not whether anyone leaves. Three
+rehearsals led to fixes before the run, listed in `PREDICTIONS.md`. The run took 33 minutes on one A100
+from commit `ae8288d`. `results/stage_j.json` holds each formula's digits at rounds 10 and 20, not the raw proposals.
+
