@@ -25,11 +25,12 @@ criteria and results arrived in one commit, so the history can't show their orde
 | D | A way back from a shut-out | `wager/blackhats.py` | `python -m wager.blackhats --wayback` | `results/blackhats_wayback.json` |
 | E | All of the above with the rules corrected after review | `wager/realism.py`, `wager/league_e.py` | `python -m wager.league_e --honest` and `python -m wager.league_e` | `results/stage_e_honest.json`, `results/stage_e.json` |
 | F | Flip-pair tests: does a structure's effort follow a one-number change that flips the right move, and not a decoy? | `wager/flip_pairs.py` (probe hook in `wager/realism.py`) | `python -m wager.flip_pairs` | `results/stage_f.json` |
+| H | Do honest orgs displace dishonest ones when orgs compete? (Stage G is drafted, not run.) | `wager/league_h.py` | `python -m wager.league_h`, then with `--followup` | `results/stage_h.json`, `results/stage_h_followup.json` |
 
 ## Run it
 
     pip install -r requirements.txt
-    python -m pytest -q tests            # 75 tests, about 35 seconds
+    python -m pytest -q tests            # 81 tests, about 35 seconds
 
 Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
 full stage E league took about 29 minutes, and its honest-agent run about 5.
@@ -52,6 +53,7 @@ full stage E league took about 29 minutes, and its honest-agent run about 5.
   command hierarchy, SAFe as published, Open Space and the Haudenosaunee council) and their comparison.
 - `wager/blackhats.py`: leagues of orgs with black hats, reward models, testing and a way back (stages B to D).
 - `wager/realism.py`, `wager/league_e.py`: the corrected rules engine and its leagues (stage E).
+- `wager/league_h.py`: a league of stage 0's orgs, where the slowest learners are replaced by copies of the fastest (stage H).
 - `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
 
 ## What this tier cannot show
@@ -68,7 +70,7 @@ By its own criteria, stage 0 gave no evidence for the Wager. With all four condi
 all-honest orgs out-learned orgs with four black hats in twelve by 18%, and a lone defector
 earned 8% less than its honest twin. But orgs that started half honest ended 1.5% honest on
 average, and 94% went entirely black. Stage 0 runs each org alone, so it does not test
-whether honest orgs displace dishonest ones.
+whether honest orgs displace dishonest ones. Stage H does.
 
 ## Stage 0: choices made after the first run
 
@@ -161,3 +163,48 @@ loses least at defaults (70%) but SAFe is level with it across the sweep.
 one. Criterion 1 held at k = 1 but was lost at k = 3, where a native rival was ahead of Camelot
 in 96% of draws. Criterion 3 went the same way: with black hats, a rival was ahead in 42% of
 draws at k = 1 and 88% at k = 3. Criterion 2 is lost at both and criterion 4 holds at both.
+
+## Stage H: orgs that compete
+
+Twenty of stage 0's orgs form a league for 240 turns. Each round the slowest learners are
+replaced by copies of the fastest, and newcomers, half of them black hats, take 10% of seats
+a year. Rules, predictions and losing criteria were committed before the code. The headline
+setting, fixed in advance, replaces 10% of orgs every 20 turns.
+
+Honest share at the end (200 leagues):
+
+| Orgs start | No competition | Headline | 20% replaced every 5 turns |
+|---|---|---|---|
+| Half honest | 8% | 29% | 71% |
+| Two-thirds honest | 20% | 89% | 93% |
+
+- **Leagues tip one way or the other.** From half honest at the headline setting, 28% of leagues
+  end over 80% honest and 72% end under 20%.
+- **Criterion 1, the strong Wager: not lost, narrowly.** The honest share ends below half in 46%
+  of 100 parameter draws at the headline setting, against a limit of 50%.
+- **Criterion 2, "rapidly outcompetes": lost.** From half honest the headline setting never
+  reaches 80%, and nor does any other setting in the main grid.
+- **Criterion 3, competition as the mechanism: not lost.** Three settings hold from half honest,
+  all with 5-turn rounds and at least 20% replaced. Replacing orgs at random ends at 7-8%
+  whatever the setting.
+- **Criterion 4, the conditions: testing, shared reward and long-term identity each matter.** At
+  the weakest setting that holds, switching one off drops the honest share from 71% to 6%, 29%
+  and 7%. Spreading the audits and the pool does not matter there (85% without it).
+- **"Run again" fails.** When every org starts a fresh game each round, no setting ends above 8%.
+- **Free-riders win.** They tell no lies, so nothing catches them: 4% honest at the headline
+  setting and 11% at 20% every 5 turns.
+
+Seven of Claude's nine predictions came true. Ranking by throughput did no better than ranking by
+learning flow in most cells (6), and patient black hats left more honest agents, not fewer (9).
+
+Follow-up runs, added after seeing these results and so exploratory:
+
+- **What an agent has learned must come with it.** From two-thirds honest at the headline
+  setting, "run again" ends 4% honest if nothing carries over, 6% if only trust records do, and
+  82% if skill does.
+- **Auditing each agent's share of the debt stops the free-riders, given competition.** From half
+  honest it lifts the honest share from 4% to 78% at the headline setting, but only to 15% with
+  no competition.
+- **Patient black hats mostly beat themselves.** With no competition the honest share is already
+  77%, because they are shut out each time they cash in. These ones cash in as soon as they are
+  trusted. One that waits until nobody has anything left to teach it is not modelled.
