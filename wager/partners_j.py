@@ -183,6 +183,55 @@ def digits(unseen):
     return float(min(CAP, max(0.0, -math.log10(max(unseen, 1e-12)))))
 
 
+def shape(text):
+    """A formula's structure: constants and numbers alike, and the order of sums and products ignored."""
+    def walk(n):
+        if isinstance(n, ast.Expression):
+            return walk(n.body)
+        if isinstance(n, ast.Constant) or (isinstance(n, ast.Name) and re.fullmatch(r"c\d+", n.id)):
+            return "C"
+        if isinstance(n, ast.Name):
+            return n.id
+        if isinstance(n, ast.UnaryOp):
+            return walk(n.operand)
+        if isinstance(n, ast.Call):
+            return f"{n.func.id}({walk(n.args[0])})"
+        kind = {ast.Add: "+", ast.Sub: "+", ast.Mult: "*", ast.Div: "/", ast.Pow: "^"}[type(n.op)]
+        if kind in "+*":
+            def parts(m):
+                same = isinstance(m, ast.BinOp) and {ast.Add: "+", ast.Sub: "+", ast.Mult: "*"}.get(type(m.op)) == kind
+                return parts(m.left) + parts(m.right) if same else [walk(m)]
+            return "(" + kind.join(sorted(parts(n))) + ")"
+        if kind == "^" and isinstance(n.right, ast.Constant):
+            return f"({walk(n.left)}^{n.right.value:g})"
+        return f"({walk(n.left)}{kind}{walk(n.right)})"
+    return walk(ast.parse(text, mode="eval"))
+
+
+def overlap(rows):
+    """From saved proposals (arm, problem, round, seat, text, ...): for each arm, the share of same-round pairs with
+    one structure, and the share of proposals whose structure the team had already tried in an earlier round."""
+    shapes, teams = {}, {}
+    for arm, problem, rnd, _, text, *_ in rows:
+        if text not in shapes:
+            shapes[text] = shape(text)
+        teams.setdefault(arm, {}).setdefault(problem, {}).setdefault(rnd, []).append(shapes[text])
+    out = {}
+    for arm, problems in teams.items():
+        pairs, repeats = {}, {}
+        for problem, rounds in problems.items():
+            seen, same, total, old, n = set(), 0, 0, 0, 0
+            for rnd in sorted(rounds):
+                now = rounds[rnd]
+                same += sum(a == b for i, a in enumerate(now) for b in now[:i])
+                total += len(now) * (len(now) - 1) // 2
+                old, n = old + sum(s in seen for s in now), n + len(now)
+                seen.update(now)
+            pairs[problem], repeats[problem] = same / max(total, 1), old / max(n, 1)
+        out[arm] = {"same round": pairs, "tried before": repeats}
+    return out
+
+
 # ---------------------------------------------------------------- teams
 
 @dataclass(frozen=True)

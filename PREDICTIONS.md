@@ -733,3 +733,16 @@ is what goes into a record, not a change in the models. Every agent is honest, s
 a leaver would give up and not whether anyone leaves. What-ifs may also change how likely an agent
 thinks it is that it is being simulated, and nothing here measures that. Formulas have a ceiling, and
 a lead can fade because both teams reach it.
+
+## Added before any run: repeated ideas
+
+Added on 30 December 2026 after the stage J code (`709567a`) and before any model had been called,
+at Gemini's suggestion. Four copies share one set of habits, so they may keep proposing the same
+thing. Two measures, taken from every proposal: how often two calls in the same round give the same
+structure, and how often a proposal repeats a structure the team had already tried. Constants, signs
+and the order of sums and products are ignored. These explain a result and are not losing criteria.
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 10 | In the same round, copies repeat each other more often than the mixed team's members do | 85% |
+| 11 | Half what-ifs cut how often copies retry a structure | 65% |

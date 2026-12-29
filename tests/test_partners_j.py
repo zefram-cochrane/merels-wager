@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from wager.partners_j import (Arm, Problem, Team, Unusable, arms, compile_formula, curves_of, digits, fit, is_whatif,
-                              make_problem, play, prompt, read_reply, score, verdict)
+                              make_problem, overlap, play, prompt, read_reply, score, shape, verdict)
 
 M = ["a", "b", "c", "d"]
 
@@ -98,3 +98,11 @@ def test_verdicts_follow_the_rules():
     assert verdict([.3, .1, .5], 2) == "holds" and verdict([.15, .1, .2], 2) == "not shown"
     assert verdict([.05, .01, .1], 2) == "lost" and verdict([.3, -.1, .7], 2) == "not shown"
     assert verdict([-.1, -.2, 0]) == "lost" and verdict([.1, -.1, .3]) == "not shown"
+
+
+def test_overlap_counts_structures_not_spelling():
+    assert shape("c0*x+c1*sin(c2*y)") == shape("sin(c0*y)*c3-c1*x") != shape("c0*x+c1*cos(c2*y)")
+    assert shape("x**2") != shape("x**3") and shape("x/y") != shape("y/x")
+    rows = [["m", 0, 1, 0, "c0*x"], ["m", 0, 1, 1, "x*c1"], ["m", 0, 1, 2, "c0*y"], ["m", 0, 2, 0, "c0*x"], ["m", 0, 2, 1, "c0*z"]]
+    got = overlap(rows)["m"]
+    assert got["same round"][0] == 1 / 4 and got["tried before"][0] == 1 / 5
