@@ -83,7 +83,7 @@ def test_batches_join_into_the_same_formulas_as_one_run(tmp_path):
     from wager.partners_j import curves_of
     ask = lambda model, prompts, seeds: [["c0*x+c1*y", "c0*sin(c1*z)", "c0*x*y"][s % 3] for s in seeds]
     texts, only = {o: o for o in L.FINGERPRINTS}, L.arms(M)[:3]
-    go = lambda first, n: curves_of(play(ask, M, seed=L.SEED, formulas=n, rounds=2, only=only, log=lambda s: None, openings=texts, first=first))
+    go = lambda first, n: curves_of(play(ask, M, seed=L.SEED, formulas=n, rounds=2, only=only, log=lambda s: None, openings=texts, first=first)[0])
     whole = go(0, 4)
     for k in (0, 1):
         json.dump({"rounds": L.ROUNDS, "fingerprints": L.FINGERPRINTS, "seed": L.SEED, "first": 2 * k, "models": M,
