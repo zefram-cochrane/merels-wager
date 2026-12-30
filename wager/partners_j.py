@@ -274,11 +274,12 @@ class Arm:
     team: tuple            # one model name per seat
     whatifs: int = 0       # how many of the four calls are what-ifs
     share: bool = True
+    opening: str = ""      # stage L: the name of a text every call starts with
 
     @property
     def name(self):
         who = "mixed" if len(set(self.team)) > 1 else self.team[0]
-        return f"{who}|{self.whatifs}|{'share' if self.share else 'alone'}"
+        return f"{who}|{self.whatifs}|{'share' if self.share else 'alone'}" + (f"|{self.opening}" if self.opening else "")
 
 
 def arms(models):
@@ -325,7 +326,12 @@ def prompt(problem, record, whatif):
     return text + " Reply with the formula only, on one line, with no explanation."
 
 
-def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False, saved=()):
+def opened(opening, task):
+    """Stage L: the same frame around every opening text, and nothing at all without one."""
+    return f"Read this before you start.\n\n{opening.strip()}\n\nNow the task.\n\n{task}" if opening else task
+
+
+def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False, saved=(), openings=None):
     """Run every arm on every formula in step. Returns the teams, with everything they proposed.
     `saved` holds the proposals of rounds already finished, as the runner writes them, to pick up a run that was cut off."""
     problems = [make_problem(seed, i) for i in range(formulas)]
@@ -350,7 +356,7 @@ def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, l
                 whatif = is_whatif(team.arm, seat, rnd)
                 before = int(rng.integers(1, rnd + 1)) if whatif else rnd
                 record = team.best(before, None if team.arm.share else seat)
-                calls[model].append((k, seat, prompt(problems[team.problem], record, whatif), int(rng.integers(2**31))))
+                calls[model].append((k, seat, opened(openings[team.arm.opening] if team.arm.opening else None, prompt(problems[team.problem], record, whatif)), int(rng.integers(2**31))))
         with ThreadPoolExecutor(len(models)) as pool:   # the models answer side by side
             jobs = {m: pool.submit(ask, m, [c[2] for c in cs], [c[3] for c in cs]) for m, cs in calls.items() if cs}
             replies = {m: j.result() for m, j in jobs.items()}

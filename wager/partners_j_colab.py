@@ -33,7 +33,7 @@ def post(url, body, timeout=600):
         return json.load(r)
 
 
-def serve(models, share):
+def serve(models, share, length=4096):
     """Start one server per model, each after the one before is ready, so their memory counts don't collide."""
     ports = {}
     for i, (name, repo) in enumerate(models.items()):
@@ -47,7 +47,7 @@ def serve(models, share):
             pass
         out = open(f"/content/serve_{name}.log", "w")
         proc = subprocess.Popen(["vllm", "serve", repo, "--port", str(port), "--gpu-memory-utilization", str(share),
-                                 "--max-model-len", "4096", "--served-model-name", name, "--host", "127.0.0.1"],
+                                 "--max-model-len", str(length), "--served-model-name", name, "--host", "127.0.0.1"],
                                 stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
         began = time.time()
         while True:

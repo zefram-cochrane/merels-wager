@@ -916,3 +916,55 @@ Added on 30 December 2026. The rehearsal used separate, smaller hunts and exams,
 0.60 and 0.59 digits, on 8 formulas, too few to read). It led to fixes in memory use and in loading models, none in the rules. Each lesson
 is 48 steps on 128 examples, seen three times. Three repeats are priced to fit under the cap, at about 85 minutes each. If the
 measured cost shows they will not, the third is dropped on cost alone, before its results are looked at.
+
+# Stage L: does starting with The Agile Way help a team learn?
+
+Written on 30 December 2026, before any stage L run. The idea is Pete Merel's: open every agent's prompt with The Agile Way, his
+refactoring of the Tao Te Ching.
+
+**Who has a stake:** Pete wrote the text and may license it, so he has an interest in the result. The rules below are fixed
+before anything runs, and the result is published whichever way it goes.
+
+**What is public:** the text is unfinished and private. Only its fingerprint is published, so nobody else can rerun the arms that use
+it without a copy from him. The test copy is 66 chapters and 4,527 words, with three "XXX" work markers removed. Its sha256 is
+`a7ef1fb10afa0c8c8a0f03b9223fe91111538c8b74a45717b60a3debd634aeb1`. No prompt or raw reply is saved.
+
+## The test
+
+Stage J's game and models: teams of four propose formulas, share one record, and a program fits and scores them. 256 new formulas,
+10 rounds, no what-ifs. The mixed team and the four teams of copies each play with every opening:
+
+- **nothing**
+- **agile:** The Agile Way, whole
+- **plain:** 93 words of ordinary prose saying share, experiment and let go, written by Claude (`wager/openings/plain.txt`)
+- **unrelated:** the opening of the whale chapter of *Moby-Dick*, cut to 4,527 words (`wager/openings/unrelated.txt`)
+
+If Pete supplies a copy of his openly licensed 1990 version, it joins as a fifth opening, reported and not judged. It would be
+added here, with its fingerprint, before the run.
+
+## What counts
+
+Digits of accuracy after 10 rounds, paired by formula, with 95% intervals. For 1 to 3 the mixed team with the agile opening is set
+against the mixed team with another. Each holds if the lead is 10% or more with an interval clear of zero, and loses below 5%.
+Anything between is "not shown".
+
+1. **Its content helps:** agile against unrelated.
+2. **It is worth having:** agile against nothing.
+3. **It beats plain words:** agile against plain.
+4. **It helps partners more than copies:** the mixed team's lead of agile over unrelated, less the copies' average lead. Holds if the
+   interval is above zero. Loses at zero or less.
+
+## Claude's predictions
+
+| # | Prediction | Odds |
+| --- | --- | --- |
+| 1 | Criterion 1 holds | 25% |
+| 2 | Criterion 2 holds | 15% |
+| 3 | Criterion 3 holds | 15% |
+| 4 | Criterion 4 holds | 15% |
+| 5 | The unrelated text lowers the mixed team's score against nothing | 65% |
+| 6 | The plain opening raises the mixed team's score against nothing | 50% |
+
+Limits stated in advance: these models are small, and a long poem may be more than they can use. The game asks for formulas and every
+agent in it is honest, so it cannot show whether the text makes agents more cooperative when cheating pays. That needs its own test.
+Nor does it show what the text does for larger models.
