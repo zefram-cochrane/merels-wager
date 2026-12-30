@@ -975,8 +975,13 @@ Reported and not judged: agile against lines and against gnl, every opening agai
 
 ## The price
 
-The cap is 50 Colab units for the whole of stage L. A rehearsal on other formulas, which prints no scores, sets the price. If the full run would not fit, these go in order: gnl, then lines, then
+The cap is 50 Colab units for the whole of stage L. A rehearsal on other formulas, which prints no scores by arm, sets the price. If the full run would not fit, these go in order: gnl, then lines, then
 formulas down to 384.
+
+**Changed on 31 December 2026, after two rehearsals and before the run.** The long texts make every call slow, and the rehearsals put the whole design at some 66 units. Even with every
+cut above it would pass the cap. Instead of cutting, the run is split into batches of 64 formulas, each with every judged arm, and gnl and lines are left for later. The batches that fit under the cap run now.
+Nobody sees a score by arm until the run is over. Pete then decides, on cost alone, whether to pay for the rest, up to 512 formulas and the two reported openings. If he does not, the same rules are applied to the
+formulas that were run, and the write-up says how many. The rehearsals showed only the average over every team and the share of usable replies.
 
 ## Predictions
 

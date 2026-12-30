@@ -331,11 +331,11 @@ def opened(opening, task):
     return f"Read this before you start.\n\n{opening.strip()}\n\nNow the task.\n\n{task}" if opening else task
 
 
-def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False, saved=(), openings=None):
+def play(ask, models, seed=SEED, formulas=FORMULAS, rounds=ROUNDS, mapper=map, log=print, only=None, after=None, blind=False, saved=(), openings=None, first=0):
     """Run every arm on every formula in step. Returns the teams, with everything they proposed.
     `saved` holds the proposals of rounds already finished, as the runner writes them, to pick up a run that was cut off."""
-    problems = [make_problem(seed, i) for i in range(formulas)]
-    teams = [Team(a, i) for a in (only or arms(models)) for i in range(formulas)]
+    problems = {i: make_problem(seed, i) for i in range(first, first + formulas)}
+    teams = [Team(a, i) for a in (only or arms(models)) for i in problems]
     usable = {m: [0, 0] for m in models}
     cache = {}
     where = {(t.arm.name, t.problem): t for t in teams}

@@ -76,3 +76,17 @@ def test_the_agile_way_has_to_beat_both_rivals():
     assert made_up(agile=0.5, words=0.5)["1 its content helps"] == "lost"
     assert made_up(agile=0.5, gemini=0.5)["3 it beats short prompts"] == "lost"
     assert made_up(agile=0.5, lines=0.5)["1 its content helps"] == "holds"      # reported, not judged
+
+
+def test_batches_join_into_the_same_formulas_as_one_run(tmp_path):
+    import json
+    from wager.partners_j import curves_of
+    ask = lambda model, prompts, seeds: [["c0*x+c1*y", "c0*sin(c1*z)", "c0*x*y"][s % 3] for s in seeds]
+    texts, only = {o: o for o in L.FINGERPRINTS}, L.arms(M)[:3]
+    go = lambda first, n: curves_of(play(ask, M, seed=L.SEED, formulas=n, rounds=2, only=only, log=lambda s: None, openings=texts, first=first))
+    whole = go(0, 4)
+    for k in (0, 1):
+        json.dump({"rounds": L.ROUNDS, "fingerprints": L.FINGERPRINTS, "seed": L.SEED, "first": 2 * k, "models": M,
+                   "curves": {n: c.tolist() for n, c in go(2 * k, 2).items()}}, open(tmp_path / f"b{k:02d}.json", "w"))
+    got, models = L.joined(sorted(tmp_path.glob("b*.json")))
+    assert models == M and all(np.allclose(got[n], whole[n]) for n in whole)

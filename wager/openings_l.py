@@ -19,7 +19,7 @@ from .partners_j import SEATS, Arm, boot, verdict
 
 HERE = Path(__file__).parent / "openings"
 SEED, REHEARSAL_SEED, SHUFFLE_SEED = 20270101, 787, 66
-FORMULAS, ROUNDS = 512, 10
+FORMULAS, ROUNDS, BATCH = 512, 10, 64
 FINGERPRINTS = {     # sha256 of each text exactly as used
     "agile": "a7ef1fb10afa0c8c8a0f03b9223fe91111538c8b74a45717b60a3debd634aeb1",
     "unrelated": "f39c1da22a7b91d79f874efd2e9d5c6ea8d0467ad113a822e3fa764540a476cd",
@@ -92,6 +92,25 @@ def score(curves, models):
                          "copies, agile over unrelated": boot(gain(copies))}}
 
 
+def joined(files):
+    """One set of curves from the batches' files, each arm's formulas in order. An arm run in more than one session may be split over folders."""
+    parts = {}
+    for f in files:
+        d = json.load(open(f))
+        if d["rounds"] != ROUNDS or d["fingerprints"] != FINGERPRINTS or d["seed"] != SEED:
+            raise ValueError(f"{f} is unfinished or from other texts or formulas")
+        for n, c in d["curves"].items():
+            if d["first"] in parts.setdefault(n, {}):
+                raise ValueError(f"{f} repeats {n} on formulas already read")
+            parts[n][d["first"]] = c
+    return {n: np.concatenate([np.array(p[k], float) for k in sorted(p)]) for n, p in parts.items()}, d["models"]
+
+
 if __name__ == "__main__":
-    saved = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "results/stage_l.json"))
-    print(json.dumps(score({n: np.array(c) for n, c in saved["curves"].items()}, saved["models"]), indent=1))
+    where = Path(sys.argv[1] if len(sys.argv) > 1 else "results/stage_l.json")
+    if where.is_dir():
+        curves, models = joined(sorted(where.glob("**/b*.json")))
+    else:
+        saved = json.load(open(where))
+        curves, models = {n: np.array(c) for n, c in saved["curves"].items()}, saved["models"]
+    print(json.dumps(score(curves, models), indent=1))
