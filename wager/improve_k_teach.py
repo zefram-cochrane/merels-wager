@@ -12,7 +12,7 @@ import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-EPOCHS, BATCH, SLICE, RATE, RANK = 3, 8, 4, 1e-4, 8
+EPOCHS, BATCH, SLICE, RATE, RANK = 3, 8, 8, 1e-4, 8
 PARTS = {"phi3": ["qkv_proj", "o_proj"]}
 
 
@@ -21,6 +21,7 @@ def main(path):
     tok = AutoTokenizer.from_pretrained(plan["base"])
     model = AutoModelForCausalLM.from_pretrained(plan["base"], dtype=torch.bfloat16).cuda()
     model.config.use_cache = False
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})   # slower, far less memory
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     report = []
     for job in plan["jobs"]:
