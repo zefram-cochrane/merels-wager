@@ -24,7 +24,7 @@ FINGERPRINTS = {     # sha256 of each text exactly as used
     "agile": "a7ef1fb10afa0c8c8a0f03b9223fe91111538c8b74a45717b60a3debd634aeb1",
     "plain": "cbd2b236d33cd715005dc8c8dada70305d4d8b71859f689c369dac899afaec00",
     "unrelated": "f39c1da22a7b91d79f874efd2e9d5c6ea8d0467ad113a822e3fa764540a476cd",
-    # "gnl": added before the run if a copy is supplied
+    "gnl": "8272096fad6befe1b1211f54bc18f282c129e59420c11b1a7d2e8dfc5b370717",
 }
 PRIVATE = {"agile"}
 

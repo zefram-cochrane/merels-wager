@@ -28,10 +28,10 @@ def test_each_team_gets_its_own_opening():
         seen.extend(prompts)
         return ["c0*x"] * len(prompts)
 
-    texts = {"agile": "AAA", "plain": "PPP", "unrelated": "UUU"}
+    texts = {"agile": "AAA", "plain": "PPP", "unrelated": "UUU", "gnl": "GGG"}
     play(ask, M, seed=1, formulas=2, rounds=2, only=L.arms(M, tuple(texts)), log=lambda s: None, openings=texts)
     each = 5 * 2 * 2 * 4
-    assert len(seen) == 4 * each and all(sum(t in p for p in seen) == each for t in texts.values())
+    assert len(seen) == (1 + len(texts)) * each and all(sum(t in p for p in seen) == each for t in texts.values())
 
 
 def test_an_opening_without_its_text_is_an_error():

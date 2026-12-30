@@ -939,8 +939,8 @@ Stage J's game and models: teams of four propose formulas, share one record, and
 - **plain:** 93 words of ordinary prose saying share, experiment and let go, written by Claude (`wager/openings/plain.txt`)
 - **unrelated:** the opening of the whale chapter of *Moby-Dick*, cut to 4,527 words (`wager/openings/unrelated.txt`)
 
-If Pete supplies a copy of his openly licensed 1990 version, it joins as a fifth opening, reported and not judged. It would be
-added here, with its fingerprint, before the run.
+- **gnl:** Pete's earlier version, *The GNL Tao Te Ching* 2.07, which he released under the GNU GPL. It is whole, at 6,034 words
+  (`wager/openings/gnl.txt`). It is reported and not judged, and since it is public, anyone can rerun its arms.
 
 ## What counts
 
