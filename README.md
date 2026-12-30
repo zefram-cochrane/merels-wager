@@ -28,11 +28,12 @@ criteria and results arrived in one commit, so the history can't show their orde
 | H | Do honest orgs displace dishonest ones when orgs compete? (Stage G is drafted, not run.) | `wager/league_h.py` | `python -m wager.league_h`, then with `--followup` | `results/stage_h.json`, `results/stage_h_followup.json` |
 | I | Does a deflationary currency help honest agents, as savings or as a stake? | `wager/money_i.py` | `python -m wager.money_i`, then with `--followup` | `results/stage_i.json`, `results/stage_i_followup.json` |
 | J | Do four different language models out-learn copies of one, even copies that also run what-ifs? | `wager/partners_j.py` | `python -m wager.partners_j_colab` on a GPU; `python -m wager.partners_j` prints the scores | `results/stage_j.json` |
+| J rerun | The same on 512 new formulas | `wager/partners_j_colab.py` | `python -m wager.partners_j_colab --rerun` | `results/stage_j_rerun.json` |
 
 ## Run it
 
     pip install -r requirements.txt
-    python -m pytest -q tests            # 109 tests, about 40 seconds
+    python -m pytest -q tests            # 120 tests, about 40 seconds
 
 Then run any stage with the command in the table. Stage 0 takes about 2 minutes; the
 full stage E league took about 29 minutes, and its honest-agent run about 5.
@@ -324,4 +325,36 @@ Every agent was honest, so this measures what a leaver gives up and not whether 
 rehearsals led to fixes before the run, listed in `PREDICTIONS.md`. The run took 33 minutes on one A100
 from commit `ae8288d`. `results/stage_j.json` holds each formula's digits at rounds 10 and 20. The raw proposals were lost
 when the Colab machine closed.
+
+## Stage J rerun: 512 new formulas
+
+Stage J was too small to settle whether even the strongest model would lose by leaving. This is the same test on 512 new
+formulas, with rules locked first, and its verdicts replace stage J's on criteria 1 to 3.
+
+![Learning curves, and what each model gives up by leaving](results/stage_j_rerun.png)
+
+| Criterion | Result | Verdict |
+| --- | --- | --- |
+| 1. The mixed team beats the average team of copies | 0.65 against 0.42 digits, a lead of 0.23 (95% interval 0.18 to 0.29), or 54% | **Holds** |
+| 2. Even the strongest would lose by leaving | a lead of 0.036 (-0.015 to 0.091), or 5.03%. Holding needs 10% and an interval clear of zero | **Not shown** |
+| 3. The lead grows from round 10 to round 20 | by 0.047 (0.020 to 0.079) | **Holds** |
+
+- **Three of the four models clearly lose by leaving; Phi does not.** Each model alone at its own best share of what-ifs, against the
+  mixed team at its best: SmolLM gives up 0.34 digits (0.27 to 0.42), Granite 0.13 (0.08 to 0.19), Qwen 0.13 (0.08 to 0.18) and Phi 0.04
+  (-0.015 to 0.09).
+- **Eight times the formulas gave the same answer, so criterion 2 was not just bad luck in the split.** Over 300 other splits, the lead averages 5.5% and
+  reaches 10% in 1% of them. Stage J's average over other splits, 22%, did not hold up.
+- **Formula by formula it is close to even.** With half what-ifs each, the mixed team was ahead of Phi copies by more than 0.05 digits on 180
+  formulas, behind on 168 and level on 164. With scores capped at 2 digits, criterion 2 is lost.
+- **Phi copies catch up.** The lead that grows is over the average team of copies with no what-ifs. With half what-ifs each, the lead over Phi
+  copies falls from 0.18 digits in round 1 (0.12 to 0.25) to 0.04 in round 20 (-0.01 to 0.09).
+- **A stage J finding did not repeat.** There the mixed team matched the best team of copies picked for each formula with hindsight. Here it
+  trails, 0.77 against 0.89.
+- **What-ifs help everyone.** Half what-ifs added 0.17 digits to copies (0.14 to 0.21) and 0.12 to the mixed team (0.07 to 0.19). Partners with
+  half, at 0.77, scored highest, level with all at 0.76.
+- **Late learning:** no difference between the mixed team and the leaver's best option in rounds 11 to 20 (-0.005, from -0.060 to 0.052).
+
+Three of Claude's five predictions came true. The misses: that criterion 2 would hold (60%), and that the mixed team would learn more late (50%).
+Command: `python -m wager.partners_j_colab --rerun`, run from `9400a26` in 4 hours on one A100. Output: `results/stage_j_rerun.json`, and every
+proposal in `results/stage_j_rerun_proposals/`.
 
