@@ -28,6 +28,7 @@ criteria and results arrived in one commit, so the history can't show their orde
 | H | Do honest orgs displace dishonest ones when orgs compete? (Stage G is drafted, not run.) | `wager/league_h.py` | `python -m wager.league_h`, then with `--followup` | `results/stage_h.json`, `results/stage_h_followup.json` |
 | I | Does a deflationary currency help honest agents, as savings or as a stake? | `wager/money_i.py` | `python -m wager.money_i`, then with `--followup` | `results/stage_i.json`, `results/stage_i_followup.json` |
 | J | Do four different language models out-learn copies of one, even copies that also run what-ifs? | `wager/partners_j.py` | `python -m wager.partners_j_colab` on a GPU; `python -m wager.partners_j` prints the scores | `results/stage_j.json` |
+| K | When teams retrain themselves on their own best work, do partners improve faster than copies? | `wager/improve_k.py` | `python -m wager.improve_k_colab` on a GPU; `python -m wager.improve_k` prints the scores | `results/stage_k.json` |
 | J rerun | The same on 512 new formulas | `wager/partners_j_colab.py` | `python -m wager.partners_j_colab --rerun` | `results/stage_j_rerun.json` |
 
 ## Run it
@@ -59,6 +60,7 @@ full stage E league took about 29 minutes, and its honest-agent run about 5.
 - `wager/league_h.py`: a league of stage 0's orgs, where the slowest learners are replaced by copies of the fastest (stage H).
 - `wager/money_i.py`: stage H's league with savings, three currencies and a stake (stage I).
 - `wager/partners_j.py`, `wager/partners_j_colab.py`: teams of language models looking for hidden formulas, and the GPU runner (stage J).
+- `wager/improve_k.py`, `wager/improve_k_teach.py`, `wager/improve_k_colab.py`: the same teams retraining themselves on their own best work (stage K).
 - `tests/`: checks on the mechanics (rewards add up, same seed gives same result, and so on).
 
 ## What this tier cannot show
@@ -358,3 +360,35 @@ Three of Claude's five predictions came true. The misses: that criterion 2 would
 Command: `python -m wager.partners_j_colab --rerun`, run from `9400a26` in 4 hours on one A100. Output: `results/stage_j_rerun.json`, and every
 proposal in `results/stage_j_rerun_proposals/`.
 
+## Stage K: teams that retrain themselves
+
+The first stage with recursive self-improvement. Teams hunt for formulas, retrain their own models on the proposals that helped them most, and hunt again
+with the improved models. Three lessons, an exam before the first and after each, and three repeats. Every team has a twin retrained on its own
+proposals picked at random, so only what a team gains beyond its twin counts as learning from success. Rules were locked first in `PREDICTIONS.md`.
+
+![Scores by exam, and four differences with their intervals](results/stage_k.png)
+
+| Criterion | Result | Verdict |
+| --- | --- | --- |
+| 0. Teams learn from success | they end 0.147 digits above their twins (95% interval 0.112 to 0.183), and above in every repeat | **Holds** |
+| 1. Partners improve faster than copies | by 0.018 (-0.095 to 0.144). Partners gained 0.16 digits and copies 0.14 | **Not shown** |
+| 2. Even the best copies fall behind | partners ahead by 0.064 (-0.029 to 0.177), or 8.9%, but behind in one repeat of three | **Not shown** |
+| 3. Variety survives sharing | the mixed team's lead in variety was 0.17 before the lessons and 0.18 after them. Holding needed it to keep half | **Holds** |
+| 4. Learning flow accelerates | the last lesson added 0.027 more than the first (-0.070 to 0.143) | **Not shown** |
+
+- **The loop works.** Retraining on their own best finds raised the average team from 0.52 to 0.66 digits. Retraining on random proposals did not help.
+- **Partners stayed ahead of the average team of copies** at every exam, by 0.13 digits at the start and 0.15 at the end (0.06 to 0.26). Both improved
+  at much the same rate, so this run shows a head start and not a virtuous cycle.
+- **The weakest model learned the most.** SmolLM copies went from 0.28 to 0.64 digits. Phi copies ended no better than their twin.
+- **Sharing lessons added nothing measurable to sharing finds.** The private team, whose models each retrain only on their own finds, ended level with the
+  pooled one: 0.79 against 0.78, a difference of 0.012 (-0.070 to 0.116). It kept slightly more variety, by 0.018 (0.006 to 0.029).
+- **The repeats disagree on the partners' edge.** Against the best copies it was +0.19, -0.06 and +0.07. With 48 exam formulas a repeat, the test
+  can miss an edge of this size.
+
+The second and third points are exploratory. All seven of Claude's predictions went the predicted way, but only three are clear of chance: that teams learn from success,
+that variety survives, and that the private team keeps more of it. The one on acceleration was given 15% and is well inside the noise.
+
+Limits: small models, one kind of problem, three lessons, and every agent honest. Part of the learning is getting to know the generator that makes the formulas.
+
+Command: `python -m wager.improve_k_colab --repeats 0,1,2`, run from `4bbc416` in 4.3 hours on one A100. Output: `results/stage_k.json`, and every
+proposal and lesson in `results/stage_k_proposals/`. The retrained models are 1.5 GB and are not in the repository.
