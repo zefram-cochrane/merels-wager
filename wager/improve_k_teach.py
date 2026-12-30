@@ -12,7 +12,7 @@ import torch
 from peft import LoraConfig, PeftModel, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-EPOCHS, BATCH, RATE, RANK = 3, 8, 1e-4, 8
+EPOCHS, BATCH, SLICE, RATE, RANK = 3, 8, 4, 1e-4, 8
 PARTS = {"phi3": ["qkv_proj", "o_proj"]}
 
 
@@ -45,18 +45,23 @@ def main(path):
             order = torch.randperm(len(rows)).tolist()
             for i in range(0, len(rows), BATCH):
                 batch = [rows[j] for j in order[i:i + BATCH]]
-                width = max(len(r[0]) for r in batch)
-                ids = torch.tensor([r[0] + [pad] * (width - len(r[0])) for r in batch]).cuda()
-                labels = torch.tensor([r[1] + [-100] * (width - len(r[1])) for r in batch]).cuda()
-                mask = torch.tensor([[1] * len(r[0]) + [0] * (width - len(r[0])) for r in batch]).cuda()
                 for group in opt.param_groups:
                     group["lr"] = RATE * min(1.0, (len(losses) + 1) / 5)
-                loss = net(input_ids=ids, attention_mask=mask, labels=labels).loss
-                loss.backward()
+                marks, total = sum(sum(t != -100 for t in r[1]) for r in batch), 0.0
+                for k in range(0, len(batch), SLICE):          # in slices, to fit beside the servers; one step per batch
+                    part = batch[k:k + SLICE]
+                    width, tail = max(len(r[0]) for r in part), max(sum(t != -100 for t in r[1]) for r in part)
+                    ids = torch.tensor([[pad] * (width - len(r[0])) + r[0] for r in part]).cuda()
+                    mask = torch.tensor([[0] * (width - len(r[0])) + [1] * len(r[0]) for r in part]).cuda()
+                    goal = torch.tensor([([-100] * (width - len(r[1])) + r[1])[-tail:] for r in part]).cuda()
+                    out = net(input_ids=ids, attention_mask=mask, logits_to_keep=tail + 1).logits[:, :-1].float()
+                    loss = torch.nn.functional.cross_entropy(out.reshape(-1, out.shape[-1]), goal.reshape(-1), ignore_index=-100, reduction="sum") / marks
+                    loss.backward()
+                    total += float(loss)
                 torch.nn.utils.clip_grad_norm_(weights, 1.0)
                 opt.step()
                 opt.zero_grad()
-                losses.append(float(loss))
+                losses.append(total)
         for p in weights:
             p.data = p.data.half()
         net.save_pretrained(job["to"])
