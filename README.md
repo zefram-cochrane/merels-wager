@@ -256,6 +256,22 @@ black hats go on lying whatever it costs them. An agent that shaded its reports 
 test's tolerance, or that chose when to lie, is not modelled. Nor can these agents plan ahead, so
 the usual argument for hard money, that it makes people more patient, cannot show up here.
 
+### Stage I check: free-riders need both the audit and the stake
+
+Stages H and I found this in follow-ups, so it was registered and run again on a new seed and 100 new draws of the
+parameters. Orgs compete, start half honest, and every black hat is a free-rider.
+
+| Safeguards | Honest at the end, standard world | Average of 100 draws | Draws ending 80% honest or more |
+| --- | --- | --- | --- |
+| Neither | 3% | 5% | 0% |
+| 10% stake only | 3% | 5% | 0% |
+| Debt share audited only | 66% | 72% | 60% |
+| Both | 97% | 97% | 100% |
+
+**The claim holds:** free-riders win in every draw without the audit, and are displaced in every draw with both. The audit alone
+varies from 3% to 97% honest. All three of Claude's predictions came true. Command: `python -m wager.freeriders_i`;
+output: `results/stage_i_freeriders.json`.
+
 ## Stage J: diverse partners against copies and what-ifs
 
 The first stage with language models. An agent that leaves can still learn from copies of itself and
