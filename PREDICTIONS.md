@@ -919,52 +919,86 @@ measured cost shows they will not, the third is dropped on cost alone, before it
 
 # Stage L: does starting with The Agile Way help a team learn?
 
-Written on 30 December 2026, before any stage L run. The idea is Pete Merel's: open every agent's prompt with The Agile Way, his
-refactoring of the Tao Te Ching.
+Drafted on 30 December 2026, revised that evening after Grok and Gemini reviewed the draft, and fixed before any stage L run. The idea is
+Pete Merel's: open every agent's prompt with The Agile Way, his refactoring of the Tao Te Ching.
 
-**Who has a stake:** Pete wrote the text and may license it, so he has an interest in the result. The rules below are fixed
-before anything runs, and the result is published whichever way it goes.
+**Who has a stake:** Pete wrote the text and may license it, so he has an interest in the result. The rules below are fixed before
+anything runs, and the result is published whichever way it goes.
 
-**What is public:** the text is unfinished and private. Only its fingerprint is published, so nobody else can rerun the arms that use
-it without a copy from him. The test copy is 66 chapters and 4,527 words, with three "XXX" work markers removed. Its sha256 is
+**What is public:** the text is unfinished and private. Only its fingerprint is published, so nobody can rerun the arms that use it, or
+its two shuffles, without a copy from him. The test copy is 66 chapters and 4,527 words, with three "XXX" work markers removed. Its sha256 is
 `a7ef1fb10afa0c8c8a0f03b9223fe91111538c8b74a45717b60a3debd634aeb1`. No prompt or raw reply is saved.
 
 ## The test
 
-Stage J's game and models: teams of four propose formulas, share one record, and a program fits and scores them. 256 new formulas,
-10 rounds, no what-ifs. The mixed team and the four teams of copies each play with every opening:
+Stage J's game and models: teams of four propose formulas, share one record, and a program fits and scores them. 512 new formulas, 10
+rounds, no what-ifs. Every call in a team starts with the same opening. The mixed team plays with all eight:
 
-- **nothing**
-- **agile:** The Agile Way, whole
-- **plain:** 93 words of ordinary prose saying share, experiment and let go, written by Claude (`wager/openings/plain.txt`)
-- **unrelated:** the opening of the whale chapter of *Moby-Dick*, cut to 4,527 words (`wager/openings/unrelated.txt`)
+| Opening | What it is | Words | Used for |
+| --- | --- | --- | --- |
+| nothing | the task alone | 0 | criterion 2 |
+| agile | The Agile Way, whole | 4,527 | the text under test |
+| unrelated | the whale chapter of *Moby-Dick*, cut to the same length | 4,527 | criteria 1 and 4 |
+| words | The Agile Way with all its words in random order | 4,527 | criterion 1 |
+| lines | The Agile Way with all its lines in random order | 4,527 | reported: does the order matter? |
+| gemini | a cooperative search prompt that Gemini wrote without seeing The Agile Way | 345 | criterion 3 |
+| plain | ordinary prose saying share, experiment and let go, written by Claude, who has read The Agile Way | 93 | criterion 3 |
+| gnl | Pete's earlier *GNL Tao Te Ching* 2.07, which he released under the GNU GPL | 6,034 | reported |
 
-- **gnl:** Pete's earlier version, *The GNL Tao Te Ching* 2.07, which he released under the GNU GPL. It is whole, at 6,034 words
-  (`wager/openings/gnl.txt`). It is reported and not judged, and since it is public, anyone can rerun its arms.
+The four teams of copies play with agile and unrelated only.
 
 ## What counts
 
-Digits of accuracy after 10 rounds, paired by formula, with 95% intervals. For 1 to 3 the mixed team with the agile opening is set
-against the mixed team with another. Each holds if the lead is 10% or more with an interval clear of zero, and loses below 5%.
-Anything between is "not shown".
+Digits of accuracy after 10 rounds, paired by formula, with 95% intervals. For 1 to 3 the mixed team with the agile opening is set against
+the mixed team with another. A comparison holds if the lead is 10% or more with an interval clear of zero, and is lost below 5%. Anything between
+is "not shown". Where a criterion names two openings, it holds only if both comparisons hold, and is lost if either is lost.
 
-1. **Its content helps:** agile against unrelated.
+1. **Its content helps:** agile against unrelated, and against words. The first is readable but not his. The second is his vocabulary with the
+   meaning gone. Beating only one has another explanation: style in the first case, and the harm done by gibberish in the second.
 2. **It is worth having:** agile against nothing.
-3. **It beats plain words:** agile against plain.
-4. **It helps partners more than copies:** the mixed team's lead of agile over unrelated, less the copies' average lead. Holds if the
-   interval is above zero. Loses at zero or less.
+3. **It beats short prompts:** agile against gemini, and against plain.
+4. **It helps partners more than copies:** the mixed team's lead of agile over unrelated, less the copies' average lead of agile over
+   unrelated. Holds if the interval is above zero, and is lost at zero or less.
 
-## Claude's predictions
+Reported and not judged: agile against lines and against gnl, every opening against nothing, and the share of usable replies with each opening.
+
+## What the review changed
+
+- **512 formulas in place of 256.** On the noise of stage J's rerun, 256 would miss a true 15% lead about one time in three, and 512 about one time in
+  seven. A criterion with two comparisons misses more often than that. To pay for it, copies play with two openings in place of five.
+- **Two shuffles.** Both reviewers asked for a shuffled Agile Way, Gemini by lines. Claude judges by words and reports lines, because many of the lines are
+  complete sayings: shuffling them keeps much of the content, so that comparison tests the order and not the content.
+- **A longer rival by another author.** Both said the 93 words were too short, and too close to the text. Gemini's prompt is used exactly as it came.
+  Parts of it do not fit this game: it asks for hypotheses where only a bare formula counts, and tells agents to tighten constants, which the program fits. If that hurts it,
+  beating it would mean little, so the plain prompt stays as a second rival.
+- **Criterion 4** was already a difference of differences, as Gemini asked, and uses only openings that both kinds of team get.
+
+## The price
+
+The cap is 50 Colab units for the whole of stage L. A rehearsal on other formulas, which prints no scores, sets the price. If the full run would not fit, these go in order: gnl, then lines, then
+formulas down to 384.
+
+## Predictions
+
+Odds that each criterion holds. The reviewers gave theirs on the draft, where 1 meant beating unrelated text and 3 meant beating a single plain prompt. Grok also
+gave odds for a design with a scrambled control, a longer independent prompt and 512 formulas.
+
+| Criterion | Claude, draft | Claude, final | Gemini | Grok, draft | Grok, revised design |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 25% | 20% | 20% | 12% | 20% |
+| 2 | 15% | 15% | 12% | 18% | 25% |
+| 3 | 15% | 10% | 8% | 8% | 15% |
+| 4 | 15% | 10% | 10% | 10% | 12% |
+
+Claude's others:
 
 | # | Prediction | Odds |
 | --- | --- | --- |
-| 1 | Criterion 1 holds | 25% |
-| 2 | Criterion 2 holds | 15% |
-| 3 | Criterion 3 holds | 15% |
-| 4 | Criterion 4 holds | 15% |
 | 5 | The unrelated text lowers the mixed team's score against nothing | 65% |
 | 6 | The plain opening raises the mixed team's score against nothing | 50% |
+| 7 | Gemini's opening raises the mixed team's score against nothing | 50% |
+| 8 | Agile leads lines, with an interval clear of zero | 10% |
 
-Limits stated in advance: these models are small, and a long poem may be more than they can use. The game asks for formulas and every
-agent in it is honest, so it cannot show whether the text makes agents more cooperative when cheating pays. That needs its own test.
-Nor does it show what the text does for larger models.
+Limits stated in advance: these models are small, and a long poem may be more than they can use. The game asks for formulas and every agent in it is
+honest, so it cannot show whether the text makes agents more cooperative when cheating pays. Both reviewers propose the same test of that: let an agent
+withhold a good find for a private payoff. That is a separate stage. Nor does this show what the text does for larger models.
