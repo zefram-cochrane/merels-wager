@@ -887,3 +887,25 @@ A twin starts from the same models as its team, so exam 0 and the first hunt are
 | --- | --- | --- |
 | 6 | At exam 3 the private team has more variety than the pooled one | 70% |
 | 7 | At exam 3 the private team has the higher score | 45% |
+
+# Stage I check: free-riders, the audit and the stake
+
+Written on 30 December 2026, before this run, at Grok's suggestion. Stages H and I found in follow-ups, so after the fact, that
+free-riders win unless each agent's share of the debt is audited, and that a stake then all but removes them. This registers the
+claim and tests it on fresh randomness: a new seed for the standard world, and 100 new draws of its parameters.
+
+Leagues compete as in stage H's headline case and start half honest. Every black hat is a free-rider. Savings are in the
+fixed-supply currency. There are four arms: neither safeguard, the 10% stake only, the audit only, and both.
+
+**The claim holds if** free-riders stay competitive without the audit and are displaced with both:
+
+1. With neither, and with the stake only, the honest share ends under 50% in the standard world and in at least 80% of draws.
+2. With both, it ends at 80% or more in the standard world and in at least 80% of draws.
+
+It loses if either part fails in the standard world or in half the draws. Anything between is "not shown". The audit alone is reported and not judged.
+
+| # | Claude's prediction | Odds |
+| --- | --- | --- |
+| 1 | Part 1 holds | 90% |
+| 2 | Part 2 holds | 85% |
+| 3 | The audit alone displaces free-riders in under 80% of draws | 80% |
