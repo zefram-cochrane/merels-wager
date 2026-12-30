@@ -82,6 +82,7 @@ def score(curves, models):
         return {"against": each, "verdict": said.pop() if len(said) == 1 else "lost" if "lost" in said else "not shown"}
 
     gain = lambda who: who("agile") - who("unrelated")
+    no_qwen = lambda o: np.mean([last(m, o) for m in models if m != "qwen"], 0)
     c4 = boot(gain(lambda o: last("mixed", o)) - gain(copies))
     has = [o for o in FINGERPRINTS if f"mixed|0|share|{o}" in curves]
     return {"digits": {n: boot(np.asarray(c)[:, -1]) for n, c in curves.items()},
@@ -89,7 +90,8 @@ def score(curves, models):
                          "3 it beats short prompts": against("gemini", "plain"),
                          "4 it helps partners more than copies": {"difference": c4, "verdict": verdict(c4)}},
             "reported": {**{f"mixed, {o} over nothing": lead(o, "") for o in has}, **{f"mixed, agile over {o}": lead("agile", o) for o in ("lines", "gnl") if o in has},
-                         "copies, agile over unrelated": boot(gain(copies))}}
+                         "copies, agile over unrelated": boot(gain(copies)),
+                         "criterion 4 without the qwen copies": boot(gain(lambda o: last("mixed", o)) - gain(no_qwen))}}
 
 
 def joined(files):

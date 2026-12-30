@@ -51,13 +51,14 @@ def main():
     ap.add_argument("--rehearse", action="store_true")
     ap.add_argument("--batches", default="0,1,2,3,4,5,6,7", help=f"which batches of {BATCH} formulas to run, in order")
     ap.add_argument("--skip", default="", help="openings to leave for later, such as gnl,lines")
+    ap.add_argument("--only", default="", help="play these openings and nothing else, to fill in batches that ran without them")
     ap.add_argument("--deadline", type=float, default=float("inf"), help="start no batch that would end after this time, in seconds since 1970")
     ap.add_argument("--share", type=float, default=0.22)
     ap.add_argument("--length", type=int, default=12288, help="the longest prompt and reply a server takes, in tokens")
     ap.add_argument("--out", default="/content/stage_l")
     a = ap.parse_args()
     texts, models = load(a.agile), list(MODELS)
-    only = [x for x in arms(models) if x.opening not in a.skip.split(",") or not x.opening]
+    only = [x for x in arms(models) if (x.opening in a.only.split(",") if a.only else x.opening not in a.skip.split(",") or not x.opening)]
     os.makedirs(a.out, exist_ok=True)
     ports, took = serve(MODELS, a.share, a.length), 0
     with mp.get_context("spawn").Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:

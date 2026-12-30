@@ -983,6 +983,12 @@ cut above it would pass the cap. Instead of cutting, the run is split into batch
 Nobody sees a score by arm until the run is over. Pete then decides, on cost alone, whether to pay for the rest, up to 512 formulas and the two reported openings. If he does not, the same rules are applied to the
 formulas that were run, and the write-up says how many. The rehearsals showed only the average over every team and the share of usable replies.
 
+**Settled on 31 December 2026, with 12% of the calls made and no score by arm seen by anyone.** Pete chose to pay for the whole design: 512 formulas and all eight openings. So the run no longer has an early stop to decide.
+
+**Noted at the same time, from the share of usable replies.** Qwen copies give a usable formula in 77% of calls with agile and in all of them with unrelated. The other copies differ by six points or less, and the mixed team
+is within three and a half points across openings. If agile lowers what Qwen copies score, that would raise criterion 4 for a reason that has nothing to do with partners. So criterion 4 is also reported without the Qwen copies, and a "holds" that
+needs them is described that way.
+
 ## Predictions
 
 Odds that each criterion holds. The reviewers gave theirs on the draft, where 1 meant beating unrelated text and 3 meant beating a single plain prompt. Grok also
