@@ -909,3 +909,10 @@ It loses if either part fails in the standard world or in half the draws. Anythi
 | 1 | Part 1 holds | 90% |
 | 2 | Part 2 holds | 85% |
 | 3 | The audit alone displaces free-riders in under 80% of draws | 80% |
+
+## Settled by the rehearsal, before the run
+
+Added on 30 December 2026. The rehearsal used separate, smaller hunts and exams, and printed only averages over all teams (0.62,
+0.60 and 0.59 digits, on 8 formulas, too few to read). It led to fixes in memory use and in loading models, none in the rules. Each lesson
+is 48 steps on 128 examples, seen three times. Three repeats are priced to fit under the cap, at about 85 minutes each. If the
+measured cost shows they will not, the third is dropped on cost alone, before its results are looked at.
