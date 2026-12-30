@@ -985,7 +985,7 @@ formulas that were run, and the write-up says how many. The rehearsals showed on
 
 **Settled on 31 December 2026, with 12% of the calls made and no score by arm seen by anyone.** Pete chose to pay for the whole design: 512 formulas and all eight openings. So the run no longer has an early stop to decide.
 
-**Noted at the same time, from the share of usable replies.** Qwen copies give a usable formula in 77% of calls with agile and in all of them with unrelated. The other copies differ by six points or less, and the mixed team
+**Noted at the same time, from the share of usable replies.** Qwen copies give a usable formula in 77% of calls with agile and in all of them with unrelated. The other copies differ by less than seven points, and the mixed team
 is within three and a half points across openings. If agile lowers what Qwen copies score, that would raise criterion 4 for a reason that has nothing to do with partners. So criterion 4 is also reported without the Qwen copies, and a "holds" that
 needs them is described that way.
 
