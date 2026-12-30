@@ -60,7 +60,7 @@ def main():
     a = ap.parse_args()
     home = "/content/stage_k" + ("_rehearsal" if a.rehearse else "")
     os.makedirs(home, exist_ok=True)
-    ports, loaded, began, spent = serve(a.share), {}, time.time(), {"asking": 0.0, "teaching": 0.0}
+    ports, began, spent = serve(a.share), time.time(), {"asking": 0.0, "teaching": 0.0}
 
     def ask(maker, models, prompts, seeds):
         def one(job):
@@ -111,11 +111,13 @@ def main():
                     raise RuntimeError(f"could not retrain {maker}")
         for maker in makers:
             mine = [j for j in jobs if j[1] == maker]
-            for old in loaded.get(maker, []):
+            with urllib.request.urlopen(f"http://127.0.0.1:{ports[maker]}/v1/models", timeout=60) as r:
+                there = {m["id"] for m in json.load(r)["data"]} - {maker}
+            for old in there - {j[3] for j in mine}:
                 urllib_post(ports[maker], "unload_lora_adapter", {"lora_name": old})
             for j in mine:
-                urllib_post(ports[maker], "load_lora_adapter", {"lora_name": j[3], "lora_path": adapter(j[3])})
-            loaded[maker] = [j[3] for j in mine]
+                if j[3] not in there:
+                    urllib_post(ports[maker], "load_lora_adapter", {"lora_name": j[3], "lora_path": adapter(j[3])})
         spent["teaching"] += time.time() - t
         print(f"   lesson {generation}: {time.time() - t:.0f} s", flush=True)
 
