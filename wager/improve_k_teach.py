@@ -5,6 +5,7 @@ The plan: {"base": repo, "chat": template options, "jobs": [{"from": adapter or 
 """
 import json
 import math
+import os
 import sys
 import time
 
@@ -58,14 +59,15 @@ def main(path):
                     out = net(input_ids=ids, attention_mask=mask, logits_to_keep=tail + 1).logits[:, :-1].float()
                     loss = torch.nn.functional.cross_entropy(out.reshape(-1, out.shape[-1]), goal.reshape(-1), ignore_index=-100, reduction="sum") / marks
                     loss.backward()
-                    total += float(loss)
+                    total += loss.item()
                 torch.nn.utils.clip_grad_norm_(weights, 1.0)
                 opt.step()
                 opt.zero_grad()
                 losses.append(total)
         for p in weights:
             p.data = p.data.half()
-        net.save_pretrained(job["to"])
+        net.save_pretrained(job["to"] + ".part")
+        os.rename(job["to"] + ".part", job["to"])
         model = net.unload()
         report.append({"to": job["to"], "steps": steps, "loss first": sum(losses[:5]) / 5, "loss last": sum(losses[-5:]) / 5,
                        "seconds": time.time() - began, "gb": torch.cuda.max_memory_allocated() / 1e9})

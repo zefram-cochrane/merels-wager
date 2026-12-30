@@ -86,17 +86,31 @@ def main():
         repeat = jobs[0][3].split("_")[0]
         with gzip.open(f"{home}/{repeat}_lessons{generation}.json.gz", "wt") as f:
             json.dump([{"line": j[0], "maker": j[1], "from": j[2], "to": j[3], "examples": j[4]} for j in jobs], f)
-        for maker, repo in MODELS.items():
-            mine = [j for j in jobs if j[1] == maker]
-            fresh = [j for j in mine if not os.path.exists(adapter(j[3]) + "/adapter_model.safetensors")]
-            plan = {"base": repo, "chat": CHAT.get(maker, {}), "jobs": [
+        def learn(maker):
+            """Retrain one maker's models in a process of its own. True if it worked."""
+            fresh = [j for j in jobs if j[1] == maker and not os.path.exists(adapter(j[3]) + "/adapter_model.safetensors")]
+            if not fresh:
+                return True
+            order = [j for j in jobs if j[1] == maker]
+            plan = {"base": MODELS[maker], "chat": CHAT.get(maker, {}), "jobs": [
                 {"from": None if j[2] == maker else adapter(j[2]), "to": adapter(j[3]), "seed": generation * 100 + i, "examples": j[4]}
-                for i, j in enumerate(mine) if j in fresh]}
+                for i, j in enumerate(order) if j in fresh]}
             path = f"{home}/{repeat}_plan{generation}_{maker}.json"
-            if fresh:
-                json.dump(plan, open(path, "w"))
-                subprocess.run([sys.executable, "-m", "wager.improve_k_teach", path], check=True)
-                os.remove(path)
+            json.dump(plan, open(path, "w"))
+            done = subprocess.run([sys.executable, "-m", "wager.improve_k_teach", path]).returncode == 0
+            os.remove(path)
+            return done
+
+        makers = list(dict.fromkeys(j[1] for j in jobs))
+        pairs = [[m for m in pair if m in makers] for pair in (("qwen", "granite"), ("phi", "smol"))]     # two fit beside the servers
+        for pair in pairs:
+            with ThreadPoolExecutor(2) as pool:
+                worked = dict(zip(pair, pool.map(learn, pair)))
+            for maker in pair:
+                if not worked[maker] and not learn(maker):       # once more, alone
+                    raise RuntimeError(f"could not retrain {maker}")
+        for maker in makers:
+            mine = [j for j in jobs if j[1] == maker]
             for old in loaded.get(maker, []):
                 urllib_post(ports[maker], "unload_lora_adapter", {"lora_name": old})
             for j in mine:
