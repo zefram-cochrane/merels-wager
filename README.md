@@ -105,6 +105,21 @@ every parameter draw; no arm leads by the 10% set as the smallest difference tha
 This stage has honest agents only, so it does not test the reward model, the veto or
 Leadership as a Service.
 
+## Correction, 31 December 2026: what "the XSCALE reward" means below
+
+Stages A to F paid an equal share of the organization's throughput, plus a small bonus for practices that other people took up, and called it "the XSCALE
+reward". That is not XSCALE's reward model. Pete Merel's model has three parts and no intermediary measures:
+
+| Part | Rewards | Measured by |
+| --- | --- | --- |
+| Security | value flow | throughput |
+| Bonus | workflow | the first derivative of throughput |
+| Equity | learning flow | the second derivative of throughput |
+
+The bonus for practices taken up is an intermediary measure, and nothing in those stages paid for workflow or learning flow. So read "the XSCALE reward" in stages A
+to F as "a shared cut of throughput with a small adoption bonus". Their results support sharing pay on throughput. They do not test the full model, and no stage
+here has yet. `PREDICTIONS.md` uses the same words and is left as it was written.
+
 ## Stage B: black hats and reward models in the bottleneck world
 
 `python -m wager.blackhats` writes `results/blackhats.json`. The XSCALE reward beats every
