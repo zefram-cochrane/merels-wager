@@ -11,8 +11,8 @@ criteria and results arrived in one commit, so the history can't show their orde
 
 ## Where to start
 
-- **Current results:** stage E, below. It replaces the black-hat rules of stages B to D
-  after an independent review found several of them invented.
+- **Current results:** with language models, stages J and K; with rule-based agents, stages E, F, H and I.
+  Stage E replaces the black-hat rules of stages B to D after an independent review found several of them invented.
 - **What was predicted, and what counts as losing:** `PREDICTIONS.md`, one section per stage.
 - **Raw output:** `results/`, one JSON file and one log per run.
 
