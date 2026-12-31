@@ -916,3 +916,34 @@ Added on 30 December 2026. The rehearsal used separate, smaller hunts and exams,
 0.60 and 0.59 digits, on 8 formulas, too few to read). It led to fixes in memory use and in loading models, none in the rules. Each lesson
 is 48 steps on 128 examples, seen three times. Three repeats are priced to fit under the cap, at about 85 minutes each. If the
 measured cost shows they will not, the third is dropped on cost alone, before its results are looked at.
+
+# Scorecard, added after the results
+
+Covers stages E and F. Nothing above this line has been changed. Stage 0 has no section above: its
+criteria were in `wager/experiments.py`, committed together with its first results, and it failed
+them (see the README). The numbered predictions of stages A to D have not been scored. Stage H's are scored in the README.
+
+**Stage E: one held, two in part, one could not be scored in full, three failed.**
+
+1. In part. Liars gained little under the XSCALE reward (1% at most). But the command hierarchy
+   ended 12 points below Camelot's pink share, not within 10.
+2. Failed. With firm failure and cross-org copying both at 0 (five draws), the pink share under the
+   XSCALE reward fell in every draw only in the command hierarchy, and in two of five in Camelot.
+   Free-riders ended 2% behind their pink colleagues under that reward, not ahead.
+3. Not fully scored. Liars came out ahead under pay on local numbers (5% to 8%). The cost of dismissing
+   honest people was never measured in throughput; the results only count the dismissals.
+4. Failed. With honest agents at native hours SAFe is 2% ahead of Camelot on learning flow, the
+   Haudenosaunee council is 27% behind, and Camelot's median lead at equal hours is 12%, not under 5%.
+5. In part. An annual Grand Council changes throughput by under 1%, and learning flow by 4% to 8%.
+6. Held (45.5 against 46.1).
+7. Failed. A native rival came within 10% in exactly half of the draws, not more than half.
+
+**Stage F: two held, one in part, three failed.**
+
+1. Failed. Full knowledge scored 100%, but no communication scored 29%, not under 10%.
+2. Held. Camelot scored 74% and SAFe 61%.
+3. Failed. By k = 3 the Haudenosaunee council was 22 points ahead of Camelot.
+4. In part. Camelot's strict rate fell by more points than the hierarchy's with black hats (4 against 2). But
+   its hold rate rose, from 89% to 94%, so not for the reason given.
+5. Failed. Camelot's rate rose from 70% for early probes to 78% for late ones.
+6. Held.
