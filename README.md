@@ -6,14 +6,27 @@ outcome and work is visible, honest agents prosper and deceptive ones do not.
 
 This repository tests that claim with rule-based agents, as a cheap first tier before
 any language-model agents are run. Stage J is the first stage with them. From stage A on, each stage's predictions and losing
-criteria were committed to `PREDICTIONS.md` before that stage's code. Stage 0's code,
-criteria and results arrived in one commit, so the history can't show their order. Every parameter is a guess and is swept; nothing was tuned to change a verdict.
+criteria were committed to `PREDICTIONS.md` before that stage's code. Stage 0 has no entry
+there: its criteria are in its code (`wager/experiments.py`) and went in with its results.
+The history shows the order of commits, not when code was written: stage D's rules went in 22
+seconds before its code. Every parameter is a guess. Most are swept; the ones in stages 0 to F that
+never were are listed under "What was never swept". No model parameter was tuned to change a verdict.
+
+**The short version.** Stage 0, the first direct test of the Wager's conditions, failed. When the
+same orgs compete (stage H), a two-thirds honest start ends 89% honest, but only because proven
+deceivers are shut out of shared learning: without that rule it ends 5% honest. Making agents stake
+part of their savings on every check (stage I) does better, and does not need that rule. Stages A to F
+compare organization structures. With the rules corrected (stage E), a shared reward holds the
+honest share up, and Camelot's own structure adds little beyond the reward. With language models
+(stages J and K), a mixed team beats the average team of copies and teams learn from their own best
+work, but partners were not shown to improve faster than copies.
 
 ## Where to start
 
 - **Current results:** with language models, stages J and K; with rule-based agents, stages E, F, H and I.
   Stage E replaces the black-hat rules of stages B to D after an independent review found several of them invented.
-- **What was predicted, and what counts as losing:** `PREDICTIONS.md`, one section per stage.
+- **What was predicted, and what counts as losing:** `PREDICTIONS.md`, one section per stage from
+  A on, with a scorecard for stages E and F at the end.
 - **Raw output:** `results/`, one JSON file and one log per run.
 
 | Stage | Question | Module | Command | Output |
@@ -71,15 +84,37 @@ reach the same outcome under the same conditions is the question the next tier a
 
 # Stage history
 
-## Stage 0: result
+## Stage 0: the Wager's own test, which it failed
 
-By its own criteria, stage 0 gave no evidence for the Wager. With all four conditions on,
-all-honest orgs out-learned orgs with four black hats in twelve by 18%, and a lone defector
-earned 8% less than its honest twin. But orgs that started half honest ended 1.5% honest on
-average, and 94% went entirely black. Stage 0 runs each org alone, so it does not test
-whether honest orgs displace dishonest ones. Stage H does.
+`results/results.json`, 2,000 runs, with testing, shared reward, long-term identity and spread all
+on. Honest groups out-learned mixed ones, and a lone defector lost 8%. But the honest share did
+not hold: groups that began half honest ended 1.5% honest, and 94% of them ended with no honest
+agent. Two black hats among twelve were enough for the honest share to fall. Switching the
+conditions off one at a time did not show that each one matters. The file's verdict is
+`"evidence_for_wager": false` (and `"evidence_against_wager": false`, since defection did not pay).
 
-## Stage 0: choices made after the first run
+**One coded rule decides who learns more inside a group.** With testing and long-term identity on,
+an agent whose public trust falls below 0.5 is shut out of the shared store of practices (`access` in
+`wager/world.py`). Openly deceptive agents are shut out after about two turns. Earlier versions of
+this file did not mention the rule. With testing on, it is the only thing the long-term switch
+changes, so the runs with long-term identity off show the result without it:
+
+| Testing, shared reward and spread on | Shut-out on | Shut-out off |
+|---|---|---|
+| Final skill of a lone defector, against staying honest | 49% lower | 0.5% lower |
+| Pay of a lone defector, against staying honest | 8% lower | 0.3% higher |
+| Learning lead of all-honest groups over groups with four black hats in twelve | 18% | 11% |
+| Final skill of four black hats, against the honest agents beside them | 34% lower | 8% higher |
+
+The first three rows are in `results/results.json`. The last is a rerun with the same code and seed.
+Without the rule, deceptive agents use everyone's practices and keep their own finds to themselves.
+So the learning lead of honest agents over the deceivers beside them is an assumption of this stage,
+not a finding, and so is the result that defection does not pay. Free-riders who tell no lies are never
+shut out, and end 7% more skilled than the honest agents beside them even with the rule on. The lead
+of honest groups over mixed groups does survive. Stages E and F do not use this rule.
+Stage H does, and it also tests what stage 0 can't: whether honest orgs displace dishonest ones.
+
+### Choices made after the first run
 
 Two things were changed after seeing output, and both are reported here so nobody has to trust us:
 
@@ -122,6 +157,11 @@ here has yet. `PREDICTIONS.md` uses the same words and is left as it was written
 
 ## Stage B: black hats and reward models in the bottleneck world
 
+**The Wager and Camelot both lost this stage by the criteria set beforehand.** The honest share fell
+under Camelot with the XSCALE reward in 75% of the parameter draws (criterion 1). A rival with its
+own pay came within 10% of Camelot, or passed it, in 83% (criterion 2). Given the XSCALE reward, a
+rival did so in every draw (criterion 3). One hostage-taker cost Camelot under 2% (criterion 4 held).
+
 `python -m wager.blackhats` writes `results/blackhats.json`. The XSCALE reward beats every
 native reward in every structure, by 13% to 32% of throughput. Any structure given the XSCALE
 reward ends within 10% of Camelot, so the advantage is the reward's and not the structure's.
@@ -134,6 +174,7 @@ the XSCALE reward, liars lose in the structures with an open book (Camelot, and 
 boards) and the pink share rises from 68% to 88%. With testing and a flat wage it still falls.
 At the default settings Camelot with the XSCALE reward leads every rival's native setup by 22%
 or more; across the parameter sweep it does not, because public shut-outs amplify false alarms.
+Criterion 1 held (the honest share fell in 12.5% of draws). Criteria 2 and 3 were lost (83% each).
 
 ## Stage D: a way back from a shut-out
 
@@ -141,6 +182,9 @@ or more; across the parameter sweep it does not, because public shut-outs amplif
 lapse, and requiring two catchers before a shut-out goes public, removes most of Camelot's
 fragility across the sweep (median throughput 50% to 62%). It also halves how often liars are
 shut out, so in Camelot they end level with pinks instead of 14% behind.
+Criterion 1 held (25% of draws). Criteria 2 and 3 were lost (71% and 88%). The test that liars stay
+shut out was loosened in the same commit as these results, from more than 60% of the time to more
+than 30%.
 
 All rules added in stages B to D are one author's guesses, added after seeing results. They are
 under review for realism and should not be read as findings about real organizations.
@@ -152,9 +196,11 @@ under review for realism and should not be read as findings about real organizat
 The review found the shut-out, the fixed private gain, the flat wage and several other rules invented; stage E
 replaces them (see PREDICTIONS.md, "Stage E"). Learning flow (growth of work skill) is now the primary outcome.
 
-Result: with the XSCALE reward the pink share ends at 83-88% in four structures and 71-73% in the command
-hierarchy, so the reward matters more than the structure. Careful liars are rarely caught anywhere and gain nothing under shared pay.
-With honest agents at equal meeting hours, Camelot leads the best rival on learning flow by 12% (median), but only
+Result: with the XSCALE reward the pink share ends at 83-88% in four structures and 71-73% in the command hierarchy,
+against 39-65% under each rival's own pay, so the reward does most of the work. That reward was a shared result plus a
+10% bonus for practices taught. The Haudenosaunee council, paid an equal share without that bonus, ended at 60-65%. Careful liars are rarely caught anywhere and gain nothing under shared pay.
+With honest agents at each structure's own meeting hours, Camelot trails the best rival on learning flow by 4%
+(median); SAFe is slightly ahead. At equal meeting hours Camelot leads the best rival by 12% (median), but only
 when conversations across teams produce new practices at a meaningful rate; with that rate low, its lead is under 5%.
 By the pre-registered criteria the Wager holds (pink share fell in 25% of draws), criterion 2 is level (a native rival
 within 10% in exactly half of the draws), criterion 3 is lost (SAFe given the XSCALE reward matches Camelot), and
@@ -173,18 +219,26 @@ Two engine changes apply only when a probe is set: catch lapses and newcomer dra
 fixed number of random draws, so a probe in one run cannot shift another run's random
 numbers. Stage E results are unaffected.
 
-Result (moderate world, 200 runs, strict flip in the first cycle): Camelot 74%, SAFe 61%,
+Result (moderate world, 200 runs, strict flip in the first cycle, k = 1): Camelot 74%, SAFe 61%,
 Open Space 60%, Haudenosaunee 59%, command hierarchy 43%, no communication 29%, full
 knowledge 100%. Without the decoy, "chase the drop" scores about 90%, ahead of every
-structure; with it, about 2%, and no structure's score moves. Verdict in the
-first cycle: criteria 1, 3 and 4 held; criterion 2 lost (at equal meeting hours the command hierarchy reaches 64% and a
-bookless structure is within 10% of Camelot in 58% of draws). With black hats Camelot
-loses least at defaults (70%) but SAFe is level with it across the sweep.
+structure; with it, about 2%, and no structure's score moves.
 
-`PREDICTIONS.md` promised every criterion at both windows, and this section first reported only
-one. Criterion 1 held at k = 1 but was lost at k = 3, where a native rival was ahead of Camelot
-in 96% of draws. Criterion 3 went the same way: with black hats, a rival was ahead in 42% of
-draws at k = 1 and 88% at k = 3. Criterion 2 is lost at both and criterion 4 holds at both.
+**Camelot reacts first and is then overtaken.** By the third cycle (k = 3) the order changes:
+Haudenosaunee 78%, Open Space 68%, command hierarchy 56%, Camelot and SAFe 55%, full knowledge
+89%. The second amendment promised every criterion at both windows:
+
+| Criterion (lost above 50% of draws) | k = 1 | k = 3 |
+|---|---|---|
+| 1. A native rival within 10% of Camelot | 42%, held | 100%, lost |
+| 2. A bookless structure within 10%, equal hours | 58%, lost | 100%, lost |
+| 3. A rival ahead, with black hats | 42%, held | 88%, lost |
+| 4. No better than a dumb baseline, with the decoy | held | held |
+
+k = 1 is the cleaner window, because once the new bottleneck has been raised the right effort goes
+back, and even full knowledge then scores 89%. But at k = 3 a rival is ahead of Camelot outright in
+96% of draws. With black hats Camelot loses least at defaults (70%) but SAFe is level with it
+across the sweep.
 
 ## Stage H: orgs that compete
 
@@ -230,6 +284,11 @@ Follow-up runs, added after seeing these results and so exploratory:
 - **Patient black hats mostly beat themselves.** With no competition the honest share is already
   77%, because they are shut out each time they cash in. These ones cash in as soon as they are
   trusted. One that waits until nobody has anything left to teach it is not modelled.
+- **It all rests on stage 0's shut-out rule.** From two-thirds honest at the headline setting, the
+  honest share ends at 89% with the rule and 5% without it, and at 20% and 5% with no competition
+  (200 leagues, same seed, added after seeing the results). The long-term switch in criterion 4 is
+  that rule. So competition spreads honesty here only where proven deceivers lose access to what
+  others learn.
 
 ## Stage I: deflationary money
 
@@ -266,6 +325,10 @@ Follow-up runs, added after seeing these results and so exploratory:
 - **At smaller stakes deflation is slightly worse, not better.** At the headline setting a 0.25%
   stake ends at 54% honest with fixed supply and 72% with stable prices.
 - **The stake needs testing.** With testing off, a 10% stake ends at 3-5% honest.
+- **The stake does not need stage 0's shut-out rule.** With the rule off, a 10% stake still ends at 97% honest
+  from half honest, with competition or without (100 leagues each, fixed supply and stable prices). With no
+  competition and stable prices it held in all 100 parameter draws, 96-97% (20 leagues a draw). Added on
+  31 December, after seeing the results. To rerun: `cond=replace(ALL_ON, long_term=False)` in `wager/money_i.py`'s `play`.
 - **Auditing each agent's share of the debt lets the stake reach free-riders.** With a 1% stake
   that gives 84-88% honest without competition and 97% with it.
 
@@ -407,3 +470,13 @@ Limits: small models, one kind of problem, three lessons, and every agent honest
 
 Command: `python -m wager.improve_k_colab --repeats 0,1,2`, run from `4bbc416` in 4.3 hours on one A100. Output: `results/stage_k.json`, and every
 proposal and lesson in `results/stage_k_proposals/`. The retrained models are 1.5 GB and are not in the repository.
+
+## What was never swept
+
+- **Learning and testing:** the base rate of finding practices, the most an org can find in a
+  season, the hours an audit costs, the limit of the free check, and the three warnings before
+  impeachment.
+- **People:** a free-rider's half hours, and black hats split evenly between kinds.
+- **The world:** hours in a cycle, starting capacity, what an hour of work yields, how deep shocks
+  and windfalls go, and how often and how long leaks run. Sweeps use the moderate shock rate only.
+- **Size and length:** 18 people in three teams of six, five constraints, 60 cycles, ten seasons.
