@@ -1,0 +1,48 @@
+run again, carries nothing | headline | start 6/12                 0.032 [0.031, 0.033] 80% at None leagues over 80%: 0.00
+run again, carries skill | headline | start 6/12                   0.265 [0.222, 0.308] 80% at None leagues over 80%: 0.15
+run again, carries record | headline | start 6/12                  0.032 [0.031, 0.033] 80% at None leagues over 80%: 0.00
+open | headline | start 6/12                                       0.289 [0.240, 0.340] 80% at None leagues over 80%: 0.28
+patient | headline | start 6/12                                    0.834 [0.828, 0.840] 80% at 181 leagues over 80%: 0.81
+free-rider | headline | start 6/12                                 0.043 [0.041, 0.044] 80% at None leagues over 80%: 0.00
+free-rider, audited debt share | headline | start 6/12             0.784 [0.757, 0.807] 80% at None leagues over 80%: 0.72
+open, audited debt share | headline | start 6/12                   0.289 [0.240, 0.340] 80% at None leagues over 80%: 0.28
+run again, carries nothing | headline | start 8/12                 0.042 [0.036, 0.051] 80% at None leagues over 80%: 0.00
+run again, carries skill | headline | start 8/12                   0.823 [0.795, 0.848] 80% at 201 leagues over 80%: 0.85
+run again, carries record | headline | start 8/12                  0.063 [0.050, 0.077] 80% at None leagues over 80%: 0.00
+open | headline | start 8/12                                       0.885 [0.865, 0.900] 80% at 161 leagues over 80%: 0.97
+patient | headline | start 8/12                                    0.845 [0.839, 0.850] 80% at 141 leagues over 80%: 0.89
+free-rider | headline | start 8/12                                 0.044 [0.042, 0.046] 80% at None leagues over 80%: 0.00
+free-rider, audited debt share | headline | start 8/12             0.873 [0.869, 0.878] 80% at 121 leagues over 80%: 0.96
+open, audited debt share | headline | start 8/12                   0.885 [0.865, 0.900] 80% at 161 leagues over 80%: 0.97
+run again, carries nothing | weakest | start 6/12                  0.060 [0.057, 0.063] 80% at None leagues over 80%: 0.00
+run again, carries skill | weakest | start 6/12                    0.358 [0.308, 0.408] 80% at None leagues over 80%: 0.29
+run again, carries record | weakest | start 6/12                   0.061 [0.058, 0.064] 80% at None leagues over 80%: 0.00
+open | weakest | start 6/12                                        0.708 [0.653, 0.759] 80% at None leagues over 80%: 0.76
+patient | weakest | start 6/12                                     0.853 [0.844, 0.862] 80% at 131 leagues over 80%: 0.84
+free-rider | weakest | start 6/12                                  0.109 [0.090, 0.130] 80% at None leagues over 80%: 0.01
+free-rider, audited debt share | weakest | start 6/12              0.899 [0.893, 0.904] 80% at 64 leagues over 80%: 0.97
+open, audited debt share | weakest | start 6/12                    0.708 [0.653, 0.759] 80% at None leagues over 80%: 0.76
+run again, carries nothing | weakest | start 8/12                  0.060 [0.057, 0.063] 80% at None leagues over 80%: 0.00
+run again, carries skill | weakest | start 8/12                    0.870 [0.844, 0.894] 80% at 86 leagues over 80%: 0.94
+run again, carries record | weakest | start 8/12                   0.062 [0.059, 0.066] 80% at None leagues over 80%: 0.00
+open | weakest | start 8/12                                        0.934 [0.930, 0.937] 80% at 46 leagues over 80%: 1.00
+patient | weakest | start 8/12                                     0.859 [0.852, 0.866] 80% at 111 leagues over 80%: 0.88
+free-rider | weakest | start 8/12                                  0.259 [0.237, 0.280] 80% at None leagues over 80%: 0.01
+free-rider, audited debt share | weakest | start 8/12              0.900 [0.895, 0.906] 80% at 45 leagues over 80%: 0.96
+open, audited debt share | weakest | start 8/12                    0.934 [0.930, 0.937] 80% at 46 leagues over 80%: 1.00
+run again, carries nothing | no competition | start 6/12           0.030 [0.029, 0.031] 80% at None leagues over 80%: 0.00
+run again, carries skill | no competition | start 6/12             0.063 [0.060, 0.066] 80% at None leagues over 80%: 0.00
+run again, carries record | no competition | start 6/12            0.031 [0.029, 0.032] 80% at None leagues over 80%: 0.00
+open | no competition | start 6/12                                 0.078 [0.075, 0.082] 80% at None leagues over 80%: 0.00
+patient | no competition | start 6/12                              0.771 [0.765, 0.777] 80% at None leagues over 80%: 0.26
+free-rider | no competition | start 6/12                           0.045 [0.043, 0.047] 80% at None leagues over 80%: 0.00
+free-rider, audited debt share | no competition | start 6/12       0.150 [0.142, 0.159] 80% at None leagues over 80%: 0.00
+open, audited debt share | no competition | start 6/12             0.078 [0.075, 0.082] 80% at None leagues over 80%: 0.00
+run again, carries nothing | no competition | start 8/12           0.030 [0.029, 0.031] 80% at None leagues over 80%: 0.00
+run again, carries skill | no competition | start 8/12             0.141 [0.133, 0.150] 80% at None leagues over 80%: 0.00
+run again, carries record | no competition | start 8/12            0.031 [0.029, 0.032] 80% at None leagues over 80%: 0.00
+open | no competition | start 8/12                                 0.198 [0.188, 0.209] 80% at None leagues over 80%: 0.00
+patient | no competition | start 8/12                              0.804 [0.799, 0.810] 80% at 214 leagues over 80%: 0.54
+free-rider | no competition | start 8/12                           0.045 [0.043, 0.047] 80% at None leagues over 80%: 0.00
+free-rider, audited debt share | no competition | start 8/12       0.360 [0.349, 0.371] 80% at None leagues over 80%: 0.00
+open, audited debt share | no competition | start 8/12             0.198 [0.188, 0.209] 80% at None leagues over 80%: 0.00

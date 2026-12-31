@@ -1,0 +1,76 @@
+no competition | open | fixed supply | stake 0.25%                           0.063 [0.056, 0.071] 80% at None
+no competition | open | fixed supply | stake 0.50%                           0.197 [0.181, 0.213] 80% at None
+no competition | open | fixed supply | stake 1.00%                           0.667 [0.652, 0.681] 80% at None
+no competition | open | fixed supply | stake 2.00%                           0.928 [0.922, 0.934] 80% at 57
+no competition | open | fixed supply | stake 5.00%                           0.973 [0.972, 0.974] 80% at 26
+no competition | open, testing off | fixed supply | stake 10%                0.027 [0.026, 0.028] 80% at None
+no competition | patient | fixed supply | stake 0%                           0.663 [0.654, 0.672] 80% at None
+no competition | free-rider, debt share audited | fixed supply | stake 0%    0.078 [0.072, 0.085] 80% at None
+no competition | patient | fixed supply | stake 1%                           0.972 [0.971, 0.973] 80% at 60
+no competition | free-rider, debt share audited | fixed supply | stake 1%    0.880 [0.872, 0.889] 80% at 94
+no competition | patient | fixed supply | stake 10%                          0.973 [0.972, 0.975] 80% at 23
+no competition | free-rider, debt share audited | fixed supply | stake 10%   0.974 [0.973, 0.975] 80% at 19
+no competition | open | stable prices | stake 0.25%                          0.100 [0.093, 0.107] 80% at None
+no competition | open | stable prices | stake 0.50%                          0.305 [0.293, 0.317] 80% at None
+no competition | open | stable prices | stake 1.00%                          0.701 [0.688, 0.713] 80% at None
+no competition | open | stable prices | stake 2.00%                          0.927 [0.921, 0.933] 80% at 57
+no competition | open | stable prices | stake 5.00%                          0.974 [0.972, 0.975] 80% at 26
+no competition | open, testing off | stable prices | stake 10%               0.054 [0.052, 0.056] 80% at None
+no competition | patient | stable prices | stake 0%                          0.775 [0.766, 0.784] 80% at None
+no competition | free-rider, debt share audited | stable prices | stake 0%   0.082 [0.078, 0.087] 80% at None
+no competition | patient | stable prices | stake 1%                          0.972 [0.971, 0.974] 80% at 70
+no competition | free-rider, debt share audited | stable prices | stake 1%   0.880 [0.871, 0.888] 80% at 95
+no competition | patient | stable prices | stake 10%                         0.974 [0.973, 0.975] 80% at 24
+no competition | free-rider, debt share audited | stable prices | stake 10%  0.974 [0.973, 0.975] 80% at 19
+no competition | open | inflating | stake 0.25%                              0.063 [0.058, 0.069] 80% at None
+no competition | open | inflating | stake 0.50%                              0.157 [0.147, 0.167] 80% at None
+no competition | open | inflating | stake 1.00%                              0.533 [0.518, 0.547] 80% at None
+no competition | open | inflating | stake 2.00%                              0.896 [0.888, 0.904] 80% at 71
+no competition | open | inflating | stake 5.00%                              0.973 [0.972, 0.975] 80% at 27
+no competition | open, testing off | inflating | stake 10%                   0.046 [0.044, 0.047] 80% at None
+no competition | patient | inflating | stake 0%                              0.815 [0.807, 0.824] 80% at 215
+no competition | free-rider, debt share audited | inflating | stake 0%       0.084 [0.078, 0.090] 80% at None
+no competition | patient | inflating | stake 1%                              0.968 [0.966, 0.969] 80% at 82
+no competition | free-rider, debt share audited | inflating | stake 1%       0.838 [0.828, 0.848] 80% at 125
+no competition | patient | inflating | stake 10%                             0.974 [0.973, 0.975] 80% at 25
+no competition | free-rider, debt share audited | inflating | stake 10%      0.974 [0.973, 0.975] 80% at 19
+no competition | patient | baseline                                          0.771 [0.765, 0.777] 80% at None
+no competition | free-rider, debt share audited | baseline                   0.150 [0.142, 0.159] 80% at None
+headline | open | fixed supply | stake 0.25%                                 0.536 [0.474, 0.594] 80% at None
+headline | open | fixed supply | stake 0.50%                                 0.911 [0.884, 0.934] 80% at 181
+headline | open | fixed supply | stake 1.00%                                 0.973 [0.972, 0.974] 80% at 82
+headline | open | fixed supply | stake 2.00%                                 0.974 [0.973, 0.975] 80% at 43
+headline | open | fixed supply | stake 5.00%                                 0.974 [0.973, 0.975] 80% at 24
+headline | open, testing off | fixed supply | stake 10%                      0.027 [0.026, 0.028] 80% at None
+headline | patient | fixed supply | stake 0%                                 0.862 [0.851, 0.872] 80% at 201
+headline | free-rider, debt share audited | fixed supply | stake 0%          0.682 [0.634, 0.727] 80% at None
+headline | patient | fixed supply | stake 1%                                 0.972 [0.971, 0.974] 80% at 59
+headline | free-rider, debt share audited | fixed supply | stake 1%          0.973 [0.972, 0.975] 80% at 61
+headline | patient | fixed supply | stake 10%                                0.974 [0.972, 0.975] 80% at 23
+headline | free-rider, debt share audited | fixed supply | stake 10%         0.974 [0.973, 0.975] 80% at 19
+headline | open | stable prices | stake 0.25%                                0.716 [0.671, 0.756] 80% at None
+headline | open | stable prices | stake 0.50%                                0.967 [0.964, 0.970] 80% at 150
+headline | open | stable prices | stake 1.00%                                0.974 [0.973, 0.975] 80% at 81
+headline | open | stable prices | stake 2.00%                                0.974 [0.973, 0.975] 80% at 44
+headline | open | stable prices | stake 5.00%                                0.975 [0.973, 0.976] 80% at 24
+headline | open, testing off | stable prices | stake 10%                     0.052 [0.049, 0.056] 80% at None
+headline | patient | stable prices | stake 0%                                0.931 [0.925, 0.937] 80% at 172
+headline | free-rider, debt share audited | stable prices | stake 0%         0.635 [0.579, 0.690] 80% at None
+headline | patient | stable prices | stake 1%                                0.973 [0.972, 0.975] 80% at 68
+headline | free-rider, debt share audited | stable prices | stake 1%         0.974 [0.972, 0.975] 80% at 61
+headline | patient | stable prices | stake 10%                               0.974 [0.973, 0.975] 80% at 24
+headline | free-rider, debt share audited | stable prices | stake 10%        0.975 [0.973, 0.976] 80% at 19
+headline | open | inflating | stake 0.25%                                    0.508 [0.452, 0.567] 80% at None
+headline | open | inflating | stake 0.50%                                    0.878 [0.846, 0.906] 80% at 201
+headline | open | inflating | stake 1.00%                                    0.974 [0.973, 0.975] 80% at 101
+headline | open | inflating | stake 2.00%                                    0.974 [0.973, 0.975] 80% at 50
+headline | open | inflating | stake 5.00%                                    0.974 [0.973, 0.976] 80% at 25
+headline | open, testing off | inflating | stake 10%                         0.043 [0.041, 0.045] 80% at None
+headline | patient | inflating | stake 0%                                    0.941 [0.937, 0.946] 80% at 161
+headline | free-rider, debt share audited | inflating | stake 0%             0.724 [0.674, 0.774] 80% at None
+headline | patient | inflating | stake 1%                                    0.971 [0.969, 0.972] 80% at 77
+headline | free-rider, debt share audited | inflating | stake 1%             0.971 [0.969, 0.972] 80% at 70
+headline | patient | inflating | stake 10%                                   0.974 [0.973, 0.975] 80% at 24
+headline | free-rider, debt share audited | inflating | stake 10%            0.975 [0.973, 0.976] 80% at 19
+headline | patient | baseline                                                0.834 [0.828, 0.840] 80% at 181
+headline | free-rider, debt share audited | baseline                         0.784 [0.757, 0.807] 80% at None
