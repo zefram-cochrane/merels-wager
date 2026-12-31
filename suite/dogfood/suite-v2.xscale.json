@@ -1,0 +1,152 @@
+{
+  "format": "xscale-pm",
+  "version": 1,
+  "suckage": "Running XSCALE product management in generic backlog tools sucks",
+  "log": [
+    {
+      "at": 1797474600000,
+      "type": "create",
+      "suckage": "Running XSCALE product management in generic backlog tools sucks"
+    },
+    {
+      "at": 1797474600001,
+      "type": "fillCell",
+      "epicId": "E1",
+      "row": "why",
+      "text": "Nobody can try the suite without cloning a repo and running a server"
+    },
+    {
+      "at": 1797474600002,
+      "type": "fillCell",
+      "epicId": "E2",
+      "row": "why",
+      "text": "A blank canvas and strict gates stall a first-time squad"
+    },
+    {
+      "at": 1797474600003,
+      "type": "fillCell",
+      "epicId": "E3",
+      "row": "why",
+      "text": "A product lives in one browser, so a squad cannot share one board"
+    },
+    {
+      "at": 1797474600004,
+      "type": "fillCell",
+      "epicId": "E4",
+      "row": "why",
+      "text": "What a squad learned and eliminated stays inside the tool"
+    },
+    {
+      "at": 1797474600005,
+      "type": "fillCell",
+      "epicId": "E5",
+      "row": "why",
+      "text": "AI agents cannot use the method, so it cannot run agentic or mixed organisations"
+    },
+    {
+      "at": 1797474600006,
+      "type": "fillCell",
+      "epicId": "E1",
+      "row": "who",
+      "text": "Teams evaluating XSCALE, such as a health modernisation program office"
+    },
+    {
+      "at": 1797474600007,
+      "type": "fillCell",
+      "epicId": "E2",
+      "row": "who",
+      "text": "First-time product squads"
+    },
+    {
+      "at": 1797474600008,
+      "type": "fillCell",
+      "epicId": "E3",
+      "row": "who",
+      "text": "Squads of up to ten: coach, leader and team"
+    },
+    {
+      "at": 1797474600009,
+      "type": "fillCell",
+      "epicId": "E4",
+      "row": "who",
+      "text": "Sponsors and stakeholders"
+    },
+    {
+      "at": 1797474600010,
+      "type": "fillCell",
+      "epicId": "E5",
+      "row": "who",
+      "text": "AI agents and the people who build them"
+    },
+    {
+      "at": 1797474600011,
+      "type": "fillCell",
+      "epicId": "E1",
+      "row": "how",
+      "text": "Open a link and fill the first canvas cell within a minute (time from link to first cell)"
+    },
+    {
+      "at": 1797474600012,
+      "type": "fillCell",
+      "epicId": "E2",
+      "row": "how",
+      "text": "Finish a whole Why row in the first session (share of new products with a full Why row)"
+    },
+    {
+      "at": 1797474600013,
+      "type": "fillCell",
+      "epicId": "E3",
+      "row": "how",
+      "text": "Everyone works the same product live; the leader decides only when the team is not unanimous (squads with 2+ active members)"
+    },
+    {
+      "at": 1797474600014,
+      "type": "fillCell",
+      "epicId": "E4",
+      "row": "how",
+      "text": "Read and pass on a showcase of releases, learnings and eliminations (showcases opened by people outside the squad)"
+    },
+    {
+      "at": 1797474600015,
+      "type": "fillCell",
+      "epicId": "E5",
+      "row": "how",
+      "text": "Agents propose and apply actions under the same rules as people (share of agent actions accepted)"
+    },
+    {
+      "at": 1797474600016,
+      "type": "fillCell",
+      "epicId": "E1",
+      "row": "what",
+      "text": "Hosted public site with sample products"
+    },
+    {
+      "at": 1797474600017,
+      "type": "fillCell",
+      "epicId": "E2",
+      "row": "what",
+      "text": "Guided walkthrough of the Taxis example and a blank-domain template"
+    },
+    {
+      "at": 1797474600018,
+      "type": "fillCell",
+      "epicId": "E3",
+      "row": "what",
+      "text": "Shared action-log sync with Leadership-as-a-Service roles"
+    },
+    {
+      "at": 1797474600019,
+      "type": "fillCell",
+      "epicId": "E4",
+      "row": "what",
+      "text": "Read-only showcase page and PDF export"
+    },
+    {
+      "at": 1797474600020,
+      "type": "fillCell",
+      "epicId": "E5",
+      "row": "what",
+      "text": "Agent API: an MCP server and CLI over the engine"
+    }
+  ]
+}

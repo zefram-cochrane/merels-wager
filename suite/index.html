@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XSCALE Product Management</title>
+  <meta name="description" content="Open source XSCALE product management: Pirate Canvas, Why-Who-How-What epics, Behavior Mapping, Business Bingo, Release Refactoring and a 3D kanban that enforces strict YAGNI.">
+  <link rel="stylesheet" href="app/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">XSCALE <span>product management</span></div>
+    <div class="product" id="product"></div>
+    <nav class="files">
+      <select id="switcher" aria-label="Product"></select>
+      <button id="new">New</button>
+      <button id="undo" title="Undo the last action">Undo</button>
+      <button id="export">Export</button>
+      <label class="button">Import<input id="import" type="file" accept="application/json,.json" hidden></label>
+    </nav>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="next" class="next" role="status"></div>
+  <main id="view"></main>
+  <div id="toast" class="toast" role="alert" hidden></div>
+  <footer>
+    Every action is checked against <a href="RULES.md">the rules</a>. Free software under the AGPL-3.0.
+    Method © Peter Merel, XSCALE Alliance.
+  </footer>
+  <script type="module" src="app/app.js"></script>
+</body>
+</html>

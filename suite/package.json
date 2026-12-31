@@ -1,0 +1,11 @@
+{
+  "name": "xscale-pm",
+  "version": "0.1.0",
+  "description": "XSCALE product management suite: Pirate Canvas, Why-Who-How-What epics, Behavior Mapping, Business Bingo, Release Refactoring and a 3D kanban that enforces strict YAGNI.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node tools/bundle.mjs"
+  }
+}
